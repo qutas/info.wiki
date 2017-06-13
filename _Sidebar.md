@@ -27,16 +27,16 @@
   * Control Techniques
   * Comparison of Common Flight Controllers & Autopilots
   * Other Considerations
-* Sensors, Estimation, & Localization
+* Sensors & Estimation
   * Common Sensors
   * Estimation Techniques
-  * Localization Methods
-* Navigation
+* Navigation & Localization
   * Navigation Techniques
   * Fixed-Wing Techniques
   * Multirotor Techniques
     * Navigating in a 2D Plane
     * Navigating in 3D Space
+  * Localization Methods
 * Airframes
   * Fixed-Wing
     * Comparison of Common Styles
