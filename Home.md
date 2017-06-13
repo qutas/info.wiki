@@ -1,64 +1,29 @@
-# Welcome to the QUTAS wiki!
-
+# QUTAS Wiki!
 Here you can find a collection of resources that apply to many of the projects contained within the QUTAS repositories, as well as a lot of information that may be useful when looking at UAS projects in general.
 
-## Catagories
+## Categories
 In no particular order, here is a listing of topics covered in the wiki:
-* Systems Engineering
-* ROS
-  * What is ROS?
-  * Why use ROS?
-  * Useful Resources
-  * Distributed ROS
-* General Computing
-  * Linux in a Nutshell
-  * GUI vs. CLI
-  * Preparing a Work Environment
-    * The Right Way
-    * The Non-Committal Way
-  * Networking in Linux
-    * Quick Setup
-    * Automated/Managed
-    * Wireless Networking
-  * Multi-Computer Setups
-  * Time
-* On-Board Computers
-  * Comparison of On-Board Computers
-  * Operating Systems
-  * Real-Time OS vs. Soft Real-Time OS vs. Everything Else
-  * Other Considerations
-* Flight Controllers & Autopilots
-  * What is a Flight Controller?
-  * What is an Autopilot?
-  * Comparison of Common Flight Controllers & Autopilots
-  * Other Considerations
-* Sensors & Estimation
-  * Common Sensors
-  * Estimation Techniques
-  * Localization
-* Navigation
-  * Navigation Techniques
-  * Fixed-Wing Techniques
-  * Multirotor Techniques
-    * Navigating in a 2D Plane
-    * Navigating in 3D Space
-* Airframes
-  * Fixed-Wing
-    * Comparison of Common Styles
-    * Propulsion
-  * Multirotor
-    * Comparison of Common Styles
-    * Propulsion
-* Power Systems
-  * Redundancy vs. Simplicity
-  * Comparison of Batteries
-* Image Processing
-  * What is OpenCV?
-  * OpenCV & ROS
-  * On-Board vs. Off-Board
-  * Optimizations
-* Simulation
-  * Gazebo
-  * px4 & jMavSim
+#### Systems Engineering
+An introduction to the Systems Engineering methodology
+#### ROS
+A brief description of ROS and its applications
+#### General Computing
+Information on Linux and common issues
+#### On-Board Computers
+A comparison on on-board computers and operating systems
+#### Flight Controllers & Autopilots
+Information on these devices and how they work
+#### Sensors & Estimation
+Comparison of common sensors and estimation techniques
+#### Navigation & Localization
+A listing of common navigation techniques and localization methods
+#### Airframes
+Descriptions of common airframes for fixed-wing and multirotor aircraft
+#### Power Systems
+Comparison of power system configurations and battery types
+#### Image Processing
+A brief introduction to using OpenCV with ROS for on-board systems
+#### Simulation
+A comparison of UAS simulation environments
 
 
