@@ -27,10 +27,10 @@
   * Control Techniques
   * Comparison of Common Flight Controllers & Autopilots
   * Other Considerations
-* Sensors & Estimation
+* Sensors, Estimation, & Localization
   * Common Sensors
   * Estimation Techniques
-  * Localization
+  * Localization Methods
 * Navigation
   * Navigation Techniques
   * Fixed-Wing Techniques
