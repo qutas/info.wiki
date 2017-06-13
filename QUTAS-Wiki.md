@@ -1,4 +1,3 @@
-# QUTAS Wiki!
 Here you can find a collection of resources that apply to many of the projects contained within the QUTAS repositories, as well as a lot of information that may be useful when looking at UAS projects in general.
 
 ## Categories
