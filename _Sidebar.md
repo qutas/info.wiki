@@ -37,6 +37,15 @@
     * Navigating in a 2D Plane
     * Navigating in 3D Space
   * Localization Methods
+* Communications
+  * Protocols
+    * UART
+    * i2c
+    * SPI
+    * TCP/IP
+  * Hardware
+    * Wired
+    * Wireless
 * Airframes
   * Fixed-Wing
     * Comparison of Common Styles
