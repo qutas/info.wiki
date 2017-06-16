@@ -21,15 +21,22 @@
   * Operating Systems
   * Real-Time OS vs. Soft Real-Time OS vs. Everything Else
   * Other Considerations
+* Sensors & Estimation
+  * Common Sensors
+  * Estimation Techniques
 * Flight Controllers & Autopilots
   * What is a Flight Controller?
   * What is an Autopilot?
   * Control Techniques
   * Comparison of Common Flight Controllers & Autopilots
   * Other Considerations
-* Sensors & Estimation
-  * Common Sensors
-  * Estimation Techniques
+* Control in ROS
+  * Control Theory
+  * Comparison of Control Methods
+  * Analysis of a PID Controller
+  * Simple Controller Example
+  * Better Controller Example
+  * A Note On Reliability
 * Navigation & Localization
   * Navigation Techniques
   * Fixed-Wing Techniques
