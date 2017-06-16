@@ -14,7 +14,7 @@
     * [The "Right" Way](General-Computing#the-right-way)
   * [Networking in Linux](General-Computing#networking-in-linux)
     * [Quick Setup](General-Computing#quick-setup)
-    * [Automated/Managed](General-Computing#automated-managed)
+    * [Automated/Managed](General-Computing#automatedmanaged)
     * [Wireless Networking](General-Computing#wireless-networking)
   * [Multi-Computer Setups](General-Computing#multi-computer-setups)
   * [Time](General-Computing#time)
