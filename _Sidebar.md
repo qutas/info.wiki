@@ -34,7 +34,7 @@
   * [What is a Flight Controller?](Flight-Controllers-&-Autopilots#what-is-a-flight-controller)
   * [What is an Autopilot?](Flight-Controllers-&-Autopilots#what-is-an-autopilot)
   * [Control Techniques](Flight-Controllers-&-Autopilots#control-techniques)
-  * [Comparison of Common Flight Controllers & Autopilots](Flight-Controllers-&-Autopilots#comparisons-of-common-flight-controllers-&-autopilots)
+  * [Comparison of Common Flight Controllers & Autopilots](Flight-Controllers-&-Autopilots#comparisons-of-common-flight-controllers--autopilots)
   * [Other Considerations](Flight-Controllers-&-Autopilots#other-considerations)
 * [Control in ROS](Control-in-ROS)
   * [Control Theory](Control-in-ROS#control-theory)
