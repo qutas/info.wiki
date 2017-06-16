@@ -60,7 +60,7 @@
     * [Wired](Communications#wired)
     * [Wireless](Communications#wireless)
 * [Airframes](Airframes)
-  * [Fixed-Wing](Airframes#)
+  * [Fixed-Wing](Airframes#fixed-wing)
     * [Comparison of Common Styles](Airframes#comparison-of-common-styles)
     * [Propulsion](Airframes#propulsion)
   * [Multirotor](Airframes#multirotor)
