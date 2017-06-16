@@ -1,10 +1,10 @@
 # Linux in a Nutshell
 # GUI vs. CLI
 # Preparing a Work Environment
-## The "Right" Way
-Dual Boot
 ## The "Non-Committal" Way
 VirtualBox
+## The "Right" Way
+Dual Boot
 # Networking in Linux
 ## Quick Setup
 Notes on "/etc/interfaces.d/..." 
