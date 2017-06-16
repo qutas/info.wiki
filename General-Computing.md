@@ -1,28 +1,28 @@
-# Linux in a Nutshell
-# GUI vs. CLI
-# Preparing a Work Environment
-## The "Non-Committal" Way
+## Linux in a Nutshell
+## GUI vs. CLI
+## Preparing a Work Environment
+### The "Non-Committal" Way
 VirtualBox
-## The "Right" Way
+### The "Right" Way
 Dual Boot
-# Networking in Linux
-## Quick Setup
+## Networking in Linux
+### Quick Setup
 Notes on "/etc/interfaces.d/..." 
-## Automated/Managed
+### Automated/Managed
 Notes on network managers
-## Wireless Networking
-### WiFi issues
-### Using a Router
-### Ad Hoc
-### Hotspots
-# Multi-Computer Setups
+### Wireless Networking
+#### WiFi issues
+#### Using a Router
+#### Ad Hoc
+#### Hotspots
+## Multi-Computer Setups
 ROS Distributed?
-# Time
+## Time
 Notes on NTP and QUT
-# Accessing USB Devices
-## USB Flash Drives
+## Accessing USB Devices
+### USB Flash Drives
 Notes on mounting partitions
-## Serial
+### Serial
 Notes about "dialout" group
-## Cameras & Video
+### Cameras & Video
 Notes about "video" group
