@@ -1,11 +1,11 @@
-# Navigation Techniques
+## Navigation Techniques
 
-# Fixed-Wing Techniques
+## Fixed-Wing Techniques
 
-# Multirotor Techniques
+## Multirotor Techniques
 
-## Navigating in a 2D Plane
+### Navigating in a 2D Plane
 
-## Navigating in 3D Space
+### Navigating in 3D Space
 
-# Localization Methods
+## Localization Methods
