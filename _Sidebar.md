@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Useful Terminology](Useful-Terminology)
+* [Common Terminology](Common-Terminology)
 * [Systems Engineering](Systems-Engineering)
 * [ROS](ROS)
   * [What is ROS?](ROS#what-is-ros)
