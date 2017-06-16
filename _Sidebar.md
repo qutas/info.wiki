@@ -71,7 +71,7 @@
   * [Comparison of Batteries](Power-Systems#comparison-of-batteries)
 * [Image Processing](Image-Processing)
   * [What is OpenCV?](Image-Processing#what-is-opencv)
-  * [OpenCV & ROS](Image-Processing#opencv-&-ros)
+  * [OpenCV & ROS](Image-Processing#opencv--ros)
   * [On-Board vs. Off-Board](Image-Processing#on-board-vs-off-board)
   * [Optimizations](Image-Processing#optimizations)
 * [Simulation](Simulation)
