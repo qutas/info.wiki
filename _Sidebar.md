@@ -21,7 +21,7 @@
   * [Accessing USB Devices](General-Computing#accessing-usb-devices)
     * [USB Flash Drives](General-Computing#usb-flash-drives)
     * [Serial](General-Computing#serial)
-    * [Cameras & Video](General-Computing#cameras-&-video)
+    * [Cameras & Video](General-Computing#cameras--video)
 * [On-Board Computers](On-Board-Computers)
   * [Comparison of On-Board Computers](On-Board-Computers#comparisons-of-on-board-computers)
   * [Operating Systems](On-Board-Computers#operating-systems)
