@@ -1,3 +1,3 @@
 ## Gazebo
 
-## px4 & jMavSim
+## px4 & jMAVSim
