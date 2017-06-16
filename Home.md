@@ -13,7 +13,7 @@ A brief description of ROS and its applications
 #### [General Computing](General-Computing)
 Information on Linux and common issues
 
-#### [On-Board Computers](On-Board Computers)
+#### [On-Board Computers](On-Board-Computers)
 A comparison on on-board computers and operating systems
 
 #### [Sensors & Estimation](Sensors-&-Estimation)
