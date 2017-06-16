@@ -22,7 +22,7 @@ Comparison of common sensors and estimation techniques
 #### Flight Controllers & Autopilots
 Information on these devices and how they work
 
-#### [Control in ROS](Control-in-ROS.md)
+#### [Control in ROS](Control-in-ROS)
 Some background and information on writing an off-board controller in ROS
 
 #### Navigation & Localization
