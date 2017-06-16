@@ -76,4 +76,4 @@
   * [Optimizations](Image-Processing#optimizations)
 * [Simulation](Simulation)
   * [Gazebo](Simulation#gazebo)
-  * [px4 & jMavSim](Simulation#px4--jmavsim)
+  * [px4 & jMAVSim](Simulation#px4--jmavsim)
