@@ -55,7 +55,7 @@
     * [UART](Communications#uart)
     * [i2c](Communications#i2c)
     * [SPI](Communications#spi)
-    * [TCP/IP](Communications#tcp-ip)
+    * [TCP/IP](Communications#tcpip)
   * [Hardware](Communications#hardware)
     * [Wired](Communications#wired)
     * [Wireless](Communications#wireless)
