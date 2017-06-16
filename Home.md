@@ -17,6 +17,8 @@ Information on these devices and how they work
 Comparison of common sensors and estimation techniques
 #### Navigation & Localization
 A listing of common navigation techniques and localization methods
+#### Communications
+Information on different types of communications techniques and protocols
 #### Airframes
 Descriptions of common airframes for fixed-wing and multirotor aircraft
 #### Power Systems
