@@ -1,6 +1,10 @@
 ## Linux in a Nutshell
+If you have any plans to work with robotics, or high-performance systems, you are most likely looking at using Linux in some form.
+
+TODO
 
 ## GUI vs. CLI
+TODO
 
 Some basic CLI tools to remember (you can use the "-h" and "--help" options to find out more information):
 * **ls** - List directory
@@ -14,12 +18,36 @@ Some more advanced tools:
 * **tmux** - Allows for detached sessions (keeps processes alive if disconnected), terminals in 1 window, multiple windows, etc.
 
 ## Preparing a Work Environment
+Before we can dive into using Linux, we will need to install it in some manner.
 
 ### The "Non-Committal" Way
-VirtualBox
+The easiest way to try Linux in a semi-permanent fashion is to use virtualization. The typical method would be to use a hypervisor, such as "VirtualBox", to effectively emulate the entire system. This method will only create a Virtual Machine which exist as files on your hard drive, and are therefore very easy to uninstall when you are done with 
+
+There are main considerations that you should check before using a Virtual Machine:
+* A VM will make it difficult (but not impossible) to communicate from a remote computer to the guest computer.
+* VM support for 3D software (specifically software using OpenGL or DirectX) will most likely not run inside the VM (although there is some exceptions).
+* They provide a super-easy backup solution (after you install ROS, etc., you can copy-paste the VM to make a backup. You can also make Snapshots of the VM to roll back to at a later date).
+* They provide a risk-free environment (nothing done on the Guest should be able to affect Host, also provides immediate protection from accidentally deleting files on the Host)
+* Guest machines should not be used for anything that is time-critical (real time computations can be delayed significantly if the Host is under high load, and the Guest may think it is still running in real-time)
+
+As a suggestion, go check out [VirtualBox](https://www.virtualbox.org/) for further information.
 
 ### The "Right" Way
-Dual Boot
+The "proper" way to install Linux is by actually installing it to the hard drive. This will get around all the disadvantages that the Virtual Machines suffer, but does require a bit more commitment and setup on the software side. If you are all ready running an operating system, such as Windows, your best option is to look into "dual booting", which will allow you to switch back and forth between the two systems.
+
+For further information on a good place to start, go check out the [Ubuntu Dual Boot guide](https://help.ubuntu.com/community/WindowsDualBoot) for further information.
+
+## Serial Access
+As a start point, or as a reliable backup, it may be desirable to configure a login prompt over a hardware serial line. In modern systems, first you must identify the serial port (in this example, we want to start the serial on "/dev/ttyS2"), then it should be as simple as running the following commands:
+```
+systemctl enable serial-getty@ttyS2.service
+systemctl start serial-getty@ttyS2.service
+```
+Or (as an example, to use the header Tx/Rx on a Raspberry Pi):
+```
+systemctl enable serial-getty@ttyACM0.service
+systemctl start serial-getty@ttyACM0.service
+```
 
 ## Networking in Linux
 Networking in Linux is a fairly open experience, as the system will allow nearly any combination of configurations if it is set up correctly. Unfortunately, such a setup takes time, and may not be the most appropriate for a system that can afford to be much simpler.
@@ -102,8 +130,14 @@ Due to the way the 802.11 (WiFi) standard is defined, [there is a random and var
 
 Other issues to consider is how to handle disconnections, or devices not connecting in the first place. 
 
-## Multi-Computer Setups
-TODO: ROS Distributed?
+## Remote Access
+For most systems that are running without some form of easy access (e.g. an on-board computer), it is often desirable to have some form of method to access them remotely. The most versatile method is by using Secure Shell (SSH). SSH is a tool that allows us to log in as any user through a remote IP address.
+
+With most distributed OS images, SSH will be enabled by default, all that is needed to log in is a username/password and the remote system's IP address. Most Linux systems will come with the SSH client pre-installed, and if the local system is running something like Windows, a program like "Putty" will need to be used. On Linux, simply run the command:
+```
+ssh user@remote-ip
+```
+For more powerful systems, it is also possible to achieve a Virtual Remote Connection (VNC), which will allow access to a desktop GUI on the remote system. As a good starting point, look into "TigerVNC" for more information.
 
 ## Time
 Working on a distributed network can bring some unforeseen consequences to how you have to plan out data processing and handling. The main 2 issues that will affect a network are latency (the time it takes for data to be sent) and time syncing (having 2 independent computers tracking "current time" separately).
