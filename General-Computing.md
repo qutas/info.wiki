@@ -23,6 +23,8 @@ Before we can dive into using Linux, we will need to install it in some manner.
 ### The "Non-Committal" Way
 The easiest way to try Linux in a semi-permanent fashion is to use virtualization. The typical method would be to use a hypervisor, such as "VirtualBox", to effectively emulate the entire system. This method will only create a Virtual Machine which exist as files on your hard drive, and are therefore very easy to uninstall when you are done with 
 
+As a suggestion, go check out [VirtualBox](https://www.virtualbox.org/) for further information.
+
 There are main considerations that you should check before using a Virtual Machine:
 * A VM will make it difficult (but not impossible) to communicate from a remote computer to the guest computer.
 * VM support for 3D software (specifically software using OpenGL or DirectX) will most likely not run inside the VM (although there is some exceptions).
@@ -30,7 +32,7 @@ There are main considerations that you should check before using a Virtual Machi
 * They provide a risk-free environment (nothing done on the Guest should be able to affect Host, also provides immediate protection from accidentally deleting files on the Host)
 * Guest machines should not be used for anything that is time-critical (real time computations can be delayed significantly if the Host is under high load, and the Guest may think it is still running in real-time)
 
-As a suggestion, go check out [VirtualBox](https://www.virtualbox.org/) for further information.
+One critical note to allow proper networking to the Virtual Machine, you will have to change the networking mode on to bridge networking (the exact setting in VirtualBox is labeled as "Bridged Adapter").
 
 ### The "Right" Way
 The "proper" way to install Linux is by actually installing it to the hard drive. This will get around all the disadvantages that the Virtual Machines suffer, but does require a bit more commitment and setup on the software side. If you are all ready running an operating system, such as Windows, your best option is to look into "dual booting", which will allow you to switch back and forth between the two systems.
