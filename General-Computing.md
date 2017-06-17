@@ -197,7 +197,7 @@ sync
 sudo umount /media/usb 
 ```
 
-### Serial Adaptors
+### Serial Adapters
 Before we can use a serial device such as a USB-Serial Converter, we must add our user to the "dialout" group. This will allow us to use any "/dev/ttyX" device.
 ```
 sudo usermod -aG dialout $USER
