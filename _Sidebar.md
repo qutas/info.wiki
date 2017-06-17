@@ -21,7 +21,7 @@
   * [Time](General-Computing#time)
   * [Accessing USB Devices](General-Computing#accessing-usb-devices)
     * [USB Flash Drives](General-Computing#usb-flash-drives)
-    * [Serial Adaptors](General-Computing#serial-adaptors)
+    * [Serial Adapters](General-Computing#serial-adapters)
     * [Cameras & Video](General-Computing#cameras--video)
 * [On-Board Computers](On-Board-Computers)
   * [Comparison of On-Board Computers](On-Board-Computers#comparison-of-on-board-computers)
