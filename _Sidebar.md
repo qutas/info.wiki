@@ -74,6 +74,7 @@
   * [What is OpenCV?](Image-Processing#what-is-opencv)
   * [OpenCV & ROS](Image-Processing#opencv--ros)
   * [On-Board vs. Off-Board](Image-Processing#on-board-vs-off-board)
+  * [Development Suggestions](Image-Processing#development-suggestions)
   * [Optimizations](Image-Processing#optimizations)
 * [Simulation](Simulation)
   * [Gazebo](Simulation#gazebo)
