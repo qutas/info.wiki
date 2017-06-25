@@ -68,7 +68,7 @@ In image processing, the general flow of data in the program is to take a lot of
 For this process, we ideally would like to perform as little work as possible on the current set of data we are working with. For example, consider trying to find the location of a red circle with a size between 200 and 400 pixels, in an 1920x1080x3 (RGB) image. One of the more optimal processes we could take is:
 * Filter the input image to cut out only the red spectrum (in our case, take Hue from >225 and <30)
   * We are now left with an image of size 1920x1080x1 (a binary image)
-*  Adjust the image to reduce the size and complexity
+* Adjust the image to reduce the size and complexity
   * Do a rough-crop to remove excess areas where there are large patches with no red colour
   * Do a smart-crop to remove areas where you don't expect the circle to be based on previous results
   * Scale the image if it has a very high resolution (and the circle is relatively large)
