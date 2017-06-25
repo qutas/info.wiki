@@ -12,7 +12,7 @@ The ROS repositories include a per-compiled package for OpenCV that will automat
 
 **Manually installing OpenCV for use with ROS will cause issues!**
 
-So, make sure you use the pre-packaged solution, and follow the tutorials in the vision_opencv package for setting up your OpenCV environment.
+So, make sure you use the pre-packaged solution, and follow the tutorials in the vision_opencv package for setting up your OpenCV environment. To start the actual development of your image processing software, the QUTAS repository offers the package kinetic_sample_packages, which include a very basic, but decent C++ template to get an image processing node up and running.
 
 ## On-Board vs. Off-Board
 There are multiple ways that we can approach the task of performing image processing, most of which boil down to the loose definition of on-board and off-board systems (in this situation, we are referring to the airborne platform). For most small to mid-sized systems (those which have payloads less than that of a person), there is likely to be a fairly large constraint on the amount of weight that can be allocated to any sort of computers or other hardware. For this reason, depending on the complexity of the image processing that must be done, it may be highly likely that the processing cannot be performed on-board.
@@ -51,3 +51,32 @@ Regardless of the chosen method for development, keep in mind the following two 
 * Perform stress tests to ensure chosen hardware is capable of running the developed software
 
 ## Optimizations
+Within the field of image processing, it is quite easy to forget just how much data is being manipulated.
+
+### Memory Management
+An 800x600 RGB image, for example, will take up 1.3MB in memory, where as a 1920x1080 RGB image will take up 5.9MB. This may not seem like a lot when thinking about the gigabytes of RAM that may be available, but it still takes a long time to allocate room and move around that amount of data. For this reason, any sensible guide in the field of image processing (assuming it is for a _real_ programming language) will make use of two techniques to avoid re-allocating or moving so much data around in memory; pre-allocation and pointers.
+
+Pre-allocation is simply declaring a variable once (or as little as possible), and then re-using that variable. 
+
+Pointers, on the other hand, make use of the fact that an image has already been allocated space in memory, so instead of making another copy, we simply tell the program to use that space in memory, rather than allocating more.
+
+More information on memory management can be found in the [OpenCV Docs](http://docs.opencv.org/2.4/doc/user_guide/ug_mat.html).
+
+### Efficient Program Structure
+In image processing, the general flow of data in the program is to take a lot of data as an input, and output a small amount of data as a result, where a good analogue would be a funnel. We want to take megabytes of data, and somehow compress this all down to some arbitrary, yet relevant, information about the image.
+
+For this process, we ideally would like to perform as little work as possible on the current set of data we are working with. For example, consider trying to find the location of a red circle with a size between 200 and 400 pixels, in an 1920x1080x3 (RGB) image. One of the more optimal processes we could take is:
+* Filter the input image to cut out only the red spectrum (in our case, take Hue from >225 and <30)
+  * We are now left with an image of size 1920x1080x1 (a binary image)
+*  Adjust the image to reduce the size and complexity
+  * Do a rough-crop to remove excess areas where there are large patches with no red colour
+  * Do a smart-crop to remove areas where you don't expect the circle to be based on previous results
+  * Scale the image if it has a very high resolution (and the circle is relatively large)
+  * Use fill and erosion functions to simplify the image (but take care as this may not be that efficient)
+* Perform the Hough circle detection (making sure that parameters such as min_dist and min/max_size are reasonably set)
+  * We are now left with a list potential circles in our image
+* Display the results (or apply an other relevant processing to this list)
+  * If we were looking for a red circle with a blue square in it, we could now inspect each of the regions found for those attributes
+  * If we were attempting to estimate circle location relative to the camera, this is the time to do it
+
+In the previous example, we performed two manual steps in filtering the image to prepare it for use with the Hough circle detection. It is also important to remember that internally, the detection method also uses a lot of filtering methods to improve its performance based on the parameters provided.
