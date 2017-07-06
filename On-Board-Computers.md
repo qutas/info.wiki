@@ -11,7 +11,7 @@ It is highly suggested that you pick an on-board computer that is capable of ins
 | Odroid U3           | 48g    | 4x 1.7GHz |  2.0GB | eMMC Chip  | 800mA          |
 | Odroid XU4          | 45g    | 8x 2.0GHz |  1.0GB | eMMC Chip  | 1000mA         |
 
-Note that while having multiple cores is a huge improvement in performance, it does note correlate to a direct increase in performance (for example a quad-core computer may only run 2.5x faster than a single-core computer, for most tasks). Performance-wise, software needs to be specifically programmed to make use of additional cores to improve performance.
+Note that while having multiple cores is a huge improvement in performance, it does note correlate to a direct increase in performance (for example a quad-core computer may only run 2.5x faster than a single-core computer, for most tasks). Performance-wise, software needs to be specifically programmed to make use of additional processing cores.
 
 ## Operating Systems
 Operating systems for on-board computers come in all types of flavors, depending on what the task of the on-board computer will be, how reliable it needs to be, and how much development has been put into the device in general.
