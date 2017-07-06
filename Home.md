@@ -6,13 +6,18 @@ Here you can find a collection of resources that apply to many of the projects c
 In no particular order, here is a listing of topics covered in the wiki:
 
 #### [Common Terminology](Common-Terminology)
+[In Progress]
+
 A listing of common terminology used throughout this wiki
 
 #### [Systems Engineering](Systems-Engineering)
+[In Progress]
+
 An introduction to the Systems Engineering methodology
 
 #### [ROS](ROS)
 [In Progress]
+
 A brief description of ROS and its applications
 
 #### [General Computing](General-Computing)
@@ -23,38 +28,45 @@ A comparison on on-board computers and operating systems
 
 #### [Sensors & Estimation](Sensors-&-Estimation)
 [In Progress]
+
 Comparison of common sensors and estimation techniques
 
 #### [Flight Controllers & Autopilots](Flight-Controllers-&-Autopilots)
 [In Progress]
+
 Information on these devices and how they work
 
 #### [Control in ROS](Control-in-ROS)
 [In Progress]
+
 Some background and information on writing an off-board controller in ROS
 
 #### [Navigation & Localization](Navigation-&-Localization)
 [In Progress]
+
 A listing of common navigation techniques and localization methods
 
 #### [Communications](Communications)
 [In Progress]
+
 Information on different types of communications techniques and protocols
 
 #### [Airframes](Airframes)
 [In Progress]
+
 Descriptions of common airframes for fixed-wing and multirotor aircraft
 
 #### [Power Systems](Power-Systems)
 [In Progress]
+
 Comparison of power system configurations and battery types
 
 #### [Image Processing](Image-Processing)
-[In Progress]
 A brief introduction to using OpenCV with ROS for on-board systems
 
 #### [Simulation](Simulation)
 [In Progress]
+
 A comparison of UAS simulation environments
 
 
