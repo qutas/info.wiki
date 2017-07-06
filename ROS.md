@@ -4,6 +4,8 @@ The Robotic Operating System (ROS) is a management solution for real-time roboti
 ## Why use ROS?
 One major advantage of ROS is that it provides access as a Distributed Network. Each and any node can be ran on different hardware, but will still communicate as if it were all on the same computer, if the network is properly configured. For this reason, a navigation controller and user interface can be ran on a GCS, while the flight control software is ran on-board with the image processing, while the images are post-processed on a second GCS and made available over a web interface. This drastically simplifies the work needed to write interfaces such as sockets and data streams to pass information between the separate systems.
 
+[[https://github.com/qutas/info/blob/master/Resources/ros_concepts1.png|alt=ros_concepts]]
+
 ## Useful Resources
 As of the time of writing, it is probably best to use **ROS Kinetic** (and Ubuntu 16.xx as a result). This is as Kinetic is the current Long Term Release, and should offer the most support for any issues.
 
