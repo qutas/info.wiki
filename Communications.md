@@ -115,3 +115,32 @@ Note in the last step, we cast the final value to the type we want, which will c
 Usually 1 or 2 bytes generated from the original packet that helps verify the received packet is the same as the original packet. Depending on the type of implementation, the checksum generator may be a very simple or a very complex algorithm.
 
 The general idea is that you will pass the entire message (except for the checksum) through the algorithm, then append the the output as the final values of the message. Once the message is received by another system, it is ran back through the checksum, with the newly generated value compared to the values received in the packet. If they differ, then something is wrong with the received data. If they match, then the data should be correct and fine for use.
+
+### MAVLINK
+The above description of packet structure heavily references the method that is employed by the [MAVLINK communication library](https://mavlink.io).
+
+The packet structure of a MAVLINK message is as follows:
+```
+[(Start), (header), (Payload), (Checksum)]
+[0xFE, len, seq, sys, cmp, id, (Payload), chk0, chk1]
+```
+#### Start Byte
+For MAVLINK, the start byte is always the hexadecimal value: 0xFE.
+
+#### Header
+The header for a MAVLINK message contains 5 values:
+- len: The length of the payload
+- seq: A message sequence counter (should increment every message to ensure the checksum changes for identical messages)
+- sys: The ID of the system sending the message
+- cmp: The ID of the component sending the message
+- id: The ID of the message being sent
+
+#### Payload
+MAVLINK defines both a common structure and a common set of messages as a baseline for the protocol. These message definitions can change from device to device, the base set of messages can be found [here](https://pixhawk.ethz.ch/mavlink/#HEARTBEAT)
+
+The payload is organized such that the largest variables are added into the payload first (i.e. UInt64, then UInt32, then UInt16, etc.). The variables are packed from Least Significant Byte (LSB) to Most Significant Byte (MSB).
+
+#### Checksum
+For a MAVLINK message, the message is run through an algorithm to accumulate the checksum, then performs some additional logic to calculate the final checksum bytes. The 2 calculated checksum bytes are then attached to the end of the message.
+
+An example of the checksum implementation can be found [here](https://github.com/mavlink/c_library_v1/blob/master/checksum.h), under the "crc_calculate" function.
