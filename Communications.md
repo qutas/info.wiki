@@ -10,3 +10,11 @@
 ### Wired
 
 ### Wireless
+
+## Sending Information
+
+### Packet Structure
+#### Start Byte
+#### Header
+#### Payload
+#### Checksum
