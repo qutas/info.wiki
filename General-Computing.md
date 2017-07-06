@@ -1,10 +1,31 @@
 ## Linux in a Nutshell
-If you have any plans to work with robotics, or high-performance systems, you are most likely looking at using Linux in some form.
+If you have any plans to work with robotics, or high-performance systems, you are most likely looking at using Linux in some form. Linux is not much different from other operating systems (such as Windows or OSX), but there are a few key differences in its design. There are two main design ideologies: "The Unix Philosophy", and "Everything is a File". Aside from these points, the front end of Linux system can be made to feel very similar to other operating systems.
 
-TODO
+#### The Unix Philosophy:
+- Write programs that do one thing and do it well
+- Write programs to work together
+- Write programs to handle text streams, because that is a universal interface
+
+#### Everything is a File
+The preliminary idea of "Everything is a File" is that all items in the system, documents, hard-drives, keyboards, printers, network sockets, etc., are simply streams of data. This approach allows many types of tools to integrate easily with all sorts of devices without any need for specific interfaces. It also allows for many general tools for searching and filtering data that are compatible with nearly anything you could use them for. 
 
 ## GUI vs. CLI
-TODO
+Within the Linux community, there is a fairly large split between those who prefer the Graphical User Interface (GUI), and those for the Command Line Interface (CLI). Either way, the environment is still Linux. The preference for a normal user will come down to both the device, and the usage of the environment.
+
+For example, it is recommended for on-board computers, which will be running most of the time with out a screen plugged in, to be run without any sort of GUI environment set to startup by default, as it will save computing resources for needed computations. For a full sized computer, such as one that will be used to develop software on, it is probably a good idea to run a GUI to make life easier for the developer.
+
+By this point, you have probably heard of the Ubuntu distribution. Like all other Linux distributions (to be brief), Ubuntu is simply a collection of supported software that is packaged together in a certain manner. Going from here, there are multiple desktop environments that can be used, each with different levels of ability. In Ubuntu, there are multiple versions of prepackaged desktop environments.
+
+| Name     | Ubuntu Distro  | Description                                            |
+| -------- | -------------- | ------------------------------------------------------ |
+| GNOME    | Ubuntu         | A feature packed desktop for maximum user friendliness |
+| KDE      | Kubuntu        | A sleek desktop with a mix of usability and speed      |
+| **XFCE** | **Xubuntu**    | **A light-weight full-featured desktop**               |
+| LXDE     | Lubuntu        | The most light-weight full-featured desktop            |
+
+For the first entrance into Linux, the desktop environment **XFCE** is recommended for a few reasons: it is very familiar for most users, it runs well on most devices, and it is highly configurable. For SoC type devices, if a GUI is desired, LXDE is recommended as it is the least processor-intensive out of all the options.
+
+Regardless of the choice to use a GUI or CLI, you will no doubt use a a terminal at some point throughout your experience with Linux, and as such, you should ensure you're comfortable with the command line.
 
 Some basic CLI tools to remember (you can use the "-h" and "--help" options to find out more information):
 * **ls** - List directory
