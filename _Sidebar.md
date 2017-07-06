@@ -24,7 +24,7 @@
     * [Serial Adapters](General-Computing#serial-adapters)
     * [Cameras & Video](General-Computing#cameras--video)
 * [On-Board Computers](On-Board-Computers)
-  * [Comparison of On-Board Computers](On-Board-Computers#comparison-of-on-board-computers)
+  * [Comparison of On-Board Computers](On-Board-Computers#comparison-of-common-on-board-computers)
   * [Operating Systems](On-Board-Computers#operating-systems)
   * [Real-Time OS vs. Soft Real-Time OS vs. Everything Else](On-Board-Computers#real-time-os-vs-soft-real-time-os-vs-everything-else)
   * [Other Considerations](On-Board-Computers#other-considerations)
