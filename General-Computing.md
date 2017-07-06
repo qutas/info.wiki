@@ -18,14 +18,16 @@ By this point, you have probably heard of the Ubuntu distribution. Like all othe
 
 | Name     | Ubuntu Distro  | Description                                            |
 | -------- | -------------- | ------------------------------------------------------ |
-| GNOME    | Ubuntu         | A feature packed desktop for maximum user friendliness |
-| KDE      | Kubuntu        | A sleek desktop with a mix of usability and speed      |
-| **XFCE** | **Xubuntu**    | **A light-weight full-featured desktop**               |
-| LXDE     | Lubuntu        | The most light-weight full-featured desktop            |
+| GNOME    | [Ubuntu](https://ubuntu.com/download/desktop)  | A feature packed desktop for maximum user friendliness |
+| KDE      | [Kubuntu](https://kubuntu.org/getkubuntu/)     | A sleek desktop with a mix of usability and speed      |
+| **XFCE** | [**Xubuntu**](https://xubuntu.org/getxubuntu/) | **A light-weight full-featured desktop**               |
+| LXDE     | [Lubuntu](http://lubuntu.net/)                 | The most light-weight full-featured desktop            |
 
 For the first entrance into Linux, the desktop environment **XFCE** is recommended for a few reasons: it is very familiar for most users, it runs well on most devices, and it is highly configurable. For SoC type devices, if a GUI is desired, LXDE is recommended as it is the least processor-intensive out of all the options.
 
-Regardless of the choice to use a GUI or CLI, you will no doubt use a a terminal at some point throughout your experience with Linux, and as such, you should ensure you're comfortable with the command line.
+Do not be afraid to pick one without too much background knowledge, as it is possible to install and test multiple at once, to get familiar with the options without any pressure. 
+
+Regardless of the choice to use a GUI or CLI, you will no doubt use a a terminal at some point throughout your experience with Linux, and as such, you should ensure you're comfortable with the command line. If you are using a GUI, you should try to get the hang of navigating around and doing basic tasks, such as doing some basic file editing or installing software, in a Virtual Terminal so that you are able to at least familiar enough to set up a GUI from the CLI or connect to a remote device over SSH.
 
 Some basic CLI tools to remember (you can use the "-h" and "--help" options to find out more information):
 * **ls** - List directory
@@ -34,6 +36,13 @@ Some basic CLI tools to remember (you can use the "-h" and "--help" options to f
 * **mv** - Move (or rename) file
 * **cat** - Concatenates (prints) a files contents
 * **nano** - A basic text editor (use "CTRL+X" to exit)
+
+Some file system notes:
+* You can reference the current directory with "." (e.g. "nano ./notes.txt")
+* You can reference the parent directory with ".." (e.g. "nano ../parent_notes.txt")
+* You can reference the home directory with "~" (e.g. "nano ~/my_notes.txt")
+* You can stack directory references (e.g. "cd ../../" to go up two directory levels)
+* Hidden files and directories start with a "." (e.g. "nano ~/.bashrc" to access a hidden file in the home directory)
 
 Some more advanced tools:
 * **tmux** - Allows for detached sessions (keeps processes alive if disconnected), terminals in 1 window, multiple windows, etc.
