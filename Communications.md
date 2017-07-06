@@ -136,7 +136,7 @@ The header for a MAVLINK message contains 5 values:
 - id: The ID of the message being sent
 
 #### Payload
-MAVLINK defines both a common structure and a common set of messages as a baseline for the protocol. These message definitions can change from device to device, the base set of messages can be found [here](https://pixhawk.ethz.ch/mavlink/#HEARTBEAT)
+MAVLINK defines both a common structure and a common set of messages as a baseline for the protocol. These message definitions can change from device to device, the base set of messages can be found [here](https://pixhawk.ethz.ch/mavlink/#HEARTBEAT).
 
 The payload is organized such that the largest variables are added into the payload first (i.e. UInt64, then UInt32, then UInt16, etc.). The variables are packed from Least Significant Byte (LSB) to Most Significant Byte (MSB).
 
