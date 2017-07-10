@@ -1,8 +1,8 @@
 ## Protocols
 
-### UART
 ### i2c
 ### SPI
+### UART
 ### TCP/IP
 
 ## Hardware
