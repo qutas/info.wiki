@@ -15,6 +15,10 @@ As of the time of writing, it is probably best to use **ROS Kinetic** (and Ubunt
 
 For more information, please check: http://wiki.ros.org/
 
+In the installation guide of ROS, it recommends that you install the full desktop stack for the best functionality. It may be more convenient however to install a baseline version, for example if you only need to run ROS on an on-board computer.
+
+For more information on the different meta-packages ROS offers, please check: http://www.ros.org/reps/rep-0142.html#robot-metapackage
+
 ## Distributed ROS
 A key idea behind ROS is that it always runs assuming it was on a distributed network. When this is not the case, all information in ROS points towards "localhost". What this means is that when we want to run ROS over a network using multiple systems, all we need to do is change some of these assumptions.
 
