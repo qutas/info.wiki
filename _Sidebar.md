@@ -60,3 +60,6 @@
 * [**Simulation**](Simulation)
   * [Gazebo](Simulation#gazebo)
   * [px4 & jMAVSim](Simulation#px4--jmavsim)
+* [**UAV Setup Guides**](UAV-Setup-Guides)
+  * [**Basic configuration**](UAV-Setup-Guides#basic-configuration)
+  * [**MAVROS First Steps**](UAV-Setup-Guides#mavros-first-steps)
