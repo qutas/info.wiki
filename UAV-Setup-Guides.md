@@ -69,3 +69,25 @@ As MAVROS starts, it will spit out a lot of messages. The last message that will
 MAVROS started. MY ID 1.240, TARGET ID 1.1
 ```
 If you get more messages after that, then your configuration worked! If not, the you may have got your serial port or baud rate incorrect.
+
+## UAV Position Control with the QUTAS Flight Stack
+Due to the intricacies of using GPS enabled autopilots indoors, better results may be achieved using a ROS-based control stack to perform indoor position control of an autopilot. This provides the additional benefit being able to use a cheap flight controller rather than a complete autopilot.
+
+There are a few major downsides however:
+- Depending on your ideal autopilot choice, it may be some work to switch from the QUTAS Flight Stack
+- Due to the need to run flight-critical software off-board the flight controller, the on-board computer must be powerful, or a low-latency, highly reliable communication link must exist to the ground station
+
+![ExampleFlightStack](Resources/qutas_flight_stack.png)
+
+As an example that may represent a typical indoor flying area, you will at least need to following:
+- A position measurement (or a bridge from a motion capture system. e.g. vicon\_bridge)
+- An odometry estimation (using _pose\_odom\_node from the _mavel_ package)
+- Some form of navigation software (a simple waypoint script for example)
+- A position controller (using _mavel_)
+- An autopilot bridge (_mavel_ was developed with _mavros_ in mind, but anything that accepts an attitude command could work)
+
+![MavelFlowchart](Resources/mavel_flowchart.png)
+
+To use the _mavel_ package, you must give it a stable steam of odometry messages, as well as some form of navigation goals. The navigation goals, or setpoints, can be either position, velocity, or acceleration. The control is performed in the frame the odometry message is given in (e.g. world frame), so ensure that the setpoints are also in this frame.
+
+Once a stream of odometry measurements and setpoint commands has been established, then mavel will begin transmission of attitude and thrust setpoints. It is recommended that the navigation either does not send navigation goals until the UAV is armed and ready to fly (_mavel_ will send 0 attitude and thrust commands from launch to establish a steam with the autopilot).
