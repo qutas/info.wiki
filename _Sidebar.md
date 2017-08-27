@@ -19,6 +19,7 @@
   * [What is ROS?](ROS#what-is-ros)
   * [Why use ROS?](ROS#why-use-ros)
   * [Useful Resources](ROS#useful-resources)
+  * [Writing ROS Nodes](ROS#writing-ros-nodes)
   * [Distributed ROS](ROS#distributed-ros)
 * [**Sensors & Estimation**](Sensors-&-Estimation)
   * [Common Sensors](Sensors-&-Estimation#common-sensors)
