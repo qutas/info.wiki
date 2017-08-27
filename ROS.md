@@ -66,7 +66,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-**Explaination**
+**Node Explanation**
 ```Python
 rospy.init_node('spinner_py', anonymous=True)
 ```
@@ -106,14 +106,13 @@ from geometry_msgs.msg import PoseStamped
 ```Python
 class Spinner():
 	def __init__(self):
-		self.timer = rospy.Timer(rospy.Duration(1.0), callback_ping)
+		self.timer = rospy.Timer(rospy.Duration(1.0), self.callback_ping)
 		self.pub_ping = rospy.Publisher('/ping', Empty, queue_size=10)
 
 		self.sub_transform = rospy.Subscriber("/transform", TransformStamped, self.callback_transform)
 		self.pub_pose = rospy.Publisher('/pose', PoseStamped, queue_size=10)
 
 	def shutdown(self):
-		# Unregister anything that needs it here
 		self.sub_ping.unregister()
 		self.timer.shutdown()
 
@@ -155,11 +154,11 @@ class Spinner {
 		Spinner() :
 			nh_("~") {
 
-			timer_ = nh_.createTimer(ros::Duration(0.1), &Spinner::callback_ping, this );
+			timer_ = nh_.createTimer(ros::Duration(1.0), &Spinner::callback_ping, this );
 			pub_ping_ = nh_.advertise<std_msgs::Empty>("/ping", 10);
 			
 			sub_transform_ = nh_.subscribe<std_msgs::TransformStamped>( "/transform", 10, &Spinner::callback_transform, this );
-			pub_pose_ = nh_.subscribe<std_msgs::PoseStamped>("/pose", 10);
+			pub_pose_ = nh_.advertise<std_msgs::PoseStamped>("/pose", 10);
 		}
 
 		~Spinner() {
@@ -187,9 +186,55 @@ class Spinner {
 };
 ```
 
+**Spinner Class Explanation**
+```Python
+def __init__(self):
+	self.timer = rospy.Timer(rospy.Duration(1.0), self.callback_ping)
+	self.pub_ping = rospy.Publisher('/ping', Empty, queue_size=10)
 
+	self.sub_transform = rospy.Subscriber("/transform", TransformStamped, self.callback_transform)
+	self.pub_pose = rospy.Publisher('/pose', PoseStamped, queue_size=10)
+```
+As previously stated, this Node will be doing two tasks simultaneously; sending out a ping at a set rate, and transforming data from one type to another. The two groupings of functions above represent this respectively
 
+The first two objects created are for the timer. Firstly, we set up a the timer to run the function `callback_ping` with a update rate of `rospy.Duration(1.0)` (once per second). Secondly, we set up a publisher so we can send a `Empty` message on the topic `"/ping"` when we want to.
 
+The second two objects created are for the data conversion. Firstly we set up a subscriber to listen for `TransformedStamped` messages on the topic `"/transform"`, and run the `self.callback_transform` function whenever one is received. Secondly, we set up a publisher so we can send a `PoseStamped` message on the topic `"/pose"` when we want to.
+
+Note that both of the functionalities that have been set up in this class rely on the `rospy.spin()` function that is being run in the _main_ loop. Without this, this class will do nothing, as it is never told to activate the timer, or to check for new data from the subscriber.
+
+```Python
+def shutdown(self):
+	self.sub_ping.unregister()
+	self.timer.shutdown()
+```
+In Python, we need to be self-conscious of the subscribers and timers we create, as Python will note clean up for us afterwards. To ensure nice functionality from our class, we need to remember to unregister and shutdown the subscribers and timers (the Spinner shutdown function is called from the _main_ when we want to quit the Node).
+
+```Python
+def callback_ping(self, timer_ev):
+	msg_out = Empty()
+	self.pub_ping.publish(msg_out)
+```
+When the timer decides that it is time to run the function, we simply create the output message, and then publish it directly. We could make use of the `timer_ev` variable, which contains information about when the timer was called, how long since the last timer, etc., but for this purpose, it is ignored.
+
+```Python
+def callback_transform(self, msg_in):
+	msg_out = PoseStamped()
+	
+	msg_out.header = msg_in.header
+	msg_out.pose.position.x = msg_in.transform.translation.x
+	msg_out.pose.position.y = msg_in.transform.translation.y
+	msg_out.pose.position.z = msg_in.transform.translation.z
+	msg_out.pose.orientation.x = msg_in.transform.rotation.x
+	msg_out.pose.orientation.y = msg_in.transform.rotation.y
+	msg_out.pose.orientation.z = msg_in.transform.rotation.z
+	msg_out.pose.orientation.w = msg_in.transform.rotation.w
+		
+	self.pub_pose.publish(msg_out)
+```
+When the subscriber gets called, we are provided with the `msg_in` variable. This contains all the data that was received across the topic. This variable is a simple structure of the type `TransformStamped` (as an example, [check here](http://docs.ros.org/api/geometry_msgs/html/msg/TransformStamped.html) for the message definition). 
+
+As previously described, the purpose of this callback is convert the message from one type to another. When new data is received, we create an output message, copy across the relevant data from the input to the output, then publish the new message.
 
 ## Distributed ROS
 A key idea behind ROS is that it always runs assuming it was on a distributed network. When this is not the case, all information in ROS points towards "localhost". What this means is that when we want to run ROS over a network using multiple systems, all we need to do is change some of these assumptions.
