@@ -35,7 +35,9 @@ Both examples have been kept as similar as possible, and as such, only the pytho
 ```Python
 #!/usr/bin/env python
 import rospy
-
+```
+...
+```Python
 if __name__ == '__main__':
 	rospy.init_node('spinner_py', anonymous=True)
 
@@ -50,7 +52,9 @@ if __name__ == '__main__':
 **C++ Node**
 ```C++
 #include <ros/ros.h>
-
+```
+...
+```C++
 int main(int argc, char** argv) {
 	ros::init(argc, argv, "spinner_cpp");
 
@@ -85,10 +89,56 @@ The `rospy.spin()` function will lock the thread until something causes the Node
 
 In the C++ example, we only need to call `ros::spin();`, as the class destructors will handle the shutdown sequence automatically.
 
+**Spinner Class**
+In the previous code, the `Spinner` class was used to handle all of the actual functionality of our Node. For the purposes of this example, our Node will perform 2 different functions to demonstrate the capabilities of ROS. This goes back to the previous discussion that a Node can have as many publishers and subscribers as it needs to.
+
+First off, we will create a timer to publish a message (a `std_msgs/Empty`) at a set interval. The reason for doing this over other methods that we can (reasonably) reliably have a function that executes every so often, and it also runs on the callback queue (i.e. as long as we do `rospy.spin()`, then the timer will run without interrupting our callbacks).
+
+Secondly, we will create a subscriber and publisher to listen for a specific type of message (a `geometry_msgs/TransformStamped`), and the re-publish the data as a different message type (a 'geometry_msgs/PoseStamped'). 
+
 **Python Spinner Class**
+```Python
+from std_msgs.msg import Empty
+from geometry_msgs.msg import TransformStamped
+from geometry_msgs.msg import PoseStamped
+```
+...
+```Python
+class Spinner():
+	def __init__(self):
+		self.timer = rospy.Timer(rospy.Duration(1.0), callback_ping)
+		self.pub_ping = rospy.Publisher('/ping', Empty, queue_size=10)
 
+		self.sub_transform = rospy.Subscriber("/transform", TransformStamped, self.callback_transform)
+		self.pub_pose = rospy.Publisher('/pose', PoseStamped, queue_size=10)
 
+	def shutdown(self):
+		# Unregister anything that needs it here
+		self.sub_ping.unregister()
+		self.timer.shutdown()
+
+	def callback_ping(self, timer_ev):
+		msg_out = Empty()
+		self.pub_ping.publish(msg_out)
+
+	def callback_transform(self, msg_in):
+		msg_out = PoseStamped()
+		
+		msg_out.header = msg_in.header
+		msg_out.pose.position.x = msg_in.transform.translation.x
+		msg_out.pose.position.y = msg_in.transform.translation.y
+		msg_out.pose.position.z = msg_in.transform.translation.z
+		msg_out.pose.orientation.x = msg_in.transform.rotation.x
+		msg_out.pose.orientation.y = msg_in.transform.rotation.y
+		msg_out.pose.orientation.z = msg_in.transform.rotation.z
+		msg_out.pose.orientation.w = msg_in.transform.rotation.w
+		
+		self.pub_pose.publish(msg_out)
+```
 **C++ Spinner Class**
+
+
+
 
 ## Distributed ROS
 A key idea behind ROS is that it always runs assuming it was on a distributed network. When this is not the case, all information in ROS points towards "localhost". What this means is that when we want to run ROS over a network using multiple systems, all we need to do is change some of these assumptions.
