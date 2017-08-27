@@ -19,6 +19,77 @@ In the installation guide of ROS, it recommends that you install the full deskto
 
 For more information on the different meta-packages ROS offers, please check: http://www.ros.org/reps/rep-0142.html#robot-metapackage
 
+## Writing ROS Nodes
+As previously described, ROS Nodes are simply individual programs that use ROS to communicate behind the scenes. This section will be a brief overview and breakdown of a basic Node written in both C++ and Python. In the C++ case, there are multiple ways in which this type of node could be constructed, but for the purposes of similarity, we will look at a class-based subscriber/publisher. 
+
+For more information on the programming in ROS, and the other sorts of things that are possible, please refer to the [ROS Wiki](http://wiki.ros.org/ROS/Tutorials/).
+
+The source files for the following examples can be found in the [kinetic\_sample\_packages](https://gitgub.com/qutas/kinetic_sample_packages) repository. Before going to check these out, make sure you are familiar with the ROS package structure.
+
+#### ROS Node Example
+Below, we have the source code for the most basic _main_ of a Node (comments have been removed for brevity). We will also include the class in the same file (where as in the source examples, they are included from a separate class file).
+
+Both examples have been kept as similar as possible, and as such, only the python code will be explained in depth. It assumes that you are familiar with proper python layout.
+
+**Python Node**
+```Python
+#!/usr/bin/env python
+import rospy
+
+if __name__ == '__main__':
+	rospy.init_node('spinner_py', anonymous=True)
+
+	sp = Spinner()
+
+	try:
+		rospy.spin()
+	except rospy.ROSInterruptException:
+		sp.shutdown()
+```
+
+**C++ Node**
+```C++
+#include <ros/ros.h>
+
+int main(int argc, char** argv) {
+	ros::init(argc, argv, "spinner_cpp");
+
+	Spinner sp;
+
+	ros::spin();
+
+	return 0;
+}
+```
+
+**Explaination**
+```Python
+rospy.init_node('spinner_py', anonymous=True)
+```
+This creates initializes the actual ROS node, and allows for communications with the _roscore_. This should be called before your node attempts to set up any publishers, subscribers (etc.). In C++, you must call this before calling any other ROS interfaces.
+
+```Python
+sp = Spinner()
+```
+This creates an object of the class _Spinner_ (this is discussed below). In a Node of this complexity, this object will run all the functionality of our node.
+
+```Python
+try:
+	rospy.spin()
+except rospy.ROSInterruptException:
+	sp.shutdown()
+```
+The use of the `spin()` function tells the underlying Node to listen for any incoming messages and act on them accordingly. This effectively runs an infinite loop (`while(True)`), but allows ROS to handle anything else it needs to do in the background. Without this, the callbacks in the `Spinner` class that are triggered when new messages arrive will never be called.
+
+The `rospy.spin()` function will lock the thread until something causes the Node to quit. In our case, we wait for the `rospy.ROSInterruptException`, which is usually a "CTRL+C" key-press from the user, in which case, we should shutdown the the class, and allow the Node to exit.
+
+In the C++ example, we only need to call `ros::spin();`, as the class destructors will handle the shutdown sequence automatically.
+
+**Python Spinner Class**
+
+
+**C++ Spinner Class**
+
 ## Distributed ROS
 A key idea behind ROS is that it always runs assuming it was on a distributed network. When this is not the case, all information in ROS points towards "localhost". What this means is that when we want to run ROS over a network using multiple systems, all we need to do is change some of these assumptions.
 
