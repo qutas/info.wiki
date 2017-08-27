@@ -77,7 +77,7 @@ There are a few major downsides however:
 - Depending on your ideal autopilot choice, it may be some work to switch from the QUTAS Flight Stack
 - Due to the need to run flight-critical software off-board the flight controller, the on-board computer must be powerful, or a low-latency, highly reliable communication link must exist to the ground station
 
-![ExampleFlightStack](Resources/qutas_flight_stack.png)
+[[https://raw.github.com/qutas/info/master/Resources/qutas_flight_stack.png|alt=Example_Flight_Stack]]
 
 As an example that may represent a typical indoor flying area, you will at least need to following:
 - A position measurement (or a bridge from a motion capture system. e.g. vicon\_bridge)
@@ -86,7 +86,7 @@ As an example that may represent a typical indoor flying area, you will at least
 - A position controller (using _mavel_)
 - An autopilot bridge (_mavel_ was developed with _mavros_ in mind, but anything that accepts an attitude command could work)
 
-![MavelFlowchart](Resources/mavel_flowchart.png)
+[[https://raw.github.com/qutas/info/master/Resources/mavel_flowchart.png|alt=Mavel_Flowchart]]
 
 To use the _mavel_ package, you must give it a stable steam of odometry messages, as well as some form of navigation goals. The navigation goals, or setpoints, can be either position, velocity, or acceleration. The control is performed in the frame the odometry message is given in (e.g. world frame), so ensure that the setpoints are also in this frame.
 
