@@ -157,8 +157,8 @@ class Spinner {
 			timer_ = nh_.createTimer(ros::Duration(1.0), &Spinner::callback_ping, this );
 			pub_ping_ = nh_.advertise<std_msgs::Empty>("/ping", 10);
 			
-			sub_transform_ = nh_.subscribe<std_msgs::TransformStamped>( "/transform", 10, &Spinner::callback_transform, this );
-			pub_pose_ = nh_.advertise<std_msgs::PoseStamped>("/pose", 10);
+			sub_transform_ = nh_.subscribe<geometry_msgs::TransformStamped>( "/transform", 10, &Spinner::callback_transform, this );
+			pub_pose_ = nh_.advertise<geometry_msgs::PoseStamped>("/pose", 10);
 		}
 
 		~Spinner() {
@@ -169,7 +169,7 @@ class Spinner {
 			pub_ping_.publish(msg_out);
 		}
 
-		void callback_transform(const std_msgs::PoseStamped::ConstPtr& msg_in) {
+		void callback_transform(const geometry_msgs::TransformStamped::ConstPtr& msg_in) {
 			geometry_msgs::PoseStamped msg_out;
 
 			msg_out.header = msg_in->header;
