@@ -64,4 +64,4 @@
 * [**UAV Setup Guides**](UAV-Setup-Guides)
   * [**Basic configuration**](UAV-Setup-Guides#basic-configuration)
   * [**MAVROS First Steps**](UAV-Setup-Guides#mavros-first-steps)
-  * [**UAV Position Control with the QUTAS Flight Stack](UAV-Setup-Guides#uav-position-control-with-the-qutas-flight-stack)
+  * [**UAV Position Control with the QUTAS Flight Stack**](UAV-Setup-Guides#uav-position-control-with-the-qutas-flight-stack)
