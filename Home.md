@@ -15,16 +15,16 @@ A listing of common terminology used throughout this wiki
 
 An introduction to the Systems Engineering methodology
 
-#### [ROS](ROS)
-[In Progress]
-
-A brief description of ROS and its applications
-
 #### [General Computing](General-Computing)
 Information on Linux and common issues
 
 #### [On-Board Computers](On-Board-Computers)
 A comparison on on-board computers and operating systems
+
+#### [ROS](ROS)
+[In Progress]
+
+A brief description of ROS and its applications
 
 #### [Sensors & Estimation](Sensors-&-Estimation)
 [In Progress]
