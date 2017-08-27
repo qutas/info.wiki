@@ -6,7 +6,7 @@ The primary usefulness of ROS is in the libraries available as part of the ROS e
 
 The use of different Nodes to handle different problems also allows ease of splitting and integrating intermediate software or data visualizations without any additional programming. It also allows use to collect and analyze data after the experiment and replay the results in "real-time", which allows accurate testing of different methods on real data with no additional effort.
 
-[[https://github.com/qutas/info/blob/master/Resources/ros_concepts1.png|alt=ros_concepts]]
+[[https://raw.github.com/qutas/info/master/Resources/ros_concepts1.png|alt=ros_concepts]]
 
 Another major advantage of ROS is that it provides access as a Distributed Network. Each and any node can be ran on different hardware, but will still communicate as if it were all on the same computer, if the network is properly configured. For this reason, a navigation controller and user interface can be ran on a GCS, while the flight control software is ran on-board with the image processing, while the images are post-processed on a second GCS and made available over a web interface. This drastically simplifies the work needed to write interfaces such as sockets and data streams to pass information between the separate systems.
 
