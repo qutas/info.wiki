@@ -65,4 +65,7 @@
 * [**UAV Setup Guides**](UAV-Setup-Guides)
   * [Basic configuration](UAV-Setup-Guides#basic-configuration)
   * [MAVROS First Steps](UAV-Setup-Guides#mavros-first-steps)
+  * [Making Sure Indoor PX4-Based UAVs do not Fly into the Roof if Something Goes Wrong](UAV-Setup-Guides#making-sure-indoor-px4-based-uavs-do-not-fly-into-the-roof-if-something-goes-wrong)
+  * [UAV Attitude Control through Teleoperation](UAV-Setup-Guides#uav-attitude-control-through-teleoperation)
   * [UAV Position Control with the QUTAS Flight Stack](UAV-Setup-Guides#uav-position-control-with-the-qutas-flight-stack)
+  * [UAV Position Control with the PX4 Firmware](https://github.com/qutas/info/wiki/UAV-Setup-Guides#uav-position-control-with-the-px4-firmware)
