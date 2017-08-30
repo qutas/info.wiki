@@ -115,18 +115,21 @@ Once you have your environment up and running, launch the telop node (if it isn'
 **Note:** the flight controller may safety mechanisms inbuilt to ensure that a UAV is not left armed. Usually a flight controller will expect some kind of throttle input within 5 seconds of arming, otherwise it will disarm itself automatically. It is recommended that if you need a little time before take-off, but after arming the UAV, you should bump the throttle slightly then set it to 0 to ensure the UAV does not automatically disarm.
 
 **PX4 Only**
+
 With the PX4 firmware, we first must request off-board mode before continuing:
 ```
 rosrun mavros mavsys mode -c OFFBOARD
 ```
 
 **Robin Only**
+
 The default control mode for _robin_ is off-board mode. Ensure that the attitude setpoints have been accepted by the flight controller before continuing. The following message (or something similar should be in the MAVROS logs):
 ```
 [FCU] Off-board control connected!
 ```
 
 **All**
+
 It is recommended that you prepare another terminal with the disarm command ready, in case of emergency:
 ```sh
 rosrun mavros mavsafety disarm
