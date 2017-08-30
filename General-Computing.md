@@ -71,12 +71,12 @@ For further information on a good place to start, go check out the [Ubuntu Dual 
 
 ## Serial Access
 As a start point, or as a reliable backup, it may be desirable to configure a login prompt over a hardware serial line. In modern systems, first you must identify the serial port (in this example, we want to start the serial on "/dev/ttyS2"), then it should be as simple as running the following commands:
-```sh
+```bash
 systemctl enable serial-getty@ttyS2.service
 systemctl start serial-getty@ttyS2.service
 ```
 Or (as an example, to use the header Tx/Rx on a Raspberry Pi):
-```sh
+```bash
 systemctl enable serial-getty@ttyACM0.service
 systemctl start serial-getty@ttyACM0.service
 ```
@@ -120,7 +120,7 @@ For newer systems, the folder "/etc/interfaces.d/" can be used to configure mult
 Before continuing on with managed network solutions, there is a very important point to make: **ONLY ONE SOLUTION CAN BE USED AT A TIME**. If multiple solutions are used, there **WILL** be issues with your network connectivity. This means that once you install a network manager, you must disable the lines for devices configured in the "Quick Setup" process.
 
 Before continuing, note that a user may need to be in the "netdev" group to control these network managers:
-```sh
+```bash
 sudo usermod -aG netdev $USER
 ```
 Remember to log out and back in to make sure the group permissions are updated.
