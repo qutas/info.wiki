@@ -9,6 +9,7 @@
   * [Networking in Linux](General-Computing#networking-in-linux)
   * [Remote Access](General-Computing#remote-access)
   * [Time](General-Computing#time)
+  * [Changing Software Priority](General-Computing#changing-software-priority)
   * [Accessing USB Devices](General-Computing#accessing-usb-devices)
 * [**On-Board Computers**](On-Board-Computers)
   * [Comparison of On-Board Computers](On-Board-Computers#comparison-of-common-on-board-computers)
