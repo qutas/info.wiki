@@ -50,7 +50,7 @@ Some more advanced tools:
 ## Preparing a Work Environment
 Before we can dive into using Linux, we will need to install it in some manner.
 
-### The "Non-Committal" Way
+#### The "Non-Committal" Way
 The easiest way to try Linux in a semi-permanent fashion is to use virtualization. The typical method would be to use a hypervisor, such as "VirtualBox", to effectively emulate the entire system. This method will only create a Virtual Machine which exist as files on your hard drive, and are therefore very easy to uninstall when you are done with 
 
 As a suggestion, go check out [VirtualBox](https://www.virtualbox.org/) for further information.
@@ -64,7 +64,7 @@ There are main considerations that you should check before using a Virtual Machi
 
 One critical note to allow proper networking to the Virtual Machine, you will have to change the networking mode on to bridge networking (the exact setting in VirtualBox is labeled as "Bridged Adapter").
 
-### The "Right" Way
+#### The "Right" Way
 The "proper" way to install Linux is by actually installing it to the hard drive. This will get around all the disadvantages that the Virtual Machines suffer, but does require a bit more commitment and setup on the software side. If you are all ready running an operating system, such as Windows, your best option is to look into "dual booting", which will allow you to switch back and forth between the two systems.
 
 For further information on a good place to start, go check out the [Ubuntu Dual Boot guide](https://help.ubuntu.com/community/WindowsDualBoot) for further information.
@@ -89,7 +89,7 @@ The best way to list the available networking devices is with the following comm
 ifconfig
 ```
 
-### Quick Setup
+#### Quick Setup
 For most devices, the best place to start is by getting the ethernet port configured (if it isn't already). For most Ubuntu-type systems, there are two primary options for getting a basic connection up and running. 
 
 Going forward, if you are on a fresh system, you may find that there one device as already in the following files, the "loopback" interface. **THIS MUST NOT BE DISABLED UNDER ANY CIRCUMSTANCE**, as your terminal and many other system functions. It will look something like this for reference:
@@ -116,7 +116,7 @@ The system will need to be rebooted for the settings to be applied.
 
 For newer systems, the folder "/etc/interfaces.d/" can be used to configure multiple setups and devices. To use this option, simply create a file "/etc/interfaces.d/eth0.cfg" and add the same lines as above to it. This won't be covered here for brevity.
 
-### Automated/Managed
+#### Automated/Managed
 Before continuing on with managed network solutions, there is a very important point to make: **ONLY ONE SOLUTION CAN BE USED AT A TIME**. If multiple solutions are used, there **WILL** be issues with your network connectivity. This means that once you install a network manager, you must disable the lines for devices configured in the "Quick Setup" process.
 
 Before continuing, note that a user may need to be in the "netdev" group to control these network managers:
@@ -145,7 +145,7 @@ As far as network managers go, there are 3 main contenders (as of time of writin
 
 **Out of personal experience, wicd provides the most reliable and easiest to configure network manager``
 
-### Wireless Networking
+#### Wireless Networking
 Wireless networking can be configured in multiple different ways, depending on the application of your system.
 
 #### Using a Router
@@ -157,10 +157,55 @@ Allows the creation a dynamic networks using only the wireless chips on the devi
 #### Hotspots
 A newer configuration where a single device will act as a host/router, allowing other devices to connect to it and will assign IP addresses to each device. This is most useful for devices that need to be connected to for initial configuration, but do not need a permanent connection, or as an initial interface before a permanent configuration is set up.
 
-### WiFi issues
+#### WiFi issues
 Due to the way the 802.11 (WiFi) standard is defined, [there is a random and variable delay for a device to wait while the channel is busy](https://en.wikipedia.org/wiki/Timing_Synchronization_Function). Combined with general noise and interference, this can cause WiFi to be very unreliable, in respect to trying to maintain a low-latency transmission. Out of previous experience, WiFi cannot realistically be relied on for anything that requires a latency <50ms.
 
-Other issues to consider is how to handle disconnections, or devices not connecting in the first place. 
+Other issues to consider is how to handle disconnections, or devices not connecting in the first place.
+
+**Power Save Polling**
+
+One very common issue with wireless networking is power saving settings on WiFi devices. Most commonly, this is in the form of a setting called Power Save Polling (PSP or PS-Poll). **It is highly recommended that you disable this feature for any type of latency-critical connections).**
+
+The most common symptom of PSP causing latency issues is one-way latency to wireless devices. This can be tested for on a network with a wireless device, and some access to a wired device that supports some form of _ping_ command. If the pings from the wireless device to the wired device look something like the following:
+```
+Pinging 192.168.0.1 with 32 bytes of data:
+Reply from 192.168.0.1: time=3ms
+Reply from 192.168.0.1: time=3ms
+Reply from 192.168.0.1: time=4ms
+Reply from 192.168.0.1: time=6ms
+Reply from 192.168.0.1: time=4ms
+```
+And the pings from the wired device to the wireless device look something like the following:
+```
+Pinging 192.168.0.2 with 32 bytes of data:
+Reply from 192.168.0.2: time=244ms
+Reply from 192.168.0.2: time=59ms
+Reply from 192.168.0.2: time=79ms
+Reply from 192.168.0.2: time=4ms
+Reply from 192.168.0.2: time=100ms
+```
+Then your devices are most likely are suffering from PSP.
+
+For Windows devices:
+```
+Control Panel > Power Options > Change Plan Settings (for current/all plans)
+Wireless Adapter Settings > Power Saving Mode > Setting
+Set this to "Maximum Performance"
+```
+
+For Mac devices:
+```
+No fix currently known
+```
+
+For Linux devices:
+```
+$ sudo iw dev wlan0 set power_save off
+```
+Or:
+```
+$ sudo iwconfig wlan0 power off
+```
 
 ## Remote Access
 For most systems that are running without some form of easy access (e.g. an on-board computer), it is often desirable to have some form of method to access them remotely. The most versatile method is by using Secure Shell (SSH). SSH is a tool that allows us to log in as any user through a remote IP address.
@@ -208,10 +253,44 @@ chronyc tracking -a
 ```
 If the server you entered is listed near the top, then success!
 
+## Changing Software Priority
+When you run a program, it will generally be set to a priority common to all other software that has been run at a user level (i.e. not system-critical software). This means that all user-run processes will be given an equal chance to perform any necessary calculations. It may however be desirable for a program that is will use up a lot of resources, if given the chance, to run at a lower priority than other programs, to allow for a fairer sharing of resources. Likewise, it may be desirable for some mission-critical programs to run at a higher priority, to ensure that they are operating with the best possible conditions.
+
+In Linux, the priority of a process is controlled through two different scales. For most use cases, the scale of _niceness_ is what we can use to tell Linux to pay more attention to a process, or to be more likely to give it system resources when requested. The _niceness_ is a scale of -20 to +19, where; -20 will tell Linux to treat it with the highest priority, 0 is the default, and 19 will tell Linux that the process can but put on hold if a more important process needs to run.
+
+To run a program with a lower priority (a python script for example):
+```sh
+nice -10 python script.py
+```
+Or with a higher priority:
+```sh
+nice --10 python script.py
+```
+
+To reassign a program a different priority:
+```sh
+renice -n 10 -p 3534
+```
+Where `-n 10` will set the niceness value to `10`, and `-p 3534` is the target process ID.
+
+It may be possible to use pgrep to get the process name (take care using this in practice):
+```
+renice -n -10 -p $(pgrep some_program_name)
+```
+
+To set a negative niceness, you will have to execute the command as a root user (with `sudo`).
+
+The weight is roughly equivalent to 1024 / (1.25 ^ nice_value). As the nice value decreases the weight increases exponentially. The time-slice allocated for the process is proportional to the weight of the process divided by the total weight of all run-able processes ([Reference](https://unix.stackexchange.com/questions/89909/how-is-nice-working/90344#90344)).
+
+---
+**Note:** you should take care of assigning the niceness value. Setting a niceness of -20 may cause your programs to interfere with system-level programs (not good!). It is recommended that you set mission-critical programs to something around -10 to -15, and set non-critcal programs to something around +10 to +15. This way, leaving other programs that run at the default user level (0) will still remain in good shape, and you won't interfere with system-critical programs.
+
+---
+
 ## Accessing USB Devices
 In Linux, there is some devices that may not be accessible without the correct permissions.
 
-### USB Flash Drives
+#### USB Flash Drives
 Unlike a normal desktop computer set up to be used in a GUI, Linux won't automatically mount a USB flash drive so it can be accessed by a user.
 
 First we must create a mount point (a path that will allow us to access the device). Then we have to give the correct permissions so a user can read and write to the device (in this case, we give read/write for all users).
@@ -229,7 +308,7 @@ sync
 sudo umount /media/usb 
 ```
 
-### Serial Adapters
+#### Serial Adapters
 Before we can use a serial device such as a USB-Serial Converter, we must add our user to the "dialout" group. This will allow us to use any "/dev/ttyX" device.
 ```
 sudo usermod -aG dialout $USER
@@ -241,7 +320,7 @@ If we are using a pre-installed system, it is a good idea to remove the "modem m
 sudo apt remove modemmanager
 ```
 
-### Cameras & Video
+#### Cameras & Video
 Before we can use a video device such as a webcam, we must add our user to the "video" group. This will allow us to use any "/dev/videoX" device.
 ```
 sudo usermod -aG video $USER
