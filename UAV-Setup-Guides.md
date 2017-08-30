@@ -71,7 +71,7 @@ MAVROS started. MY ID 1.240, TARGET ID 1.1
 If you get more messages after that, then your configuration worked! If not, the you may have got your serial port or baud rate incorrect.
 
 
-## Making sure your indoor PX4-based UAV doesn't fly into the roof if something goes wrong
+## Making Sure Indoor PX4-Based UAVs do not Fly into the Roof if Something Goes Wrong
 By default, the PX4 Firmware failsafes are set to "Return to Launch" in the case of most emergencies. With the default parameters, this also means that the UAV will attempt to fly up to 30m, and navigate back to [0,0,30] before attempting a landing procedure.
 
 The ideal is to have the failsafe in any condition to land immediately.
