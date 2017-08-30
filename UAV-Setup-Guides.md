@@ -70,6 +70,20 @@ MAVROS started. MY ID 1.240, TARGET ID 1.1
 ```
 If you get more messages after that, then your configuration worked! If not, the you may have got your serial port or baud rate incorrect.
 
+
+## Making sure your indoor PX4-based UAV doesn't fly into the roof if something goes wrong
+By default, the PX4 Firmware failsafes are set to "Return to Launch" in the case of most emergencies. With the default parameters, this also means that the UAV will attempt to fly up to 30m, and navigate back to [0,0,30] before attempting a landing procedure.
+
+The ideal is to have the failsafe in any condition to land immediately.
+[Failsafe Settings](https://docs.qgroundcontrol.com/en/SetupView/Safety.html)
+
+If you are performing any type of navigation, you should be able to use the custom mode "AUTO.LAND" to request an immediate landing.
+
+---
+**Note:** Due to the constantly changing firmware, you should ensure you have some sort of plan in case of an emergency (i.e. manual override). There are many different parameters that control "AUTO" modes, so ensure you have set any that may relate to the modes you are trying to work with.
+
+---
+
 ## UAV Attitude Control through Teleoperation
 Before we continue, it is assumed that you are using a flight controller running a firmware that is compatible with the SET_ATTITUDE_TARGET MAVLINK message (such as the [PX4 Firmware](http://github.com/px4/Firmware) or [robin](http://github.com/qutas/robin)). It is also assumed that you have MAVROS up and running on, with a stable connection to the flight controller, you have enabled the setpoint_raw MAVROS plugin, and that you have a catkin workspace configured and ready to use.
 
@@ -93,8 +107,10 @@ nano teleop.launch
 
 For most flight controllers with a compass, the frame of reference for controlling the UAV must be the _world_ frame, so change the _frame\_id_ parameter to match. You can use the _axis/roll_, etc., parameters to set the joystick axis to match the expected function of the joystick. By default, this launch file _should_ be almost perfect for most low-cost joysticks (such as the "Logitech Extreme 3D Pro"). You should also configure _joy_ package parameters to select the correct joystick as well.
 
+---
 **Note:** If using a px4-based firmware, as of time of writing, they currently do not support mixed control of angular and rate setpoints. Be aware that yaw control may not work. i.e even if your joystick supports yaw, yaw rate commands will not work with angular commands for roll and pitch mode. Expect the UAV to orient with North on takeoff.
 
+---
 To test the configuration of the joystick, run the node, open rviz, and view the output pose of the teleop node:
 In terminal 1:
 ```sh
@@ -112,8 +128,10 @@ Next, prepare the UAV for flight and launch MAVROS. As your environment will mos
 
 Once you have your environment up and running, launch the telop node (if it isn't running already), disarm the safety on the UAV, and run the following commands to arm the UAV:
 
+---
 **Note:** the flight controller may safety mechanisms inbuilt to ensure that a UAV is not left armed. Usually a flight controller will expect some kind of throttle input within 5 seconds of arming, otherwise it will disarm itself automatically. It is recommended that if you need a little time before take-off, but after arming the UAV, you should bump the throttle slightly then set it to 0 to ensure the UAV does not automatically disarm.
 
+---
 **PX4 Only**
 
 With the PX4 firmware, we first must request off-board mode before continuing:
@@ -165,3 +183,11 @@ To use the _mavel_ package, you must give it a stable steam of odometry messages
 Once a stream of odometry measurements and setpoint commands has been established, then mavel will begin transmission of attitude and thrust setpoints. It is recommended that the navigation either does not send navigation goals until the UAV is armed and ready to fly (_mavel_ will send 0 attitude and thrust commands from launch to establish a steam with the autopilot).
 
 ## UAV Position Control with the PX4 Firmware
+TODO
+
+#### Temporary Resources
+[External Position Estimation](https://dev.px4.io/en/ros/external_position_estimation.html)
+[MAVROS Mocap Pose Plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate)
+[Offboard Control](https://dev.px4.io/en/ros/offboard_control.html)
+[MAVROS Offboard Example](https://dev.px4.io/en/ros/mavros_offboard.html)
+[QUTAS Sample Code for MAVROS Offboard](https://github.com/qutas/kinetic_sample_packages/tree/master/kinetic_sample_mavros_guider)
