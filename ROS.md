@@ -101,6 +101,13 @@ For more information on _rostopic_, check the [ROS Wiki](http://wiki.ros.org/ros
 
 For more information on _rosservice_, check the [ROS Wiki](http://wiki.ros.org/rosservice).
 
+#### rqt / rviz
+These packages can allow for assembling a nice GUI, or easy visualization of data. both programs allow you to add in additional plugins to enhance the experience.
+
+For more information on _rqt_, check the [ROS Wiki](http://wiki.ros.org/rqt).
+
+For more information on _rviz_, check the [ROS Wiki](http://wiki.ros.org/rviz).
+
 ## Writing ROS Nodes
 As previously described, ROS Nodes are simply individual programs that use ROS to communicate behind the scenes. This section will be a brief overview and breakdown of a basic Node written in both C++ and Python. In the C++ case, there are multiple ways in which this type of node could be constructed, but for the purposes of similarity, we will look at a class-based subscriber/publisher. 
 
