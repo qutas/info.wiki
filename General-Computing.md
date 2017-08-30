@@ -71,12 +71,12 @@ For further information on a good place to start, go check out the [Ubuntu Dual 
 
 ## Serial Access
 As a start point, or as a reliable backup, it may be desirable to configure a login prompt over a hardware serial line. In modern systems, first you must identify the serial port (in this example, we want to start the serial on "/dev/ttyS2"), then it should be as simple as running the following commands:
-```
+```sh
 systemctl enable serial-getty@ttyS2.service
 systemctl start serial-getty@ttyS2.service
 ```
 Or (as an example, to use the header Tx/Rx on a Raspberry Pi):
-```
+```sh
 systemctl enable serial-getty@ttyACM0.service
 systemctl start serial-getty@ttyACM0.service
 ```
@@ -120,7 +120,7 @@ For newer systems, the folder "/etc/interfaces.d/" can be used to configure mult
 Before continuing on with managed network solutions, there is a very important point to make: **ONLY ONE SOLUTION CAN BE USED AT A TIME**. If multiple solutions are used, there **WILL** be issues with your network connectivity. This means that once you install a network manager, you must disable the lines for devices configured in the "Quick Setup" process.
 
 Before continuing, note that a user may need to be in the "netdev" group to control these network managers:
-```
+```sh
 sudo usermod -aG netdev $USER
 ```
 Remember to log out and back in to make sure the group permissions are updated.
@@ -199,19 +199,19 @@ No fix currently known
 ```
 
 For Linux devices:
-```
-$ sudo iw dev wlan0 set power_save off
+```sh
+sudo iw dev wlan0 set power_save off
 ```
 Or:
-```
-$ sudo iwconfig wlan0 power off
+```sh
+sudo iwconfig wlan0 power off
 ```
 
 ## Remote Access
 For most systems that are running without some form of easy access (e.g. an on-board computer), it is often desirable to have some form of method to access them remotely. The most versatile method is by using Secure Shell (SSH). SSH is a tool that allows us to log in as any user through a remote IP address.
 
 With most distributed OS images, SSH will be enabled by default, all that is needed to log in is a username/password and the remote system's IP address. Most Linux systems will come with the SSH client pre-installed, and if the local system is running something like Windows, a program like "Putty" will need to be used. On Linux, simply run the command:
-```
+```sh
 ssh user@remote-ip
 ```
 For more powerful systems, it is also possible to achieve a Virtual Remote Connection (VNC), which will allow access to a desktop GUI on the remote system. As a good starting point, look into "TigerVNC" for more information.
@@ -244,11 +244,11 @@ Another fairly critical setting to configure is the "makestep" setting. This wil
 makestep 1.0 3
 ```
 Finally, run the following command to restart chrony:
-```
+```sh
 sudo systemctl restart chrony.service
 ```
 You can now run the following to see what server chrony has synced with (although it may take a few seconds):
-```
+```sh
 chronyc tracking -a
 ```
 If the server you entered is listed near the top, then success!
@@ -274,7 +274,7 @@ renice -n 10 -p 3534
 Where `-n 10` will set the niceness value to `10`, and `-p 3534` is the target process ID.
 
 It may be possible to use pgrep to get the process name (take care using this in practice):
-```
+```sh
 renice -n -10 -p $(pgrep some_program_name)
 ```
 
@@ -294,35 +294,35 @@ In Linux, there is some devices that may not be accessible without the correct p
 Unlike a normal desktop computer set up to be used in a GUI, Linux won't automatically mount a USB flash drive so it can be accessed by a user.
 
 First we must create a mount point (a path that will allow us to access the device). Then we have to give the correct permissions so a user can read and write to the device (in this case, we give read/write for all users).
-```
+```sh
 sudo mkdir /media/usb
 sudo chmod  g+rw,o+rw,u+rw /media/usb
 ```
 Next we can mount the device to the path we created (assuming you know the device and partition you want to mount).
-```
+```sh
 sudo mount /dev/sdX /media/usb 
 ```
 Lastly, remember to un-mount the device before you remove it from the system (we also use sync to check all data has been transferred)
-```
+```sh
 sync
 sudo umount /media/usb 
 ```
 
 #### Serial Adapters
 Before we can use a serial device such as a USB-Serial Converter, we must add our user to the "dialout" group. This will allow us to use any "/dev/ttyX" device.
-```
+```sh
 sudo usermod -aG dialout $USER
 ```
 Remember to log out and back in to make sure the group permissions are updated.
 
 If we are using a pre-installed system, it is a good idea to remove the "modem manager" package, as it tends to really mess with serial communications. As an example for Ubuntu:
-```
+```sh
 sudo apt remove modemmanager
 ```
 
 #### Cameras & Video
 Before we can use a video device such as a webcam, we must add our user to the "video" group. This will allow us to use any "/dev/videoX" device.
-```
+```sh
 sudo usermod -aG video $USER
 ```
 Remember to log out and back in to make sure the group permissions are updated.
