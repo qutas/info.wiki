@@ -64,7 +64,7 @@ To copy a file to your current directory:
 ```sh
 $ roscp package_name file_name.launch ./
 ```
-To copy a file somewhere else (and rename it if desired):
+To copy a file somewhere else, and rename it if desired (multiple examples):
 ```sh
 $ roscp package_name file_name.launch /home/user/file_name.launch
 $ roscp package_name file_name.launch ~/catkin_ws/launch/new_name.launch
@@ -76,6 +76,8 @@ For more information, check the [ROS Wiki](http://wiki.ros.org/rosbash).
 The _roslaunch_ package allows you to run a launch script to assist with automation, setting Node parameters, as well as many other features. It is extremely helpful when configuring a project that requires many different Nodes to be run, and will manage all of them through a single terminal.
 
 Most packages will provide example launch files which can be used to test or simply as a base to create your own launch files. It is highly recommended that you copy these files to a local directory before you modify them, as any updates to your system (for that package) may overwrite changes to the files.
+
+For more information, check the [ROS Wiki](http://wiki.ros.org/roslaunch).
 
 **Usage**:
 There are two different ways to run launch files; from a package, or with a file path.
@@ -91,6 +93,13 @@ $ roslaunch /home/user/file.launch
 $ roslaunch ~/catkin_ws/launch/file.launch
 $ roslaunch /usr/share/ros/launch/file.launch
 ```
+
+#### rostopic / rosservice
+These packages give access to a collection of tools to perform checks on topics, transferred data, generating fake data, run services from the command line (great for say, remotely arming a UAV, or commanding a mission to begin), as well as a lot of other diagnostic information.
+
+For more information on _rostopic_, check the [ROS Wiki](http://wiki.ros.org/rostopic).
+
+For more information on _rosservice_, check the [ROS Wiki](http://wiki.ros.org/rosservice).
 
 ## Writing ROS Nodes
 As previously described, ROS Nodes are simply individual programs that use ROS to communicate behind the scenes. This section will be a brief overview and breakdown of a basic Node written in both C++ and Python. In the C++ case, there are multiple ways in which this type of node could be constructed, but for the purposes of similarity, we will look at a class-based subscriber/publisher. 
