@@ -70,6 +70,75 @@ MAVROS started. MY ID 1.240, TARGET ID 1.1
 ```
 If you get more messages after that, then your configuration worked! If not, the you may have got your serial port or baud rate incorrect.
 
+## UAV Attitude Control through Teleoperation
+Before we continue, it is assumed that you are using a flight controller running a firmware that is compatible with the SET_ATTITUDE_TARGET MAVLINK message (such as the [PX4 Firmware](http://github.com/px4/Firmware) or [robin](http://github.com/qutas/robin)). It is also assumed that you have MAVROS up and running on, with a stable connection to the flight controller, you have enabled the setpoint_raw MAVROS plugin, and that you have a catkin workspace configured and ready to use.
+
+Firstly, download and compile the _teleop\_offboard\_attitude_ package:
+```sh
+cd ~/catkin_ws/src
+git clone https://github.com/qutas/teleop_offboard_attitude
+cd ~/catkin_ws
+catkin_make
+source ~/catkin_ws/devel/setup.bash
+```
+
+Before we attempt a flight, it is a good idea to ensure that the joystick is operating in the right frame of reference, and is rotating as expected.
+
+Copy the launch file to a local directory, and configure it:
+```sh
+cd ~/catkin_ws/launch
+roscp teleop_offboard_attitude teleop.launch ./
+nano teleop.launch
+```
+
+For most flight controllers with a compass, the frame of reference for controlling the UAV must be the _world_ frame, so change the _frame\_id_ parameter to match. You can use the _axis/roll_, etc., parameters to set the joystick axis to match the expected function of the joystick. By default, this launch file _should_ be almost perfect for most low-cost joysticks (such as the "Logitech Extreme 3D Pro"). You should also configure _joy_ package parameters to select the correct joystick as well.
+
+**Note:** If using a px4-based firmware, as of time of writing, they currently do not support mixed control of angular and rate setpoints. Be aware that yaw control may not work. i.e even if your joystick supports yaw, yaw rate commands will not work with angular commands for roll and pitch mode. Expect the UAV to orient with North on takeoff.
+
+To test the configuration of the joystick, run the node, open rviz, and view the output pose of the teleop node:
+In terminal 1:
+```sh
+roslaunch ~/catkin_ws/launch/teleop.launch
+```
+In terminal 2:
+```sh
+rviz
+```
+Add in a pose plugin, and set the topic to (by default `/teleop/goal/attitude`). Moving the joystick should show a representation of the joystick responding accordingly. This will not display rate commands. It is recommended that you check the attitude setpoint topic (by default `/mavros/setpoint_raw/attitude`) to ensure that moving other axes of the joystick (e.g. throttle, yaw) respond accordingly. Remember that all inputs in this mode are in the ENU frame.
+
+**Note:** The _teleop\_offboard\_attitude_ node will not output any commands until the joystick is first moved. Additionally, it will set all axis to their center point (i.e. thrust will be set to 0.5 when you first bump the remote). This is due to the way joysticks interface in Linux and is unavoidable. **For this reason, it is highly recommended that when you first start the node, you move the throttle axis, and reset it to 0 before continuing.**
+
+Next, prepare the UAV for flight and launch MAVROS. As your environment will most likely quite unique, this part won't have a guide.
+
+Once you have your environment up and running, launch the telop node (if it isn't running already), disarm the safety on the UAV, and run the following commands to arm the UAV:
+
+**Note:** the flight controller may safety mechanisms inbuilt to ensure that a UAV is not left armed. Usually a flight controller will expect some kind of throttle input within 5 seconds of arming, otherwise it will disarm itself automatically. It is recommended that if you need a little time before take-off, but after arming the UAV, you should bump the throttle slightly then set it to 0 to ensure the UAV does not automatically disarm.
+
+**PX4 Only**
+With the PX4 firmware, we first must request off-board mode before continuing:
+```
+rosrun mavros mavsys mode -c OFFBOARD
+```
+
+**Robin Only**
+The default control mode for _robin_ is off-board mode. Ensure that the attitude setpoints have been accepted by the flight controller before continuing. The following message (or something similar should be in the MAVROS logs):
+```
+[FCU] Off-board control connected!
+```
+
+**All**
+It is recommended that you prepare another terminal with the disarm command ready, in case of emergency:
+```sh
+rosrun mavros mavsafety disarm
+```
+
+Arm the UAV, then you should be in full control:
+```sh
+rosrun mavros mavsafety arm
+```
+
+Remember to disarm the UAV after the flight is completed.
+
 ## UAV Position Control with the QUTAS Flight Stack
 Due to the intricacies of using GPS enabled autopilots indoors, better results may be achieved using a ROS-based control stack to perform indoor position control of an autopilot. This provides the additional benefit being able to use a cheap flight controller rather than a complete autopilot.
 
@@ -91,3 +160,5 @@ As an example that may represent a typical indoor flying area, you will at least
 To use the _mavel_ package, you must give it a stable steam of odometry messages, as well as some form of navigation goals. The navigation goals, or setpoints, can be either position, velocity, or acceleration. The control is performed in the frame the odometry message is given in (e.g. world frame), so ensure that the setpoints are also in this frame.
 
 Once a stream of odometry measurements and setpoint commands has been established, then mavel will begin transmission of attitude and thrust setpoints. It is recommended that the navigation either does not send navigation goals until the UAV is armed and ready to fly (_mavel_ will send 0 attitude and thrust commands from launch to establish a steam with the autopilot).
+
+## UAV Position Control with the PX4 Firmware
