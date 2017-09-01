@@ -1,7 +1,7 @@
 ## Setting up the LAMP Stack
 In Ubuntu 16.04, you will need to install some dependencies before you can start doing any web integration:
 ```sh
-sudo apt install apache2 mysql-server 
+sudo apt install apache2 mysql-server python-mysql.connector
 sudo apt install php7.0 libapache2-mod-php7.0
 ```
 During the installation, you will be asked to setup an admin user account. For the purposes of this example, the username was chosen to be `root`, with the password `mysql`.
