@@ -8,9 +8,10 @@ Additionally, as of time of writing, it is important to note that there is no of
 
 **THIS IS NOT NECESSARY!**
 
-The ROS repositories include a per-compiled package for OpenCV that will automatically be installed when the vision_opencv package is installed.
+---
+**Note:** The ROS repositories include a per-compiled package for OpenCV that will automatically be installed when the vision_opencv package is installed. **Manually installing OpenCV for use with ROS will cause issues!**
 
-**Manually installing OpenCV for use with ROS will cause issues!**
+---
 
 So, make sure you use the pre-packaged solution, and follow the tutorials in the vision_opencv package for setting up your OpenCV environment. To start the actual development of your image processing software, the QUTAS repository offers the package kinetic_sample_packages, which include a very basic, but decent C++ template to get an image processing node up and running.
 
