@@ -22,8 +22,6 @@ Information on Linux and common issues
 A comparison on on-board computers and operating systems
 
 #### [ROS](ROS)
-[In Progress]
-
 A brief description of ROS and its applications
 
 #### [Sensors & Estimation](Sensors-&-Estimation)
