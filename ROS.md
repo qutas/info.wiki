@@ -341,7 +341,7 @@ export ROS_IP=192.168.1.XXX
 These variables need to be set on the slave:
 ```
 export ROS_IP=192.168.1.YYY
-export ROS_MASTER_URI=http://192.168.1.YYY:11311
+export ROS_MASTER_URI=http://192.168.1.XXX:11311
 ```
 To save some time, you could add the following function to the ".bashrc" file. This will allow you to call the command "kinetic" to automatically configure the ROS master, and allow you to call "kinetic 192.168.1.YYY".
 ```bash
