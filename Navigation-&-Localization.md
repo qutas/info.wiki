@@ -69,9 +69,27 @@ output_goal.pose = waypoint_list[waypoint_counter];
     # If current state matches goal state
         waypoint_counter++;
         output_goal.pose = waypoint_list[waypoint_counter];
-
 ```
 
+Now that we have a method for loading/generating sending goals, we just need a method to check when we have officially reached a goal. For position, the most common way to do this is through a radius-based technique. As we cannot be certain that a robot will be exactly at `x=1.0` (as it may be at `x=0.99999`), we usually rely on calculating the distance the robot is away from the goal, and having some sort of threshold to say that "close enough is good enough".
+
+For example, we can use the distance between the two positions, and Pythagoras's Theorem to calculate the radial distance, then compare that to some goal radius:
+```
+# The following are already known values: x_pos, y_pos, z_pos, x_goal, y_goal, z_goal
+delta_x = x_goal - x_pos
+delta_y = y_goal - y_pos
+delta_z = z_goal - z_pos
+
+r_dist = sqrt( delta_x*delta_x + delta_y*delta_y + delta_z*delta_z)
+
+# If the radial distance is less than 5cm
+if r_dist < 0.05
+    # The waypoint has been reached!
+```
+
+For orientation, there are a few ways that this can be handled. For a multirotor UAV, we are most likely only interested in the Yaw rotation. In this case, we can do a similar check to make sure the difference between the current yaw and the goal yaw is low (for example, less than 10°D).
+
+To further improve the the waypoint algorithms, there are a few small things that can be done. Firstly, it may be a good idea to ensure your robot is controlled well enough to reach your successfully (if the robot is not very precise, you may need a much larger waypoint radius). Secondly, it may be a good idea to make sure the robot remains within the waypoint for a specific amount of time (take a timestamp when the robot enters the waypoint, reset it if it leaves, and count if as reached if enough time has passed without a reset).
 
 
 #### Path Following
