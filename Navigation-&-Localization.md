@@ -3,7 +3,7 @@
 #### Simple Waypoints
 For a simple waypoint system, we would provide some form of goal state (pose, velocity, etc.) for the robot to reach. This process is considered simple for a few reasons. Firstly, it does not consider the robots current state (for example, the robot may be traveling very quickly and will not be able to stop in time). Secondly, it does not allow for any additional guiding of the robot (for example, it assumes that the robot will get from A to B as quickly as possible, do so safely, not hit anything along the way, etc.). Thirdly, it assumes that the robot is capable of reaching the desired state (for example, it cannot turn quick enough, it can't travel to a certain height, etc.). Regardless, a simple waypoint system is usually the first step to something smarter.
 
-[[https://raw.github.com/qutas/info/master/Resources/waypointFlowchart.png|alt=Basic Waypoint Flowchart]]
+[[https://raw.githubusercontent.com/qutas/info/master/Resources/waypointFlow.png|alt=Basic Waypoint Flowchart]]
 
 Continuing on, we will break down simple waypoint tracking in relation to navigating multirotor aircraft.
 
@@ -11,7 +11,7 @@ Firstly, it is assumed that the process of transmitting the current goal is bein
 
 Before creating any sort of waypoint/goal state list, we must first decide on what we will be trying to control. For a multirotor UAV, it is probably desirable to control the entire pose (i.e. position and orientation), thus we will require a list of poses to use as our goals. For integration with ROS, this works out quite well, as the current goal that will be transmitted will most likely be of the type `geometry_msgs/PoseStamped`, and we can simply override the our output pose goal with a pose goal from a list of `geometry_msgs/Pose` goals.
 
-**Python***
+**Python**
 ```Python
 from geometry_msgs.msg import PoseStamped
 from geometry_msgs.msg import Pose
@@ -21,6 +21,7 @@ global waypoint_counter
 global output_goal
 
 ...
+
 # Main
 
 waypoint_list = []
@@ -37,7 +38,7 @@ output_goal.pose = waypoint_list[waypoint_counter]
 
 # In a function that checks the current state of the robot
     # If current state matches goal state
-        waypoint_counter++
+        waypoint_counter += 1
         output_goal.pose = waypoint_list[waypoint_counter]
 ```
 
@@ -53,6 +54,7 @@ uint waypoint_counter = 0;
 geometry_msgs/PoseStamped output_goal;
 
 ...
+
 # Main
 # In a loop
     geometry_msgs::Pose tmp_wp;
