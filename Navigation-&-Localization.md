@@ -80,7 +80,7 @@ delta_x = x_goal - x_pos
 delta_y = y_goal - y_pos
 delta_z = z_goal - z_pos
 
-r_dist = sqrt( delta_x*delta_x + delta_y*delta_y + delta_z*delta_z)
+r_dist = sqrt( delta_x*delta_x + delta_y*delta_y + delta_z*delta_z )
 
 # If the radial distance is less than 5cm
 if r_dist < 0.05
