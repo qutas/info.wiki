@@ -186,8 +186,8 @@ Once a stream of odometry measurements and setpoint commands has been establishe
 TODO
 
 #### Temporary Resources
-[External Position Estimation](https://dev.px4.io/en/ros/external_position_estimation.html)
-[MAVROS Mocap Pose Plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate)
-[Offboard Control](https://dev.px4.io/en/ros/offboard_control.html)
-[MAVROS Offboard Example](https://dev.px4.io/en/ros/mavros_offboard.html)
-[QUTAS Sample Code for MAVROS Offboard](https://github.com/qutas/kinetic_sample_packages/tree/master/kinetic_sample_mavros_guider)
+* [External Position Estimation](https://dev.px4.io/en/ros/external_position_estimation.html)
+* [MAVROS Mocap Pose Plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate)
+* [Offboard Control](https://dev.px4.io/en/ros/offboard_control.html)
+* [MAVROS Offboard Example](https://dev.px4.io/en/ros/mavros_offboard.html)
+* [QUTAS Sample Code for MAVROS Offboard](https://github.com/qutas/kinetic_sample_packages/tree/master/kinetic_sample_mavros_guider)
