@@ -182,6 +182,11 @@ To use the _mavel_ package, you must give it a stable steam of odometry messages
 
 Once a stream of odometry measurements and setpoint commands has been established, then mavel will begin transmission of attitude and thrust setpoints. It is recommended that the navigation either does not send navigation goals until the UAV is armed and ready to fly (_mavel_ will send 0 attitude and thrust commands from launch to establish a steam with the autopilot).
 
+#### Configuring an Autopilot
+Depending on the autopilot you decide to use, you may need to configure it to be on the same frame of reference as what mavel is operation on (i.e. the same frame as the motion capture system, usually "map").
+
+In reality, this usually means sending information from your motion capture system to the autopilot so it can extract an heading reading (such that it knows which way is forward). If you are using _mavros_, you should be able to send the pose as measured by the motion capture system to the [_mocap\_pose\_estimate_ plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate), and it will handle the rest. There may also be some configuring of the autopilot to ensure it accepts this estimate, so make sure you refer to the autopilot documents for more information on this.
+
 ## UAV Position Control with the PX4 Firmware
 TODO
 
