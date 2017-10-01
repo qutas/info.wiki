@@ -95,7 +95,64 @@ To further improve the the waypoint algorithms, there are a few small things tha
 #### Path Following
 
 ## Grid-based Navigation
+It is often desirable to think about the environment in some sort of discrete grid as it allows us to say that at a very specific location, there is a specific thing that takes up a specific amount of space. While something similar can be achieved with a more free-form method, such as saying there is a circular object of a certain size at these coordinates, it can often be difficult to get decent estimates of these types of methods, which can lead to uncertainties of all different types.
+
+For such reasons, having a discrete grid to work in, one that says there is nothing in this location, but there is something in this other location, allows us to be much more general with the type of solution we implement.
+
 #### Navigating in a 2D Plane
+In the 2D plane, we can look at a grid that will approximate where we can and can't go. For most cases, the most realistic application of this is as a top-down view of the mapped area. Such a grid is usually referred to as an _occupancy grid_.
+
+![OccupancyGrid](https://raw.githubusercontent.com/qutas/info/master/Resources/occupancy.png)
+
+Within the mapped area, we may have certain obstacles that have been detected in some fashion (e.g. using a rangefinder), or are already known through some other means. In the example above, there are multiple blocks that have been placed in the mapped area, and then discretized in such a way that the shape is completely bounded by the grayed out sections of the map. In this case, this may tell the robot to avoid moving close to those regions, otherwise it may hit the objects.
+
+We can use the data provided by an occupancy grid to perform algorithms such as A* (or anything else of the like) to conveniently navigate around the room in an optimal manner (assuming that optimal in the case of the robot is the shortest path).
+
+One setback is that the occupancy grid data may not be formatted in a way that is easy to implement a navigation algorithm on (such as the data received by the ROS [Occupancy Grid](http://docs.ros.org/jade/api/nav_msgs/html/msg/OccupancyGrid.html) message). In this case, you may want to check out the [image processing documentation on handling remapped arrays](Image-Processing#working-with-a-1d-array).
+
+Furthermore, any implemented algorithms will expect starting and finish points to be in map coordinates, and will output the an goal steps in the same coordinates. Below is an example on converting between meters and map coordinates (and will get the center points of each grid location)
+
+**From World to Map**
+```python
+# Configure the map details
+map_origin_x = -2.0
+map_origin_y = -2.0
+map_resolution = 0.1
+
+# Known coordinates
+x = -0.9 # Map location width
+y = 1.0 # Map location height
+
+# Calculate offset from map origin in meters, then convert to map coords
+di = (x - map_origin_x) / map_resolution
+dj = (y - map_origin_y) / map_resolution
+
+# Round down or convert to integer
+i = floor(di)
+j = floor(dj)
+```
+
+**From Map to World**
+```python
+# Configure the map details
+map_origin_x = -2.0
+map_origin_y = -2.0
+map_resolution = 0.1
+
+# Known coordinates
+i = 10 # Map location width
+j = 30 # Map location height
+
+# Calculate offset from (0,0) in meters (plus half a square to center coordinate)
+dx = (i * map_resolution) + (map_resolution / 2)
+dy = (j * map_resolution) + (map_resolution / 2)
+
+# Final position in the world
+x = map_origin_x + dx
+y = map_origin_y + dy
+```
+
+As an additional idea, it may be good to inflate detected objects on the map in such a way that an additional buffer is in place, typically half this size of the robot. The reason for this is so that any pathplanning methods that are performed will then inherently take into consideration the size of the robot, such that the final navigation won't tell the robot to move too close to an obstacle, but rather as close as possible without breaking the buffer.
 
 #### Navigating in 3D Space
 
