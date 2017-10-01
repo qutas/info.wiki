@@ -49,10 +49,48 @@ Regardless of the chosen method for development, keep in mind the following two 
 * Make life as easy as possible during the development stages
 * Perform stress tests to ensure chosen hardware is capable of running the developed software
 
+## Code Snippets
+Below you can find a few small snippets of code to help you out with some common image manipulation tasks.
+
+#### Working with a 1D Array
+For most of our work, we would prefer to use 2D arrays to access the pixel locations in an image. Sometimes however, this is not possible. As an example, you might receive a message containing the raw image data, as a sort of flattened or reshaped array (just a long list of data of the image). In the case that you simply want to extract specific data from this image, or you want to overwrite specific pixels in the image, you have to use a specific technique, usually referred to as using the _stride of an array_.
+
+The stride of an array is usually just the width of the 2D array. That is, if we have a flattened image array, and we would like to treat it as a 2D, we can use the width of what the 2D array is supposed to be as the stride.
+
+As an example, assume we have a 2D binary image that has been flattened such that each row is appended to the last, making one long list of pixels. If we wanted to make some changes to the specific pixels `(x,y)`, we could do the following:
+
+```python
+#Create an empty image vector
+width = 640
+height = 480
+img = [bool] * width * height
+
+x = 10
+y = 40
+
+img[x + (y * width)] = True
+```
+
+This allows us to easily jump through an array to specific spots in an array. This method can also be expanded to account for additional data that may be compressed in, such as having a 3 channel image (RGB) all compressed into one vector.
+
+As an example, if we only wanted the _red_ channel at some point in an image that was compressed in a way such as [RGB, RGB, RGB, ...]:
+```python
+channels = 3
+width = 640
+height = 480
+img = [int] * channels * width * height
+
+x = 10
+y = 40
+c = 0 # channel offset (red: 0, green: 1, blue: 2)
+
+px_red = img[channels * (x + (y * width)) + c]
+```
+
 ## Optimizations
 Within the field of image processing, it is quite easy to forget just how much data is being manipulated.
 
-### Memory Management
+#### Memory Management
 An 800x600 RGB image, for example, will take up 1.3MB in memory, where as a 1920x1080 RGB image will take up 5.9MB. This may not seem like a lot when thinking about the gigabytes of RAM that may be available, but it still takes a long time to allocate room and move around that amount of data. For this reason, any sensible guide in the field of image processing (assuming it is for a _real_ programming language) will make use of two techniques to avoid re-allocating or moving so much data around in memory; pre-allocation and pointers.
 
 Pre-allocation is simply declaring a variable once (or as little as possible), and then re-using that variable. 
@@ -61,7 +99,7 @@ Pointers, on the other hand, make use of the fact that an image has already been
 
 More information on memory management can be found in the [OpenCV Docs](http://docs.opencv.org/2.4/doc/user_guide/ug_mat.html).
 
-### Efficient Program Structure
+#### Efficient Program Structure
 In image processing, the general flow of data in the program is to take a lot of data as an input, and output a small amount of data as a result, where a good analogue would be a funnel. We want to take megabytes of data, and somehow compress this all down to some arbitrary, yet relevant, information about the image.
 
 For this process, we ideally would like to perform as little work as possible on the current set of data we are working with. For example, consider trying to find the location of a red circle with a size between 200 and 400 pixels, in an 1920x1080x3 (RGB) image. One of the more optimal processes we could take is:
