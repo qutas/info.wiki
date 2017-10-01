@@ -59,6 +59,7 @@
   * [OpenCV & ROS](Image-Processing#opencv--ros)
   * [On-Board vs. Off-Board](Image-Processing#on-board-vs-off-board)
   * [Development Suggestions](Image-Processing#development-suggestions)
+  * [Code Snippets](Image-Processing#code-snippets)
   * [Optimizations](Image-Processing#optimizations)
 * [**Web Interfaces**](Web-Interfaces)
   * [Setting up the LAMP Stack](Web-Interfaces#setting-up-the-lamp-stack)
