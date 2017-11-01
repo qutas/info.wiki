@@ -55,13 +55,13 @@ Used to change directory into a package:
 $ roscd package_name
 ```
 
-#### Usage - rosed
+#### Usage - rosed:
 Directly edit a file from a package (you need to have the $EDITOR bash variable set to your text editor of choice first):
 ```sh
 $ rosed package_name file_name.launch
 ```
 
-#### Usage - roscp
+#### Usage - roscp:
 Copy a file from a package to somewhere else (acts very similar to the standard _cp_ command in Linux):
 To copy a file to your current directory:
 ```sh
