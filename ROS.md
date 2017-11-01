@@ -359,6 +359,7 @@ Here are some common issues you may face when trying to configure and use Distri
 #### "Couldn't find an AF_INET address for ..." error message in "node_A":
 * Most likely "node_B" that is publishing or subscribing to "node_A" has not configured ROS_IP correctly
 * Make sure ROS_IP matches the IP address of the computer the "node_B" is running on with: `echo $ROS_IP`
+* If your environment doesn't support using a hostname (i.e. you can't ping the other PC just using it's hostname), then you will have to set the do the do the following on each PC: `export ROS_HOSTNAME="$(hostname -I)"`
 * If you are running nodes in a Virtual Machine, you may have to use "Bridged Networking" for ROS distributed to work correctly.
 
 ### Automation
