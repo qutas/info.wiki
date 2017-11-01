@@ -24,42 +24,45 @@ This section will briefly outline some of the more standard commands and tools a
 
 Unless specifically stated, most of the following tools can be run from any directory, as they will automatically locate the necessary folders/packages within your environment.
 
-#### roscore
+### roscore
 The _roscore_ is the launches the ROS master interface, which organizes all running Nodes, and will handle service requests, among other things. It must be run to start the ROS environment (with the only exception being that the _roslaunch_ tool will start a _roscore_ in the background if one is not running already).
 
 For more information, check the [ROS Wiki](http://wiki.ros.org/roscore).
 
-**Usage**:
+#### Usage:
 ```sh
 $ roscore
 ```
 
-#### rosrun
+### rosrun
 The _rosrun_ command will automatically search for, and allow you to launch programs and Nodes from, specific packages. As long as you have your ROS installation sourced (most likely done automatically with your _.bashrc_ file), as well as any catkin workspaces, etc., _rosrun_ will be able to find packages, and launch programs, scripts, etc., from within them.
 
 Many packages will offer helper tools and scripts that can be run with _rosrun_. It is also a good way to quickly test software during development.
 
 For more information, check the [ROS Wiki](http://wiki.ros.org/rosbash#rosrun).
 
-**Usage**:
+#### Usage:
 ```sh
 $ rosrun package_name program_name
 ```
 
-#### roscd / roscp / rosed 
+### roscd / roscp / rosed 
 These tools can be used to perform specific functions on packages and files within your environment without the need to directly locate them in your filesystem.
 
-**roscd** - Used to change directory into a package:
+#### Usage - roscd:
+Used to change directory into a package:
 ```sh
 $ roscd package_name
 ```
 
-**rosed** - Directly edit a file from a package (you need to have the $EDITOR bash variable set to your text editor of choice first):
+#### Usage - rosed
+Directly edit a file from a package (you need to have the $EDITOR bash variable set to your text editor of choice first):
 ```sh
 $ rosed package_name file_name.launch
 ```
 
-**roscp** - Copy a file from a package to somewhere else (acts very similar to the standard _cp_ command in Linux):
+#### Usage - roscp
+Copy a file from a package to somewhere else (acts very similar to the standard _cp_ command in Linux):
 To copy a file to your current directory:
 ```sh
 $ roscp package_name file_name.launch ./
@@ -72,14 +75,14 @@ $ roscp package_name file_name.launch ~/catkin_ws/launch/new_name.launch
 
 For more information, check the [ROS Wiki](http://wiki.ros.org/rosbash).
 
-#### roslaunch
+### roslaunch
 The _roslaunch_ package allows you to run a launch script to assist with automation, setting Node parameters, as well as many other features. It is extremely helpful when configuring a project that requires many different Nodes to be run, and will manage all of them through a single terminal.
 
 Most packages will provide example launch files which can be used to test or simply as a base to create your own launch files. It is highly recommended that you copy these files to a local directory before you modify them, as any updates to your system (for that package) may overwrite changes to the files.
 
 For more information, check the [ROS Wiki](http://wiki.ros.org/roslaunch).
 
-**Usage**:
+#### Usage:
 There are two different ways to run launch files; from a package, or with a file path.
 
 From a package:
@@ -94,14 +97,14 @@ $ roslaunch ~/catkin_ws/launch/file.launch
 $ roslaunch /usr/share/ros/launch/file.launch
 ```
 
-#### rostopic / rosservice
+### rostopic / rosservice
 These packages give access to a collection of tools to perform checks on topics, transferred data, generating fake data, run services from the command line (great for say, remotely arming a UAV, or commanding a mission to begin), as well as a lot of other diagnostic information.
 
 For more information on _rostopic_, check the [ROS Wiki](http://wiki.ros.org/rostopic).
 
 For more information on _rosservice_, check the [ROS Wiki](http://wiki.ros.org/rosservice).
 
-#### rqt / rviz
+### rqt / rviz
 These packages can allow for assembling a nice GUI, or easy visualization of data. both programs allow you to add in additional plugins to enhance the experience.
 
 For more information on _rqt_, check the [ROS Wiki](http://wiki.ros.org/rqt).
@@ -115,12 +118,12 @@ For more information on the programming in ROS, and the other sorts of things th
 
 The source files for the following examples can be found in the [kinetic\_sample\_packages](https://gitgub.com/qutas/kinetic_sample_packages) repository. Before going to check these out, make sure you are familiar with the ROS package structure.
 
-#### ROS Node Example
+### ROS Node Example
 Below, we have the source code for the most basic _main_ of a Node (comments have been removed for brevity). We will also include the class in the same file (where as in the source examples, they are included from a separate class file).
 
 Both examples have been kept as similar as possible, and as such, only the python code will be explained in depth. It assumes that you are familiar with proper python layout.
 
-**Python Node**
+#### Python Node
 ```Python
 #!/usr/bin/env python
 import rospy
@@ -138,7 +141,7 @@ if __name__ == '__main__':
 		sp.shutdown()
 ```
 
-**C++ Node**
+#### C++ Node
 ```C++
 #include <ros/ros.h>
 ```
@@ -155,7 +158,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-**Node Explanation**
+#### Node Explanation
 ```Python
 rospy.init_node('spinner_py', anonymous=True)
 ```
@@ -178,14 +181,14 @@ The `rospy.spin()` function will lock the thread until something causes the Node
 
 In the C++ example, we only need to call `ros::spin();`, as the class destructors will handle the shutdown sequence automatically.
 
-**Spinner Class**
+### Spinner Class
 In the previous code, the `Spinner` class was used to handle all of the actual functionality of our Node. For the purposes of this example, our Node will perform 2 different functions to demonstrate the capabilities of ROS. This goes back to the previous discussion that a Node can have as many publishers and subscribers as it needs to.
 
 First off, we will create a timer to publish a message (a `std_msgs/Empty`) at a set interval. The reason for doing this over other methods that we can (reasonably) reliably have a function that executes every so often, and it also runs on the callback queue (i.e. as long as we do `rospy.spin()`, then the timer will run without interrupting our callbacks).
 
 Secondly, we will create a subscriber and publisher to listen for a specific type of message (a `geometry_msgs/TransformStamped`), and the re-publish the data as a different message type (a 'geometry_msgs/PoseStamped'). 
 
-**Python Spinner Class**
+#### Python Spinner Class
 ```Python
 from std_msgs.msg import Empty
 from geometry_msgs.msg import TransformStamped
@@ -223,7 +226,7 @@ class Spinner():
 		
 		self.pub_pose.publish(msg_out)
 ```
-**C++ Spinner Class**
+#### C++ Spinner Class
 ```C++
 #include <std_msgs/Empty.h>
 #include <geometry_msgs/TransformStamped.h>
@@ -275,7 +278,7 @@ class Spinner {
 };
 ```
 
-**Spinner Class Explanation**
+#### Spinner Class Explanation
 ```Python
 def __init__(self):
 	self.timer = rospy.Timer(rospy.Duration(1.0), self.callback_ping)
@@ -343,16 +346,38 @@ These variables need to be set on the slave:
 export ROS_IP=192.168.1.YYY
 export ROS_MASTER_URI=http://192.168.1.XXX:11311
 ```
-To save some time, you could add the following function to the ".bashrc" file. This will allow you to call the command "kinetic" to automatically configure the ROS master, and allow you to call "kinetic 192.168.1.YYY".
+
+### Common Issues
+Here are some common issues you may face when trying to configure and use Distributed ROS. Here we use "node_A" and "node_B" as an example of 2 nodes running on separate PCs. We assume that "node_A" is working as expected, with issues arising when trying to run "node_B".
+
+#### "ERROR: Unable to communicate with master!" when running "node_B":
+* Most likely the ROS_MASTER_URI has not been correctly set
+* Ensure you typed "http" and not "https"
+* Make sure you have added the port (:11311) to the end
+* If you are using a hostname, make sure you can 'ping', test using IP address instead.
+
+#### "Couldn't find an AF_INET address for ..." error message in "node_A":
+* Most likely "node_B" that is publishing or subscribing to "node_A" has not configured ROS_IP correctly
+* Make sure ROS_IP matches the IP address of the computer the "node_B" is running on with: `echo $ROS_IP`
+* If you are running nodes in a Virtual Machine, you may have to use "Bridged Networking" for ROS distributed to work correctly.
+
+### Automation
+To save some time when using a device that always connects to a separate ROS master, you could add the following commands to the ".bashrc" file. The ROS_IP business will automatically fill in the variable with your IP address (as long as you have a simple connection, and the device is connected when the terminal is opened), and you'll need to replace the IP address in the ROS_MASTER_URI. 
+```bash
+export ROS_IP=$(hostname -I)
+export ROS_MASTER_URI=http://192.168.1.YYY:11311
+```
+
+Furthermore, for a device that sometimes needs to be set up with Distributed ROS, you could add a bash function to your ".bashrc" file. This will allow you to run the command "kinetic" to automatically configure the ROS master. Running "kinetic" without any arguments will configure the terminal to be set up as the ROS master. Running the command "kinetic 192.168.1.YYY" will configure the terminal to connect to a ROS master on the IP: 192.168.1.YYY.
 ```bash
 kinetic() {
   # Setup for distributed ROS
-  export ROS_IP=$(ip addr | grep 'state UP' -A2 | tail -n1 | awk '{print $2}' | cut -f1  -d'/')
+  export ROS_IP="$(hostname -I)"
   echo "Identifying as: $ROS_IP"
   
   if [ "$#" -eq 1 ]
   then
-    export ROS_MASTER_URI=http://$1:11311
+    export ROS_MASTER_URI="http://$1:11311"
     echo "Connecting to: $ROS_MASTER_URI"
   fi
 }
