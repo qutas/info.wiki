@@ -24,8 +24,10 @@ sudo apt install ros-kinetic-mavros ros-kinetic-mavros-extras
 ```
 
 ---
-**Note:** In newer versions of MAVROS, you will also need to run: `sudo geographiclib-get-geoids egm96-5`
-
+**Note:** In newer versions of MAVROS, you will also need to run: 
+```sh
+sudo geographiclib-get-geoids egm96-5
+```
 ---
 
 From here, it is recommended that you look at the [MAVROS ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
