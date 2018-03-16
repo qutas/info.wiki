@@ -75,3 +75,5 @@
   * [UAV Attitude Control through Teleoperation](UAV-Setup-Guides#uav-attitude-control-through-teleoperation)
   * [UAV Position Control with the QUTAS Flight Stack](UAV-Setup-Guides#uav-position-control-with-the-qutas-flight-stack)
   * [UAV Position Control with the PX4 Firmware](https://github.com/qutas/info/wiki/UAV-Setup-Guides#uav-position-control-with-the-px4-firmware)
+* [**Software Configuration Guides**](Software-Guides)
+  * [Non-Standard Baud Rates for Pixhawk Variants](Software-Guides#non-standard-baud-rates-for-pixhawk-variants)
