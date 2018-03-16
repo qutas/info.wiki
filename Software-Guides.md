@@ -69,6 +69,6 @@ Rebooting.
 [100%] Built target upload
 ```
 
-Now you will have to open up QGCS, and reperform a few calibrations.
+Now you will have to open up QGCS, and redo the autopilot calibrations.
 
 You should also be able to connect the PixFalcon to MavROS using the USB serial adapter you have previously made (but remember to change the baud rate in the launch file to 921600)!
