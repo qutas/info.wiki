@@ -31,6 +31,7 @@ Another tool that may be useful for performing thrust and power calculations is 
 ## Maximum Take-Off Weight (MTOW)
 
 #### Fixed-Wing Aircraft
+[Coming Soon]
 
 #### Multirotor Aircraft
 A good rule-of-thumb to get the most out of the system when designing a multirotor aircraft is to specify your maximum load, then perform your motor design such that at 50% throttle (1/2 your maximum RPM), the system will output just enough thrust to hover. This design choice provides you with a good amount of fidelity for manoeuvring, while not putting too much load on your motors and ESCs during normal operation.
