@@ -30,5 +30,26 @@ While testing should be conducted to get real-world values, as a propellers shap
 #### Fixed-Wing Aircraft
 
 #### Multirotor Aircraft
+A good rule-of-thumb to get the most out of the system when designing a multirotor aircraft is to specify your maximum load, then perform your motor design such that at 50% throttle (1/2 your maximum RPM), the system will output just enough thrust to hover. This design choice provides you with a good amount of fidelity for manoeuvring, while not putting too much load on your motors and ESCs during normal operation.
 
+To get the specifications for the motors required, first decide on the mass. Next, you must decide on two things simultaneously: the frame design (+4, X4, X6, X8, etc, refer to the [QUTAS airframe page](Airframes)), to get the number of motors you will use, and the actual motors you could use to generate enough lift to match the required lift value (m2). The Kv rating of the motors, with their recommended propeller, should be a good starting point for the lift estimate, as you can fine tune your performance later by using different propellers.
 
+From here, you must then perform some form of comparison or trade-off to pick out your motor. Remember, you are aiming to achieve hover at 50% throttle. Take the following example:
+```
+Battery: 3S LiPo (~11.7V average over flight from discharge profile) 
+
+Airframe: X4 (quadcopter)
+Weight: 1.5kg
+
+Motor/Propeller:
+  Kv: 960
+  Max RPM: 11232
+  Prop: GWS RS 8x4.5 (typical multirotor propeller) 
+  Thrust: ~750g (from FlyBrushless Thrust Calculator)
+
+Max Thrust: 2.6kg (for 4 motors)
+50% Thrust: 1.3kg
+Hover Throttle: ~57% (Weight / Max Thrust)
+```
+
+This shows us that we could expect this combination to hover at ~57%, which is probably still quite acceptable. We didn't quite hit the 50% throttle mark, but at least we know that it won't be too far off. If we were really unhappy with these results, we might go for slightly larger motors, or if we would like to improve efficiency, we could look at using larger props to get a bit more thrust out (but manoeuvrability and performance would start slightly).
