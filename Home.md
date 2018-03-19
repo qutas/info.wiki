@@ -59,6 +59,11 @@ Descriptions of common airframes for fixed-wing and multirotor aircraft
 
 Comparison of power system configurations and battery types
 
+#### [Propulsion](Propulsion)
+[In Progress]
+
+Explanations and notes on performing thrust calculations for fixed-wing and multirotor aircraft
+
 #### [Image Processing](Image-Processing)
 A brief introduction to using OpenCV with ROS for on-board systems
 
