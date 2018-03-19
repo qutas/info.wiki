@@ -25,6 +25,8 @@ With all this established; for a relatively slow flight in clean air with no obj
 
 While testing should be conducted to get real-world values, as a propellers shape and design can have widely varying effects on the thrust profile, a fair amount of resources are available online to aid us in calculating a thrust estimate. If you know the type of propeller you are using, and the RPM your motor is capable of, you may be able to use a tool like the [FlyBrushless Thrust Calculator](http://www.flybrushless.com/tools/thrustCalc) to get a good estimate.
 
+Another tool that may be useful for performing thrust and power calculations is [eCalc](http://www.ecalc.ch/).
+
 ## Maximum Take-Off Weight (MTOW)
 
 #### Fixed-Wing Aircraft
