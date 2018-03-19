@@ -1,5 +1,3 @@
-# Propulsion
-
 ## Motor Dimensions & Sizing
 [Coming Soon]
 
