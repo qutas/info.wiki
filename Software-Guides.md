@@ -1,5 +1,3 @@
-# Software Configuration Guide
-
 ## Non-Standard Baud Rates for Pixhawk Variants
 Users of PixHawk and PixRacer should refer [here](http://dev.px4.io/offboard-control.html#2-enable-the-companion-computer-interface) before following this guide.
 
