@@ -64,6 +64,9 @@ Comparison of power system configurations and battery types
 
 Explanations and notes on performing thrust calculations for fixed-wing and multirotor aircraft
 
+#### [Imagery & Cameras](Imagery-&-Cameras)
+An overview on capturing imagery and similar sensor data, as well as a description camera types and useful software
+
 #### [Image Processing](Image-Processing)
 A brief introduction to using OpenCV with ROS for on-board systems
 
