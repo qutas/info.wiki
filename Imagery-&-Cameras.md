@@ -1,0 +1,16 @@
+## Imagery
+
+
+## Cameras
+
+
+## Useful Applications
+#### guvcview
+guvcview is a standardized camera interfacing application and is a great first step in making sure a uvc camera is functioning correctly.
+
+#### ROS Interfaces
+TODO: Put this in a comparison table
+- [uvc_camera](http://wiki.ros.org/uvc_camera)
+- [usbcam](http://wiki.ros.org/usbcam)
+- [cv_camera](http://wiki.ros.org/cv_camera)
+- [video_stream_opencv](http://wiki.ros.org/video_stream_opencv) - **This is the best one to date**
