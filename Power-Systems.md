@@ -10,7 +10,7 @@ The battery voltage is the voltage that should be supplied at the battery's term
 
 To get high voltage ratings, batteries are typically comprised of multiple cells wired in series. Depending on the type of battery, this information may or may not be provided. As a very basic example, Nickel-Metal Hydride (NiMH) type batteries (those typically used as the standard AA and AAA type batteries) are usually rated to 1.2V per cell. To achieve a higher voltage output using this technology, multiple of these cells are simply added in series.
 
-[[https://raw.githubusercontent.com/qutas/info/master/Resources/LiPoWiring.png|alt=LiPo Wiring Diagram]]
+[[https://raw.githubusercontent.com/qutas/info/master/Resources/LiPoWiring.jpg|alt=LiPo Wiring Diagram]]
 
 For example, a Lithium Polymer (LiPo) type battery may be labeled as `11.1V (3S)`. This would tell you that the battery will run flat at `11.1V`, and is actually comprised of `3` individual LiPo cells wired, with the `S` label meaning the cells are wired in series.
 
