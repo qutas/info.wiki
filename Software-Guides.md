@@ -137,6 +137,23 @@ After you manage to log in, you probably want to perform a system update:
 ```sh
 sudo apt update
 sudo apt upgrade
+```
+
+The last step in a typical upgrade is to set a custom hostname. When connected a properly configured router, this will allow you to connect to your onboard computer without needing to look up the IP address every time. You will have to change 2 files to correct set the host name (refer [here](General-Computing#gui-vs-cli) for some tips on using the command line). Replace `newhostname` with something else of your choosing (for a group project, something like "rpi-gX" may be a good choice).
+```sh
+sudo nano /etc/hosts
+# Add in a line at the top that says:
+127.0.0.1 newhostname
+```
+
+```sh
+sudo nano /etc/hostname
+# Replace the old name with the new one:
+newhostname
+```
+
+You should now reboot for everything to take effect and update correctly:
+```sh
 sudo reboot
 ```
 
