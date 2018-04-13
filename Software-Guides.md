@@ -70,3 +70,79 @@ Rebooting.
 Now you will have to open up QGCS, and redo the autopilot calibrations.
 
 You should also be able to connect the PixFalcon to MavROS using the USB serial adapter you have previously made (but remember to change the baud rate in the launch file to 921600)!
+
+## Preparing an Onboard Computer with ROS
+There are a few steps that are necessary to take to get your onboard computer running ROS. The first is to be aware that it is highly recommended (though not strictly necessary) to have the onboard computer running the correct version of Ubuntu for the ROS distribution you expect to run. As an example, the best choice for running ROS Kinetic is Ubuntu 16.xx, however, more information can be found on the [ROS installation guides](http://wiki.ros.org/kinetic/Installation/).
+
+#### Preparing the OS
+To begin, you will need to flash the OS image onto the SD card, disk, or hard-drive that your onboard computer will use. 
+
+Firstly, you will have to obtain the disk image of the OS that you wish to install. As an onboard computer typically will not have constant access to a monitor or display, it is recommended that you start with an image based off of Ubuntu Server. The server image is the same as normal Ubuntu, but does not come with a desktop installed by default (however if you change your mind later, the desktops are quite simple to install).
+
+For Raspberry Pi 2/3, the [Ubuntu Server 'Classic'](https://wiki.ubuntu.com/ARM/RaspberryPi) is recommended (make sure you get the correct image for RPi2 or RPi3).
+
+For Odroid devices, the appropriate [Ubuntu 'Minimal'](https://odroid.in/ubuntu_16.04lts/) is recommended (look for the images with '...minimal-odroid-xu4...' in the name for XU4 devices).
+
+To begin the flashing procedure:
+  1. Download [Etcher](https://etcher.io/)
+  2. Plug in your disk
+  3. Run Etcher
+  4. Select your disk image
+  5. Select the disk to flash the image to
+  6. Begin the flash
+
+Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
+
+#### First Boot
+It is recommended that you perform the first boot with the system configured as one of the following:
+- Plugged into a router (that you have access to see the connected system's IP addess) with an Ethernet cable
+- Plugged into a monitor/display with a keyboard and WiFi module attached (if not built in)
+
+If using the first method, you will need to SSH into your onboard computer to gain access to the command line. To do this, you will need to do the following:
+- From Windows:
+  - Use [putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
+  - Follow [this guide](https://www.ssh.com/ssh/putty/windows/)
+- From Linux:
+  - Follow [this guide](https://help.ubuntu.com/community/SSH/OpenSSH/ConnectingTo)
+
+The onboard computer typically has a single administrator account set up, with the credentials as follows (however they may be different):
+- Raspberry Pi:
+  - Username: ubuntu
+  - Password: ubuntu
+- ODroid:
+  - Username: root
+  - Password: odroid
+
+Once you are logged in, you should see a command prompt that looks something like the following:
+```sh
+user@linux $
+```
+Or:
+```sh
+root@linux #
+```
+
+If you see the second prompt with a `#`, this typically signifies that you are running as an administrator account. It is good practice (and necessary to run ROS properly) to set up a standard user account, and then re-log as the new user (replace `username` with something of your own):
+```sh
+useradd -m username
+passwd username
+```
+
+---
+**Note:** As you should be using a relatively standard Ubuntu system image, you should look up documentation and guides relating to software referencing Ubuntu, rather than your onboard computer type (i.e. "How to set up WiFi in Ubuntu" rather than "How to set up WiFi on a Raspberry Pi"). Failing to do so will most likely make a mess of your system image. Hardware issues (such as "How to enable the camera on Raspberry Pi") should still be fine.
+
+---
+
+After you manage to log in, you probably want to perform a system update:
+```sh
+sudo apt update
+sudo apt upgrade
+sudo reboot
+```
+
+Now your system should be functioning and up to date! The next step is to install ROS and any other software you might need.
+
+---
+**Note:** Depending on the OS image that you download, the system partition may automatically be resized on your first boot (Raspberry Pi images typically do this). To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition. A script to do this can be [found here](https://forum.odroid.com/viewtopic.php?f=52&t=2948).
+
+---
