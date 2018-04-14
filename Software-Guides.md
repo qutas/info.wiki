@@ -67,7 +67,7 @@ Rebooting.
 [100%] Built target upload
 ```
 
-Now you will have to open up QGCS, and redo the autopilot calibrations.
+Now you will have to open up QGCS, and redo the autopilot calibrations.sudo ln -s ./usr/lib/systemd/system/sshd.service ./etc/systemd/system/multi-user.target.wants/sshd.service
 
 You should also be able to connect the PixFalcon to MavROS using the USB serial adapter you have previously made (but remember to change the baud rate in the launch file to 921600)!
 
@@ -92,6 +92,23 @@ To begin the flashing procedure:
   6. Begin the flash
 
 Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
+
+#### Enable SSH
+In some cases, SSH does not come enabled by default. Depending on your disk image, you may be able to skip this section and come back to it later if you are getting the error "connection refused" when trying to log in via SSH.
+
+If you have access to a monitor and keyboard, you should be able to log in, access a terminal, and run the command:
+```sh
+sudo systemctl enable sshd.service
+sudo systemctl start sshd.service
+```
+
+If you only have access to the SD card, you should be able to do the following:
+- Connect the SD card to a computer running linux
+- Mount the SD card, and open a terminal in the root directory
+- Run the following command: 
+```sh
+sudo ln -s ./usr/lib/systemd/system/sshd.service ./etc/systemd/system/multi-user.target.wants/sshd.service
+```
 
 #### First Boot
 It is recommended that you perform the first boot with the system configured as one of the following:
