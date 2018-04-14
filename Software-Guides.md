@@ -102,7 +102,7 @@ sudo systemctl enable sshd.service
 sudo systemctl start sshd.service
 ```
 
-If you only have access to the SD card, you should be able to do the following:
+For a typical Ubuntu disk image, if you only have access to the SD card, you should be able to do the following:
 - Connect the SD card to a computer running linux
 - Mount the SD card, and open a terminal in the root directory
 - Run the following command: 
