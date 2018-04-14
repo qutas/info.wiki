@@ -85,4 +85,4 @@
   * [UAV Position Control with the PX4 Firmware](https://github.com/qutas/info/wiki/UAV-Setup-Guides#uav-position-control-with-the-px4-firmware)
 * [**Software Guides**](Software-Guides)
   * [Non-Standard Baud Rates for Pixhawk Variants](Software-Guides#non-standard-baud-rates-for-pixhawk-variants)
-  * [Preparing an Onboard Computer from scratch](Software-Guides#preparing-an-onboard-computer-from-scratch)
+  * [Preparing an Onboard Computer from Scratch](Software-Guides#preparing-an-onboard-computer-from-scratch)
