@@ -96,10 +96,20 @@ Once the flash is complete, you should be able to plug the disk back into the on
 #### Enable SSH
 In some cases, SSH does not come enabled by default. Depending on your disk image, you may be able to skip this section and come back to it later if you are getting the error "connection refused" when trying to log in via SSH.
 
+First off, make sure you have an ssh server installed:
+```sh
+sudo apt install openssh-server
+```
+
 If you have access to a monitor and keyboard, you should be able to log in, access a terminal, and run the command:
 ```sh
 sudo systemctl enable sshd.service
 sudo systemctl start sshd.service
+```
+Or in some versions:
+```sh
+sudo systemctl enable ssh.service
+sudo systemctl start ssh.service
 ```
 
 For a typical Ubuntu disk image, if you only have access to the SD card, you should be able to do the following:
