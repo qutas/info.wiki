@@ -79,7 +79,7 @@ To begin, you will need to flash the OS image onto the SD card, disk, or hard-dr
 
 Firstly, you will have to obtain the disk image of the OS that you wish to install. As an onboard computer typically will not have constant access to a monitor or display, it is recommended that you start with an image based off of Ubuntu Server. The server image is the same as normal Ubuntu, but does not come with a desktop installed by default (however if you change your mind later, the desktops are quite simple to install).
 
-For Raspberry Pi 2/3, the [Ubuntu MATE](https://ubuntu-mate.org/download/) is recommended (make sure you get the correct image for RPi2 or RPi3).
+For Raspberry Pi 2/3, the [Ubuntu MATE](https://ubuntu-mate.org/raspberry-pi/) is recommended (make sure you get the correct image for RPi2 or RPi3).
 
 For Odroid devices, the appropriate [Ubuntu 'Minimal'](https://odroid.in/ubuntu_16.04lts/) is recommended (look for the images with '...minimal-odroid-xu4...' in the name for XU4 devices).
 
