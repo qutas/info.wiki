@@ -13,8 +13,9 @@ guvcview is a standardized camera interfacing application and is a great first s
 
 #### ROS Interfaces
 TODO: Put this in a comparison table
-- [uvc_camera](http://wiki.ros.org/uvc_camera) - **Unsupported**
-- [libuvc_camera](http://wiki.ros.org/libuvc_camera) - **Unsupported**
-- [usb_cam](http://wiki.ros.org/usb_cam) - **Supports the widest range of cameras**
+- [uvc_camera](http://wiki.ros.org/uvc_camera) - Unsupported
+- [libuvc_camera](http://wiki.ros.org/libuvc_camera) - Unsupported
+- [usb_cam](http://wiki.ros.org/usb_cam) - Supports the widest range of cameras
 - [cv_camera](http://wiki.ros.org/cv_camera)
 - [video_stream_opencv](http://wiki.ros.org/video_stream_opencv) - **This is the best general purpose one to date**
+- [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node) - **This is the only option for interfacing with the Raspberry Pi Camera"
