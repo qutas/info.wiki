@@ -88,8 +88,8 @@ Once the flash is complete, you should be able to plug the disk back into the on
 This disk image can be [found here](TODO: Upload). Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
 
 #### Login details
-Username: pi
-Password: raspberry
+Username: `pi`
+Password: `raspberry`
 
 #### Installed Packages
 The following packages have been pre-installed and configured:
