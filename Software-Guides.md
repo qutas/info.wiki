@@ -71,6 +71,42 @@ Now you will have to open up QGCS, and redo the autopilot calibrations.sudo ln -
 
 You should also be able to connect the PixFalcon to MavROS using the USB serial adapter you have previously made (but remember to change the baud rate in the launch file to 921600)!
 
+## Flashing a Disk Image to an SD Card or eMMC Chip
+The first step is to select and download an actual disk image. This won't be covered in detail, however the guides below provide links to some potential disk images to use. The file you should prepare to be flashed should be a `.img` file.
+ 
+To begin the flashing procedure:
+  1. Download [Etcher](https://etcher.io/)
+  2. Plug in your disk
+  3. Run Etcher
+  4. Select your disk image
+  5. Select the disk to flash the image to
+  6. Begin the flash
+
+Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
+
+## Preparing the Pre-Compiled PiROS Raspberry Pi 3 Disk Image
+This disk image can be [found here](TODO: Upload). Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
+
+#### Installed Packages
+The following packages have been pre-installed and configured:
+- tmux
+- picocom
+- python
+- [wiringpi](http://wiringpi.com/) and [wiringpi-python](https://github.com/WiringPi/WiringPi-Python)
+- ROS
+  - vision-opencv
+  - raspicam_node
+  - mavros and mavros_extras
+
+#### Additional Configuration
+The following scripts are configured:
+- A graphical user interface can be started after logging in by running the command: `startx`
+- A ROS catkin workspace has already been setup: `~/catkin_ws/`
+- The hardware serial port `uart0` has been enabled ready for use as: `/dev/serial0`
+  - The command `picocom /dev/serial0` can be used to manually interface with the serial port
+  - A login can be enabled to allow interfacing without a screen or WiFi by running the command: `sudo systemctl enable serial-getty@serial0.service`
+- A launch file for Naze32 flight controllers running the robin firmware has been configured for `/dev/serial0`: `~/catkin_ws/launch/naze32.launch`
+
 ## Preparing an Onboard Computer from Scratch
 There are a few steps that are necessary to take to get your onboard computer running ROS. The first is to be aware that it is highly recommended (though not strictly necessary) to have the onboard computer running the correct version of Ubuntu for the ROS distribution you expect to run. As an example, the best choice for running ROS Kinetic is Ubuntu 16.xx, however, more information can be found on the [ROS installation guides](http://wiki.ros.org/kinetic/Installation/).
 
@@ -83,15 +119,7 @@ For Raspberry Pi 2/3, the [Ubuntu MATE](https://ubuntu-mate.org/raspberry-pi/) i
 
 For Odroid devices, the appropriate [Ubuntu 'Minimal'](https://odroid.in/ubuntu_16.04lts/) is recommended (look for the images with '...minimal-odroid-xu4...' in the name for XU4 devices).
 
-To begin the flashing procedure:
-  1. Download [Etcher](https://etcher.io/)
-  2. Plug in your disk
-  3. Run Etcher
-  4. Select your disk image
-  5. Select the disk to flash the image to
-  6. Begin the flash
-
-Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
+Follow [the instructions above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip) to flash the selected disk image. 
 
 #### Enable SSH
 In some cases, SSH does not come enabled by default. Depending on your disk image, you may be able to skip this section and come back to it later if you are getting the error "connection refused" when trying to log in via SSH.
