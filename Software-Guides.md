@@ -107,6 +107,9 @@ The following packages have been pre-installed and configured:
 The following scripts are configured:
 - A graphical user interface can be started after logging in by running the command: `startx`
 - A ROS catkin workspace has already been setup: `~/catkin_ws/`
+- Distributed ROS can be configured by running either of the following [kinetic](https://gist.github.com/pryre/37cb9d89aefc5479ca020b0abf0968f1) commands:
+  - To use this device as the ROS master: `kinetic`
+  - To connect to another device that is the ROS master (replace the IP with the actual IP or hostname): `kinetic 192.168.1.2` or `kinetic otherdevice`
 - The hardware serial port `uart0` has been enabled ready for use as: `/dev/serial0`
   - The command `picocom /dev/serial0` can be used to manually interface with the serial port
   - A login can be enabled to allow interfacing without a screen or WiFi by running the command: `sudo systemctl enable serial-getty@serial0.service`
@@ -167,8 +170,8 @@ If using the first method, you will need to SSH into your onboard computer to ga
 
 The onboard computer typically has a single administrator account set up, with the credentials as follows (however they may be different):
 - Raspberry Pi:
-  - Username: ubuntu
-  - Password: ubuntu
+  - Username: pi
+  - Password: raspberry
 - ODroid:
   - Username: root
   - Password: odroid
