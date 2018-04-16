@@ -1,3 +1,147 @@
+## Understanding Spatial Transformations
+Most of the information you come across regarding navigation will be in the form of a _pose_, which is describes an object's translation and rotation in 3D space with respect to some reference location (this may be the center of the room, another object, or something completely arbitrary). The idea being that with just this information, you can figure out exactly where in the environment an object is and how it is oriented. Depending on your background, you may already be familiar with one of the following notations:
+- Euler Notation:
+  - Position (XYZ)
+  - Euler Angles (RPY)
+- Quaternion Notation:
+  - Position (XYZ)
+  - Quaternion (XYZW)
+- Matrix Notation:
+  - Position (XYZ)
+  - Rotation Matrix (3x3 Matrix)
+
+You may notice that each of these notations are quite similar, and that's because they are. Each notation has a common position or _translation_ component, while their description of the relative rotation is slightly different. The most important thing to realize is that no matter what the notation is used, the fundamental data (that is, a relative translation and rotation) represented by all 3 will be exactly the same.
+
+#### Translational Component
+The translation component of a _pose_ simply represents how far an object is from the reference location. To locate the object relative to the reference location, we simply have to add the object's translation component to the reference's translation component:
+```
+x_object = x_reference + x_relative
+y_object = y_reference + y_relative
+z_object = z_reference + z_relative
+```
+If you are using the center of the room as the reference zero location (X=0,Y=0,Z=0), then the translational component of the _pose_ is the objects location.
+
+#### Rotational Component
+The rotational component of a _pose_ can vary in notation, but it fundamentally represents the relative rotation from one object to another. The 3 most common representations for a relative rotation are:
+- Euler Angles (RPY)
+  - Uses the classic "Roll", "Pitch", "Yaw" as a description
+  - Is the most compact way to describe a rotation in 3D space
+  - Has issues with convention as it must be decoded the same way it is encoded
+  - Suffers from the [gimbal lock](https://en.wikipedia.org/wiki/Gimbal_lock) problem
+- Quaternion (XYZW)
+  - Defines an axis of rotation (the vector XYZ) and a rotation angle around that (W)
+  - **Can be easily multiplied with another Quaternion to "add" rotations together**
+  - Is the most efficient way to avoid the [gimbal lock](https://en.wikipedia.org/wiki/Gimbal_lock) problem.
+- Rotation Matrix (3x3)
+  - A 3x3 matrix that can be directly multiplied with a vector to rotate it
+  - **Can be easily multiplied with another Rotation Matrix to "add" rotations together**
+
+As a reminder, all 3 methods of writing rotation data are comparable, however depending on your application, may not be the best choice.
+
+If you are using the center of the room as the reference zero rotation, then the rotational component of the _pose_ is the objects rotation.
+
+#### Mathematical Properties
+While a _pose_ can be written as a any of the descriptions listed above, the most useful general notation is the 3D [Affine Transformation](https://en.wikipedia.org/wiki/Affine_transformation). This transformation consists of a 4x4 matrix that contains the relative rotation matrix and relative translation vector:
+```
+R11 R12 R13 X
+R21 R22 R23 Y
+R31 R32 R33 Z
+  0   0   0 1
+```
+
+While this transformation will not be discussed in detail, it is good to be aware of the following:
+- Multiplying two of these transformations together allows an easy method to chain together relative transformations
+- There is an inverse calculation that can be used to easily "undo" or "go backwards" with the relative transformations
+
+#### Euler Angle and Quaternion Transformations
+This assumes the use of the typical ZYX format used in aerospace and standard ROS types.
+
+For Python:
+```python
+def quaternion_to_rpy(q):
+	if not isinstance(q, Quaternion):
+		raise TypeError('Input should be a geometry_msgs/Quaternion')
+
+	q2sqr = q.y * q.y;
+	t0 = -2.0 * (q2sqr + q.z * q.z) + 1.0
+	t1 = 2.0 * (q.x * q.y + q.w * q.z)
+	t2 = -2.0 * (q.x * q.z - q.w * q.y)
+	t3 = 2.0 * (q.y * q.z + q.w * q.x)
+	t4 = -2.0 * (q.x * q.x + q2sqr) + 1.0
+
+	if(t2 > 1.0):
+		t2 = 1.0
+	elif(t2 < -1.0):
+		t2 = -1.0
+
+	e = Vector3()
+    e.x = atan2(t3, t4);
+    e.y = asin(t2);
+    e.z = atan2(t1, t0);
+
+    return e
+
+def rpy_to_quaternion(e):
+	if not isinstance(e, Vector3):
+		raise TypeError('Input should be a geometry_msgs/Vector3 (as RPY)')
+
+    t0 = cos(e.z * 0.5);
+    t1 = sin(e.z * 0.5);
+    t2 = cos(e.x * 0.5);
+    t3 = sin(e.x * 0.5);
+    t4 = cos(e.y * 0.5);
+    t5 = sin(e.y * 0.5);
+
+	q = Quaternion()
+    q.w = t2 * t4 * t0 + t3 * t5 * t1;
+    q.x = t3 * t4 * t0 - t2 * t5 * t1;
+    q.y = t2 * t5 * t0 + t3 * t4 * t1;
+    q.z = t2 * t4 * t1 - t3 * t5 * t0;
+
+    return q
+```
+
+For C++:
+```c++
+geometry_msgs::Vector3 quaternion_to_rpy(geometry_msgs::Quaternion q) {
+    geometry_msgs::Vector3 e;
+
+    double q2sqr = q.y * q.y;
+    double t0 = -2.0 * (q2sqr + q.z * q.z) + 1.0;
+    double t1 = +2.0 * (q.x * q.y + q.w * q.z);
+    double t2 = -2.0 * (q.x * q.z - q.w * q.y);
+    double t3 = +2.0 * (q.y * q.z + q.w * q.x);
+    double t4 = -2.0 * (q.x * q.x + q2sqr) + 1.0;
+
+    t2 = t2 > 1.0 ? 1.0 : t2;
+    t2 = t2 < -1.0 ? -1.0 : t2;
+
+    e.x = atan2(t3, t4);
+    e.y = asin(t2);
+    e.z = atan2(t1, t0);
+
+    return e;
+}
+
+geometry_msgs::Quaternion rpy_to_quaternion(geometry_msgs::Vector3 e) {
+    geometry_msgs::Quaternion q;
+
+    double t0 = cos(e.z * 0.5);
+    double t1 = sin(e.z * 0.5);
+    double t2 = cos(e.x * 0.5);
+    double t3 = sin(e.x * 0.5);
+    double t4 = cos(e.y * 0.5);
+    double t5 = sin(e.y * 0.5);
+
+    q.w = t2 * t4 * t0 + t3 * t5 * t1;
+    q.x = t3 * t4 * t0 - t2 * t5 * t1;
+    q.y = t2 * t5 * t0 + t3 * t4 * t1;
+    q.z = t2 * t4 * t1 - t3 * t5 * t0;
+
+    return q;
+}
+```
+
 ## Navigation Techniques
 
 #### Simple Waypoints
