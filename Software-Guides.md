@@ -89,6 +89,7 @@ This disk image can be [found here](TODO: Upload). The image itself is ~5.3GB, s
 
 #### Login details
 Username: `pi`
+
 Password: `raspberry`
 
 #### Installed Packages
