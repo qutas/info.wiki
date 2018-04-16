@@ -85,7 +85,7 @@ To begin the flashing procedure:
 Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
 
 ## Preparing the Pre-Compiled PiROS Raspberry Pi 3 Disk Image
-This disk image can be [found here](TODO: Upload). The image itself is ~5.3GB, so you will most likely need an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
+This disk image can be [found here](https://cloudstor.aarnet.edu.au/plus/s/cI0GfhbqmLQEeX6). The image itself is ~5.3GB, so you will most likely need an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
 
 #### Login details
 Username: `pi`
