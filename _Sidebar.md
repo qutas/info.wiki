@@ -44,6 +44,7 @@
   * [Navigation Techniques](Navigation-&-Localization#navigation-techniques)
   * [Grid-Based Navigation](Navigation-&-Localization#grid-based-navigation)
   * [Localization Methods](Navigation-&-Localization#localization-methods)
+  * [Basic Waypoint Example in ROS (Python)](Navigation-&-Localization#basic-waypoint-example-in-ros-python)
 * [**Communications**](Communications)
   * [Protocols](Communications#protocols)
   * [Hardware](Communications#hardware)
