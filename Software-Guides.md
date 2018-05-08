@@ -84,6 +84,38 @@ To begin the flashing procedure:
 
 Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
 
+## Resizing the Primary File System
+
+Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
+
+Firstly, login to the computer via SSH (described below) or by using a monitor, and download the script to do this can be [found here](https://github.com/qutas/info/blob/master/Scripts/resize.sh):
+```sh
+wget https://raw.githubusercontent.com/qutas/info/master/Scripts/resize.sh
+```
+
+Next, prepare the script to be executed and then run it:
+```sh
+chmod +x resize.sh
+sudo ./resize.sh
+```
+
+You should see something like the following:
+```sh
+Found the start point of mmcblk0p2: 266240
+Ok, Partition resized, please reboot now
+Once the reboot is completed please run this script agai
+```
+
+Now you will need to reboot the device:
+```sh
+sudo reboot
+```
+
+Finally, run the script a second time to complete the process:
+```sh
+sudo ./resize.sh
+```
+
 ## Preparing the Pre-Compiled PiROS Raspberry Pi 3 Disk Image
 This disk image can be [found here](https://cloudstor.aarnet.edu.au/plus/s/cI0GfhbqmLQEeX6). The image itself is ~5.3GB, so you will most likely need an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
 
@@ -221,8 +253,3 @@ sudo reboot
 ```
 
 Now your system should be functioning and up to date! The next step is to install ROS and any other software you might need.
-
----
-**Note:** Depending on the OS image that you download, the system partition may automatically be resized on your first boot (Raspberry Pi images typically do this). To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition. A script to do this can be [found here](https://forum.odroid.com/viewtopic.php?f=52&t=2948).
-
----
