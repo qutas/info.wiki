@@ -86,6 +86,7 @@
   * [UAV Position Control with the PX4 Firmware](https://github.com/qutas/info/wiki/UAV-Setup-Guides#uav-position-control-with-the-px4-firmware)
 * [**Software Guides**](Software-Guides)
   * [Flashing a Disk Image to an SD Card or eMMC Chip](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip)
+  * [Resizing the Primary File System](Software-Guides#resizing-the-primary-file-system)
   * [Preparing the Pre-Compiled PiROS Raspberry Pi 3 Disk Image](Software-Guides#preparing-the-pre-compiled-piros-raspberry-pi-3-disk-image)
   * [Non-Standard Baud Rates for Pixhawk Variants](Software-Guides#non-standard-baud-rates-for-pixhawk-variants)
   * [Preparing an Onboard Computer from Scratch](Software-Guides#preparing-an-onboard-computer-from-scratch)
