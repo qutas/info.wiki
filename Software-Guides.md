@@ -88,7 +88,7 @@ Once the flash is complete, you should be able to plug the disk back into the on
 
 Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
 
-Firstly, login to the computer via SSH (described below) or by using a monitor, and download the script to do this can be [found here](https://github.com/qutas/info/blob/master/Scripts/resize.sh):
+Firstly, login to the computer via SSH (described below) or by using a monitor, and download the script (which can also be [found here](https://github.com/qutas/info/blob/master/Scripts/resize.sh)):
 ```sh
 wget https://raw.githubusercontent.com/qutas/info/master/Scripts/resize.sh
 ```
