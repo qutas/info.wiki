@@ -147,6 +147,30 @@ The following scripts are configured:
   - A login can be enabled to allow interfacing without a screen or WiFi by running the command: `sudo systemctl enable serial-getty@serial0.service`
 - A launch file for Naze32 flight controllers running the robin firmware has been configured for `/dev/serial0`: `~/catkin_ws/launch/naze32.launch`
 
+#### WiFi Issues and Initial Connection
+With the image that was initially released, the correct WiFi drivers were not included. A script has been created to fix this if you have already flashed the disk image. One the RPi
+```sh
+wget https://raw.githubusercontent.com/qutas/info/master/Scripts/wifi_drivers.sh
+chmod +x wifi_drivers.sh
+./wifi_drivers.sh
+sudo reboot
+```
+
+The WiFi device should now be good to continue.
+
+To perform the initial connection, you can use NetworkManager to handle everything. To perform a scan of available WiFi networks:
+```sh
+sudo nmcli device wifi rescan
+sudo nmcli device wifi list
+```
+
+Once you see your WiFi network, you can connect like so:
+```sh
+sudo nmcli device wifi connect WIFINAME password WIFIPASSWORD
+```
+
+The connection should now be active, and will automatically connect when on your next boot. Note that as the WiFi connection is a new connection to the router, you may need to find the new IP address before you can reconnect.
+
 ## Preparing an Onboard Computer from Scratch
 There are a few steps that are necessary to take to get your onboard computer running ROS. The first is to be aware that it is highly recommended (though not strictly necessary) to have the onboard computer running the correct version of Ubuntu for the ROS distribution you expect to run. As an example, the best choice for running ROS Kinetic is Ubuntu 16.xx, however, more information can be found on the [ROS installation guides](http://wiki.ros.org/kinetic/Installation/).
 
