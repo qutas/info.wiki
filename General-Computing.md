@@ -89,7 +89,7 @@ The best way to list the available networking devices is with the following comm
 ifconfig
 ```
 
-For most systems, there are two primary options for getting a basic connection up and running, either configuring a connection manually, or using a network manager to handle all of the hard work in the background. If you are using a system that has a pre-packaged OS (like Ubuntu) you probably want to skip to the [Automated/Managed](General-Computing#automated_managed) section.
+For most systems, there are two primary options for getting a basic connection up and running, either configuring a connection manually, or using a network manager to handle all of the hard work in the background. If you are using a system that has a pre-packaged OS (like Ubuntu) you probably want to skip to the [Automated/Managed](General-Computing#automatedmanaged) section.
 
 #### Manual Setup
 For most devices, the best place to start is by getting the ethernet port configured (if it isn't already).
