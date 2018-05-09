@@ -122,8 +122,6 @@ The system will need to be rebooted for the settings to be applied.
 For newer systems, the folder "/etc/interfaces.d/" can be used to configure multiple setups and devices. To use this option, simply create a file "/etc/interfaces.d/eth0.cfg" and add the same lines as above to it. This won't be covered here for brevity.
 
 #### Automated/Managed
-Before continuing on with managed network solutions, there is a very important point to make: **ONLY ONE SOLUTION CAN BE USED AT A TIME**. If multiple solutions are used, there **WILL** be issues with your network connectivity. This means that once you install a network manager, you must disable the lines for devices configured in the "Quick Setup" process.
-
 Before continuing, note that a user may need to be in the "netdev" group to control these network managers:
 ```sh
 sudo usermod -aG netdev $USER
@@ -131,6 +129,12 @@ sudo usermod -aG netdev $USER
 Remember to log out and back in to make sure the group permissions are updated.
 
 If you are using a user-friendly OS (like Ubuntu), there's a good change that NetworkManager is already set up and configured, so you should probably start there.
+
+
+---
+**Note:** With managed network solutions, there is a very important point to make: **only one solution can be used at a time**. If multiple solutions are used, there **will** be issues with your network connectivity. This means that once you install a network manager, you must disable the lines for devices configured in the "Quick Setup" process.
+
+---
 
 As far as network managers go, there are 3 main contenders (as of time of writing):
 * **NetworkManager** - A very configurable, expandable, and scalable network manager
