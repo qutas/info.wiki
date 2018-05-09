@@ -89,14 +89,19 @@ The best way to list the available networking devices is with the following comm
 ifconfig
 ```
 
-#### Quick Setup
-For most devices, the best place to start is by getting the ethernet port configured (if it isn't already). For most Ubuntu-type systems, there are two primary options for getting a basic connection up and running. 
+For most systems, there are two primary options for getting a basic connection up and running, either configuring a connection manually, or using a network manager to handle all of the hard work in the background. If you are using a system that has a pre-packaged OS (like Ubuntu) you probably want to skip to the [Automated/Managed](General-Computing#automated_managed) section.
 
-Going forward, if you are on a fresh system, you may find that there one device as already in the following files, the "loopback" interface. **THIS MUST NOT BE DISABLED UNDER ANY CIRCUMSTANCE**, as your terminal and many other system functions. It will look something like this for reference:
+#### Manual Setup
+For most devices, the best place to start is by getting the ethernet port configured (if it isn't already).
+
+---
+**Note:** Going forward, if you are on a fresh system, you may find that there one device as already in the following files, the "loopback" interface. **THIS MUST NOT BE DISABLED UNDER ANY CIRCUMSTANCE**, as your terminal and many other system functions. It will look something like this for reference:
 ```
 auto lo
 iface lo inet loopback
 ```
+
+---
 
 For most backwards compatibility, edit the file "/etc/interfaces" and ensure the following lines are there.
 
@@ -125,6 +130,8 @@ sudo usermod -aG netdev $USER
 ```
 Remember to log out and back in to make sure the group permissions are updated.
 
+If you are using a user-friendly OS (like Ubuntu), there's a good change that NetworkManager is already set up and configured, so you should probably start there.
+
 As far as network managers go, there are 3 main contenders (as of time of writing):
 * **NetworkManager** - A very configurable, expandable, and scalable network manager
   * Start with `sudo systemctl start NetworkManager.service`
@@ -142,8 +149,6 @@ As far as network managers go, there are 3 main contenders (as of time of writin
   * Can be controlled through the command line with `connmanctl`
   * Can be controlled through a GUI with `cmst`
   * Can only have one connection active at any one time
-
-**Out of personal experience, wicd provides the most reliable and easiest to configure network manager``
 
 #### Wireless Networking
 Wireless networking can be configured in multiple different ways, depending on the application of your system.
