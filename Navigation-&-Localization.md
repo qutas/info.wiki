@@ -75,24 +75,21 @@ def quaternion_to_rpy(q):
 		t2 = -1.0
 
 	e = Vector3()
-    e.x = atan2(t3, t4);
-    e.y = asin(t2);
-    e.z = atan2(t1, t0);
+    roll = atan2(t3, t4);
+    pitch = asin(t2);
+    yaw = atan2(t1, t0);
 
-    return e
+    return (roll,pitch,yaw)
 
-def rpy_to_quaternion(e):
-	if not isinstance(e, Vector3):
-		raise TypeError('Input should be a geometry_msgs/Vector3 (as RPY)')
+def rpy_to_quaternion(roll,pitch,yaw):
+    t0 = cos(yaw * 0.5);
+    t1 = sin(yaw * 0.5);
+    t2 = cos(roll * 0.5);
+    t3 = sin(roll * 0.5);
+    t4 = cos(pitch * 0.5);
+    t5 = sin(pitch * 0.5);
 
-    t0 = cos(e.z * 0.5);
-    t1 = sin(e.z * 0.5);
-    t2 = cos(e.x * 0.5);
-    t3 = sin(e.x * 0.5);
-    t4 = cos(e.y * 0.5);
-    t5 = sin(e.y * 0.5);
-
-	q = Quaternion()
+    q = Quaternion()
     q.w = t2 * t4 * t0 + t3 * t5 * t1;
     q.x = t3 * t4 * t0 - t2 * t5 * t1;
     q.y = t2 * t5 * t0 + t3 * t4 * t1;
