@@ -32,11 +32,17 @@ With this "typical" type of setup, there can be many choices for hardware, but i
       4. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/)
       5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/)
    7. Install any additional software:
-      1. Autopilots & Navigation:
+      1. Autopilot, GCS, & Navigation:
          - `mavros`: Follow the [Binary Installation Steps](https://github.com/mavlink/mavros/blob/master/mavros/README.md#binary-installation-deb) 
          - `contrail`: Follow the [Installation Instructions](https://github.com/qutas/contrail/blob/master/contrail/README.md#installation) 
-         - `egh450_navigation_interface`: Follow the [Installation Instructions](https://github.com/qutas/egh450_navigation_interface/blob/master/egh450_navigation_interface/README.md#installation) 
-      2. 
+         - `egh450_navigation_interface`: Follow the [Installation Instructions](https://github.com/qutas/egh450_navigation_interface#download--compile)
+         - `rqt_mavros_gui`: Follow the [Installation Instructions](https://github.com/qutas/rqt_mavros_gui#download--compile)
+         - `rqt_robin_gcs`: Follow the [Installation Instructions](https://github.com/qutas/rqt_robin_gcs#download--compile)
+      2. Imagery Processing
+         - `opencv`: `sudo apt install ros-kinetic-vision-opencv`
+         - `image_transport`: `sudo apt install ros-kinetic-image-transport ros-kinetic-image-transport-plugins`
+         - `video_stream_opencv`: `sudo apt install ros-kinetic-video-stream-opencv`
+         - `raspicam_node` (if using Raspberry Pi camera): Follow the [Build Instructions](https://github.com/UbiquityRobotics/raspicam_node#build-intructions)
 3. 
 
 
