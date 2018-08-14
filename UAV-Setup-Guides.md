@@ -27,9 +27,9 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    5. [Understand how to compile your workspace](http://wiki.ros.org/ROS/Tutorials/BuildingPackages)
    6. Learn how to use `git` in 5 steps:
       1. Sign up for a [Github account](https://github.com/join)
-      2. [Create a repository from your new package](https://help.github.com/articles/adding-an-existing-project-to-github-using-the-command-line/)
-         - [Create a new repository](https://help.github.com/articles/create-a-repo/)
-      3. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/)
+      2. [Create a new remote repository](https://help.github.com/articles/create-a-repo/)
+      3. [Add your new package to the repository](https://help.github.com/articles/adding-an-existing-project-to-github-using-the-command-line/)
+      4. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/)
       5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/)
    7. Install any additional software:
       1. Autopilots & Navigation:
