@@ -15,8 +15,8 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 
 ## First Steps
 #### Understand ROS:
-1. [What is ROS?](ROS#what-is-ros).
-2. [Why use ROS?](ROS#why-use-ros).
+1. [What is ROS](ROS#what-is-ros)?
+2. [Why use ROS](ROS#why-use-ros)?
 3. [Useful Resources](ROS#useful-resources).
 4. [ROS Wiki Tutorials](http://wiki.ros.org/ROS/Tutorials).
 
@@ -43,8 +43,41 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    3. Microcontrollers: See the [ROS Wiki - rosserial](http://wiki.ros.org/rosserial) page.
 
 #### Working with ROS & Automating Your Environment
+1. Understand ROS [Messages](http://wiki.ros.org/Messages), [Topics](http://wiki.ros.org/Topics), and [Services](http://wiki.ros.org/Services):
+   - A Message is like a mailed letter, with a specific set of internal variables. For example, the message [std\_msgs/Header](http://docs.ros.org/api/std_msgs/html/msg/Header.html) contains the following data variables:
+     - `uint32 seq`
+     - `time stamp`
+     - `string frame_id`
+   - A Topic is like a shared mailbox for ROS Node to send messages to (Publish messages) and receive messages from (Subscribe to messages).
+   - A Service is like a private mailbox where you can send out a letter (a Service Request), have something happen, then get a return letter with a result (a Service Response).  
+2. Read up about [ROS Names](http://wiki.ros.org/Names):
+   - If a node's name is `test_node`, and it's namespace is `/robot`:
+     - Publishing the global topic `/foo/bar` will create the topic: `/foo/bar`
+     - Publishing the relative topic `foo/bar` will create the topic: `/robot/foo/bar`
+     - Publishing the private topic `~foo/bar` will create the topic: `/robot/test_node/foo/bar`
+    - By private topics, it ensures that unrelated topics won't conflict. For example, two different nodes can have the topic name `~feedback`, which will be resolved as the separate topics: `/node_1/feedback` and `/node_2/feedback`.
+3. Understand how to use [roslaunch](http://wiki.ros.org/roslaunch), mainly how to:
+   - Create a launch file and run it.
+     - Example in the [uavusr_emulator package example](https://github.com/qutas/uavusr_emulator/blob/master/launch/emulator.launch)).
+     - Run it with: `roslaunch uavusr_emulator emulator.launch`.
+   - Use use the [remap tag](http://wiki.ros.org/roslaunch/XML/remap) to change topic names and link nodes together without editing node source code.
+   - Use a single Launch file to start multiple ROS Nodes.
+4. Understand how ROS [Parameters](http://wiki.ros.org/Parameter%20Server) work:
+   - Parameter client examples for [Python](http://wiki.ros.org/rospy/Overview/Parameter%20Server) and [C++](http://wiki.ros.org/roscpp/Overview/Parameter%20Server).
+   - Use [Parameters](http://wiki.ros.org/roslaunch/XML/rosparam) in a ROS Launch file.
+   - Further reading on [Dynamic Reconfigure](http://wiki.ros.org/dynamic_reconfigure).
+5. Read up on [rosbag](http://wiki.ros.org/rosbag/Commandline) and recording data in ROS:
+   - Record data with `rosbag record /topic/example`, with useful flags:
+     - `-a`: record all topics (use care if there is raw images being captured)
+     - `-d`: record for a specific duration
+     - `--node`: Record all topics from a specific node
+   - Replay data with `rosbag play filename.bag`:
+     - `-s`: start the replay at a specific time in the recording
+     - `-d`: only replay data for a specific duration of time
+     - `-l`: loop the replay after it's finished (can be used with `-s` and `-d` to replay a recording segment on loop)
+     - `--clock`: output clock data (use with the `use_sim_time` parameter to use the timestamps captured in the bag file)
 
-**Coming soon!**
+**More coming soon!**
 
 ---
 
