@@ -6,12 +6,23 @@
 #### Calibration in ROS (Monocular)
 [How to Calibrate a Monocular Camera](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration)
 
-
 ## Useful Applications
 #### guvcview
 guvcview is a standardized camera interfacing application and is a great first step in making sure a uvc camera is functioning correctly.
 
 #### ROS Interfaces
+##### OpenCV
+[OpenCV](http://wiki.ros.org/vision_opencv) is an all-in-one general purpose image processing library.
+```
+sudo apt install ros-kinetic-vision-opencv
+```
+
+##### Image Transport
+[Image Transport](wiki.ros.org/image_transport/) allows for smart and convenient handling of image streams and compressed images.
+```
+sudo apt install ros-kinetic-image-transport ros-kinetic-image-transport-plugins
+```
+
 TODO: Put this in a comparison table
 - [uvc_camera](http://wiki.ros.org/uvc_camera) - Unsupported
 - [libuvc_camera](http://wiki.ros.org/libuvc_camera) - Unsupported
