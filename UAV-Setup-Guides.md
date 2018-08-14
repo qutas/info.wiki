@@ -44,7 +44,7 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 
 ---
 
-# Old Content
+# Additional Guides
 
 ## MAVROS First Steps
 It is assumed that you have configured your autopilot, installed ROS, and set up a catkin workspace (located at ~/catkin_ws).
