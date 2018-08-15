@@ -81,7 +81,7 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 In-depth information on setting up the QUTAS Flight Environment can be [found here](UAV-Setup-Guides-(Autopilot)).
 
 ## Path-Planning & Navigation
-In-depth information on setting up the Path-Planning & Navigation can be [found here](UAV-Setup-Guides-(Navigation)).
+In-depth information on setting up the Path-Planning & Navigation can be [found here](UAV-Setup-Guides-(Path-Planning-&-Navigation)).
 
 ## On-board Image Processing
 In-depth information on setting up the On-Board Image Processing can be [found here](UAV-Setup-Guides-(Imagery)).
