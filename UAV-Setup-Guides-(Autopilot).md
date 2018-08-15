@@ -9,7 +9,7 @@ On Ubuntu, MAVROS is supported and available through the official ROS repositori
 sudo apt install ros-kinetic-mavros-extras
 ```
 
-From here, it is recommended that you look at the [MAVROS ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
+From here, it is recommended that you look at the [MAVROS page on the ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
 
 #### Configuration
 To get MAVROS up and running, we first establish a connecting between the flight controller the computer running MAVROS:
