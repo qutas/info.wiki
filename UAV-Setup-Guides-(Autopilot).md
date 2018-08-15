@@ -149,10 +149,23 @@ Remember to disarm the UAV after the flight is completed.
 Due to the intricacies of using GPS enabled autopilots indoors, better results may be achieved using a ROS-based control stack to perform indoor position control of an autopilot. This provides the additional benefit being able to use a cheap flight controller rather than a complete autopilot.
 
 There are a few major downsides however:
-- Depending on your ideal autopilot choice, it may be some work to switch from the QUTAS Flight Stack
-- Due to the need to run flight-critical software off-board the flight controller, the on-board computer must be powerful, or a low-latency, highly reliable communication link must exist to the ground station
+- Depending on your ideal autopilot choice, it may be some work to switch to/from the QUTAS Flight Stack
+- Due to the need to run flight-critical software off-board the flight controller, the on-board computer must be powerful, or a low-latency, highly reliable communication link must exist to the ground station.
 
 [[https://raw.github.com/qutas/info/master/Resources/qutas_flight_stack.png|alt=Example_Flight_Stack]]
+
+The most common integration of the QUTAS Flight stack is as follows:
+1. [Ignore this line]
+   1. [Ignore this line]
+      1. UAV State Feedback (mavros_msgs/State)
+      2. Tracking Reference (nav_msgs/Path, geometry_msgs/PoseStamped)
+      3. Attitude/Thrust Vector (mavros_msgs/AttitudeTarget)
+      4. USB-Serial Converter (115200 Baud)
+      5. Wireless Telemetry (900MHz)
+      6. Serial Connection (115200 Baud)
+      7. Assorted Hardware Interfaces (PWM, Analog)
+      8. UAV Dynamics / VICON Cameras (Flight)
+      9. Odometry Reading (geometry_msgs/PoseStamped, nav_msgs/Odometry)
 
 As an example that may represent a typical indoor flying area, you will at least need to following:
 - A position measurement (or a bridge from a motion capture system. e.g. vicon\_bridge)
