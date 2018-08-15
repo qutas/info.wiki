@@ -179,6 +179,7 @@ As an example that may represent a typical indoor flying area, you will at least
 To use the _mavel_ package, you must give it a stable steam of odometry messages, as well as some form of navigation goals. The navigation references can be either a position setpoint, a predefined path, or points to be interpolated into a spline. The control is performed in the frame the odometry message is given in (e.g. `map` frame), so ensure that the references are also in this frame. Once an o odometry stream is established, a navigation reference has been provided, and the state feedback states that the UAV is armed, mavel will begin transmission of attitude and thrust reference.
 
 #### Tuning the Position Controller
+_TODO_
 
 #### Sending Positional Information to the Flight Controller
 Depending on the autopilot you decide to use, you may need to configure it to be on the same frame of reference as what mavel is operation on (i.e. the same frame as the motion capture system, usually "map").
