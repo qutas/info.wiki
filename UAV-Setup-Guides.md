@@ -34,7 +34,7 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/).
 7. Install any additional software:
    1. Autopilot, GCS, & Navigation:
-      - `mavros` and `mavros_extras`: Follow the steps listed in the [QUTAS Flight Environment guide]().
+      - `mavros` and `mavros_extras`: Follow the steps listed in the [QUTAS Flight Environment guide](UAV-Setup-Guides-(Autopilot)#mavros-first-steps).
       - `contrail`: Follow the [Installation Instructions](https://github.com/qutas/contrail/blob/master/contrail/README.md#installation).
       - `egh450_navigation_interface`: Follow the [Installation Instructions](https://github.com/qutas/egh450_navigation_interface#download--compile).
       - `rqt_mavros_gui`: Follow the [Installation Instructions](https://github.com/qutas/rqt_mavros_gui#download--compile).
