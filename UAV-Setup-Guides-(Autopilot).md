@@ -176,9 +176,9 @@ As an example that may represent a typical indoor flying area, you will at least
 
 [[https://raw.github.com/qutas/info/master/Resources/mavel_flowchart.png|alt=Mavel_Flowchart]]
 
-To use the _mavel_ package, you must give it a stable steam of odometry messages, as well as some form of navigation goals. The navigation goals, or setpoints, can be either position, velocity, or acceleration. The control is performed in the frame the odometry message is given in (e.g. world frame), so ensure that the setpoints are also in this frame.
+To use the _mavel_ package, you must give it a stable steam of odometry messages, as well as some form of navigation goals. The navigation references can be either a position setpoint, a predefined path, or points to be interpolated into a spline. The control is performed in the frame the odometry message is given in (e.g. `map` frame), so ensure that the references are also in this frame. Once an o odometry stream is established, a navigation reference has been provided, and the state feedback states that the UAV is armed, mavel will begin transmission of attitude and thrust reference.
 
-Once a stream of odometry measurements and setpoint commands has been established, then mavel will begin transmission of attitude and thrust setpoints. It is recommended that the navigation either does not send navigation goals until the UAV is armed and ready to fly (_mavel_ will send 0 attitude and thrust commands from launch to establish a steam with the autopilot).
+#### Tuning the Position Controller
 
 #### Sending Positional Information to the Flight Controller
 Depending on the autopilot you decide to use, you may need to configure it to be on the same frame of reference as what mavel is operation on (i.e. the same frame as the motion capture system, usually "map").
@@ -186,7 +186,7 @@ Depending on the autopilot you decide to use, you may need to configure it to be
 In reality, this usually means sending information from your motion capture system to the autopilot so it can extract an heading reading (such that it knows which way is forward). If you are using MAVROS, you should be able to send the pose as measured by the motion capture system to the `mocap\_pose\_estimate` [plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate), and it will handle the rest. There may also be some configuring of the autopilot to ensure it accepts this estimate, so make sure you refer to the autopilot documents for more information on this.
 
 ## UAV Position Control with the PX4 Firmware
-TODO
+_TODO_
 
 #### Temporary Resources
 * [External Position Estimation](https://dev.px4.io/en/ros/external_position_estimation.html)
