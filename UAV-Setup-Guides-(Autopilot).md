@@ -4,24 +4,21 @@ It is assumed that you have configured your autopilot, installed ROS, and set up
 
 Interfacing the autopilot with ROS is the next big step. To do this, the MAVROS software is highly recommended.
 #### Installation
-On Ubuntu, MAVROS is supported and available through the official ROS repositories. There are 2 main packages, "mavros" and "mavros-extras". It is recommended that both are installed.
-
-For example, in ROS Kinetic:
-```sh
-sudo apt install ros-kinetic-mavros ros-kinetic-mavros-extras
+On Ubuntu, MAVROS is supported and available through the official ROS repositories. There are 2 main packages, "mavros" and "mavros-extras". It is recommended that both are installed. Firstly, follow the instructions for the [Binary Installation](https://github.com/mavlink/mavros/blob/master/mavros/README.md#binary-installation-deb), then after that is done successfully, also run:
 ```
-
----
-**Note:** In newer versions of MAVROS, you will also need to run: 
-```sh
-sudo geographiclib-get-geoids egm96-5
+sudo apt install ros-kinetic-mavros-extras
 ```
----
 
 From here, it is recommended that you look at the [MAVROS ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
 
 #### Configuration
-First up, you must [enable the companion computer interface](https://dev.px4.io/en/ros/offboard_control.html) on your autopilot. Now, plug autopilot's Telem2 Port into the computer using a USB-Serial adapter, and find out the device name (it should look something like "/dev/ttyUSB0").
+To get MAVROS up and running, we first establish a connecting between the flight controller the computer running MAVROS:
+- If using wireless telemetry, simply plug the telemetry devices into the flight controller and GCS (assuming that they are configured with the correct baud rate).
+- If using doing a pass-through using an on-board computer:
+  - If using a Naze32 flight controller, ensure that the telemetry port used is set to a high-baud rate (e.g. 921600).
+  - If using a PX4-based autopiliot, you must [enable the companion computer interface](https://dev.px4.io/en/ros/offboard_control.html) on your autopilot.
+
+Now, with the telemetry connection established, and find out the device name on the computer that it is plugged into (it will most likely be something like: `/dev/ttyUSB0`).
 
 MAVROS comes with a selection of launch files that you can use to connect straight to the UAV. It is recommended you copy these to a local directory so you can edit them freely without having to worry about your setup getting erased when you perform an update. The following commands will create an area to keep your personal launch files, and copy in the template MAVROS ones.
 ```sh
@@ -32,10 +29,11 @@ roscp mavros px4.launch ./
 roscp mavros px4_pluginlists.yaml ./
 roscp mavros px4_config.yaml ./
 ```
+
 The three files that have been copied into your launch directory do the following:
 * px4.launch: is the generic launch file
-* px4_pluginlists.yaml: a whitelist or blacklist of plugins for MAVROS to load ([check here](https://gist.github.com/pryre/109f13a93b9ea2ba9f17b20ad6b259ef) for a good starting point)
-* px4_config.yaml: a configuration file for every plugin
+* px4_pluginlists.yaml: a whitelist or blacklist of plugins for MAVROS to load ([check here](https://gist.github.com/pryre/109f13a93b9ea2ba9f17b20ad6b259ef) for a good whitelist for most systems)
+* px4_config.yaml: a configuration file for all plugins
 
 You will need to change a few things before you can actually launch MAVROS. First off, you have to tell the launch file where to look to find the `pluginlists` and `config` files. Open the launch file, and look for the lines:
 ```xml
@@ -47,14 +45,20 @@ These must be changed to the directory where your local copies are. For example:
 <arg name="pluginlists_yaml" value="/home/USERNAME/catkin_ws/launch/px4_pluginlists.yaml" />
 <arg name="config_yaml" value="/home/USERNAME/catkin_ws/launch/px4_config.yaml" />
 ```
+
 Secondly, you will need to tell MAVROS what port and baud rate to use. Look for the line:
 ```xml
 <arg name="fcu_url" default="/dev/ttyACM0:57600" />
 ```
 And change it to match your setup. For example:
 ```xml
+<arg name="fcu_url" default="/dev/ttyUSB0:115200" />
+```
+Or:
+```xml
 <arg name="fcu_url" default="/dev/ttyUSB0:921600" />
 ```
+
 With the launch files configured, you can run MAVROS with the following command:
 ```sh
 roslaunch ~/catkin_ws/launch/px4.launch
@@ -64,20 +68,6 @@ As MAVROS starts, it will spit out a lot of messages. The last message that will
 MAVROS started. MY ID 1.240, TARGET ID 1.1
 ```
 If you get more messages after that, then your configuration worked! If not, the you may have got your serial port or baud rate incorrect.
-
-
-## Making Sure Indoor PX4-Based UAVs do not Fly into the Roof if Something Goes Wrong
-By default, the PX4 Firmware failsafes are set to "Return to Launch" in the case of most emergencies. With the default parameters, this also means that the UAV will attempt to fly up to 30m, and navigate back to [0,0,30] before attempting a landing procedure.
-
-The ideal is to have the failsafe in any condition to land immediately.
-[Failsafe Settings](https://docs.qgroundcontrol.com/en/SetupView/Safety.html)
-
-If you are performing any type of navigation, you should be able to use the custom mode "AUTO.LAND" to request an immediate landing.
-
----
-**Note:** Due to the constantly changing firmware, you should ensure you have some sort of plan in case of an emergency (i.e. manual override). There are many different parameters that control "AUTO" modes, so ensure you have set any that may relate to the modes you are trying to work with.
-
----
 
 ## UAV Attitude Control through Teleoperation
 Before we continue, it is assumed that you are using a flight controller running a firmware that is compatible with the SET_ATTITUDE_TARGET MAVLINK message (such as the [PX4 Firmware](http://github.com/px4/Firmware) or [robin](http://github.com/qutas/robin)). It is also assumed that you have MAVROS up and running on, with a stable connection to the flight controller, you have enabled the setpoint_raw MAVROS plugin, and that you have a catkin workspace configured and ready to use.
@@ -177,10 +167,10 @@ To use the _mavel_ package, you must give it a stable steam of odometry messages
 
 Once a stream of odometry measurements and setpoint commands has been established, then mavel will begin transmission of attitude and thrust setpoints. It is recommended that the navigation either does not send navigation goals until the UAV is armed and ready to fly (_mavel_ will send 0 attitude and thrust commands from launch to establish a steam with the autopilot).
 
-#### Configuring an Autopilot
+#### Sending Positional Information to the Flight Controller
 Depending on the autopilot you decide to use, you may need to configure it to be on the same frame of reference as what mavel is operation on (i.e. the same frame as the motion capture system, usually "map").
 
-In reality, this usually means sending information from your motion capture system to the autopilot so it can extract an heading reading (such that it knows which way is forward). If you are using _mavros_, you should be able to send the pose as measured by the motion capture system to the [_mocap\_pose\_estimate_ plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate), and it will handle the rest. There may also be some configuring of the autopilot to ensure it accepts this estimate, so make sure you refer to the autopilot documents for more information on this.
+In reality, this usually means sending information from your motion capture system to the autopilot so it can extract an heading reading (such that it knows which way is forward). If you are using MAVROS, you should be able to send the pose as measured by the motion capture system to the `mocap\_pose\_estimate` [plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate), and it will handle the rest. There may also be some configuring of the autopilot to ensure it accepts this estimate, so make sure you refer to the autopilot documents for more information on this.
 
 ## UAV Position Control with the PX4 Firmware
 TODO
@@ -191,3 +181,16 @@ TODO
 * [Offboard Control](https://dev.px4.io/en/ros/offboard_control.html)
 * [MAVROS Offboard Example](https://dev.px4.io/en/ros/mavros_offboard.html)
 * [QUTAS Sample Code for MAVROS Offboard](https://github.com/qutas/kinetic_sample_packages/tree/master/kinetic_sample_mavros_guider)
+
+#### Making Sure Indoor PX4-Based UAVs do not Fly into the Roof if Something Goes Wrong
+By default, the PX4 Firmware failsafes are set to "Return to Launch" in the case of most emergencies. With the default parameters, this also means that the UAV will attempt to fly up to 30m, and navigate back to [0,0,30] before attempting a landing procedure.
+
+The ideal is to have the failsafe in any condition to land immediately.
+[Failsafe Settings](https://docs.qgroundcontrol.com/en/SetupView/Safety.html)
+
+If you are performing any type of navigation, you should be able to use the custom mode "AUTO.LAND" to request an immediate landing.
+
+---
+**Note:** Due to the constantly changing firmware, you should ensure you have some sort of plan in case of an emergency (i.e. manual override). There are many different parameters that control "AUTO" modes, so ensure you have set any that may relate to the modes you are trying to work with.
+
+---
