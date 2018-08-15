@@ -10,7 +10,7 @@ As of time of writing, a basic configuration for an UAV with an on-board compute
 
 With this "typical" type of setup, there can be many choices for hardware, but it usually looks something like the following:
 * Airframe - any type of autopilot-supported configuration
-* Autopilot - PixHawk (or MavLink compatible)
+* Autopilot - PixHawk (or MavLink compatible, such as the Naze32 running the [robin](https://www.github.com/qutas/robin) firmware)
 * Computer - a SoC-type device (capable of running Ubuntu)
 
 ## First Steps
