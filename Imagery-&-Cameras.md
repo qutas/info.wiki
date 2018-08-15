@@ -18,11 +18,18 @@ sudo apt install ros-kinetic-vision-opencv
 ```
 
 ##### Image Transport
-[Image Transport](wiki.ros.org/image_transport/) allows for smart and convenient handling of image streams and compressed images.
+[Image Transport](http://wiki.ros.org/image_transport/) allows for smart and convenient handling of image streams and compressed images.
 ```
 sudo apt install ros-kinetic-image-transport ros-kinetic-image-transport-plugins
 ```
 
+##### Image Visualization
+The [RQT Image View Plugin](http://wiki.ros.org/rqt_image_view) allows for image streams to be viewed in RQT.
+```
+sudo apt install ros-kinetic-rqt-image-view
+```
+
+##### Camera Interfaces
 TODO: Put this in a comparison table
 - [uvc_camera](http://wiki.ros.org/uvc_camera) - Unsupported
 - [libuvc_camera](http://wiki.ros.org/libuvc_camera) - Unsupported
