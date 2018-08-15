@@ -76,6 +76,9 @@ With this "typical" type of setup, there can be many choices for hardware, but i
      - `-d`: only replay data for a specific duration of time
      - `-l`: loop the replay after it's finished (can be used with `-s` and `-d` to replay a recording segment on loop)
      - `--clock`: output clock data (use with the `use_sim_time` parameter to use the timestamps captured in the bag file)
+6. Visualization and Feedback of data in ROS:
+   - [rqt](http://wiki.ros.org/rqt) - A plugin-based panel display for interfacing and with nodes and message data.
+   - [rviz](http://wiki.ros.org/rviz) - A utility to perform 3D visualization of geometric data.
 
 ## The QUTAS Flight Environment
 In-depth information on setting up the QUTAS Flight Environment can be [found here](UAV-Setup-Guides-(Autopilot)).
