@@ -60,7 +60,7 @@
   * [Thrust Performance](Propulsion#thrust--performance) 
   * [Maximum Take-Off Weight (MTOW)](Propulsion#maximum-take-off-weight-mtow)
 * [**Imagery & Cameras**](Imagery-&-Cameras)
-  * [Imagery](Imagery-&-Cameras#imagery)
+  * [Imagery](Imagery-&-Cameras#image-formats)
   * [Cameras](Imagery-&-Cameras#cameras)
   * [Useful Applications](Imagery-&-Cameras#useful-applications)
 * [**Image Processing**](Image-Processing)
