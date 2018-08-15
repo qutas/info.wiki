@@ -10,6 +10,7 @@ You should now be able to open two terminals:
 2. Run `rqt`, add in an image view plugin, and select the image topic from your camera node.
 
 ## Camera Calibration
+For a standard monocular camera, check the [Monocular Camera Calibration](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration) tutorial.
 
 ## Image Processing
 [Image processor example](https://github.com/qutas/egh450_image_processor).
