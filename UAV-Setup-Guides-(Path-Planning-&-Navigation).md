@@ -8,4 +8,4 @@ Breadcrumb handles some of the background work required to perform navigation in
 
 [Breadcrumb interfacing example](https://github.com/qutas/egh450_path_planning).
 
-## **More information coming soon**
+## More information coming soon
