@@ -1,4 +1,4 @@
-## Imagery
+## Image Formats
 
 
 ## Cameras
