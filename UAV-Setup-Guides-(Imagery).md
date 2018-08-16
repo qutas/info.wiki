@@ -3,7 +3,12 @@ If utilizing a low-cost on-board camera, will most likely be presented with eith
 
 Regardless of the choice, the most convenient option going forward to preparing your subsystem will be to start by creating a launch file, as it will allow you to launch a camera interface, your image processing nodes, and also perform any interfacing between them, all in one step.
 
-Firstly, create a new file somewhere easily accessible (for example:`~/catkin_ws/launch/img_subsystem.launch`). In this file, copy in the appropriate launch file example ([video_stream_opencv](http://wiki.ros.org/video_stream_opencv#Usage) or [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node/blob/indigo/launch/camerav2_1280x960_10fps.launch)).
+Firstly, create a new file somewhere easily accessible:
+```sh
+mkdir -p ~/catkin_ws/launch
+nano ~/catkin_ws/launch/img_subsystem.launch
+```
+Now, copy in the appropriate launch file example ([video_stream_opencv](http://wiki.ros.org/video_stream_opencv#Usage) or [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node/blob/indigo/launch/camerav2_1280x960_10fps.launch)). Save and exit.
 
 You should now be able to open two terminals:
 1. Run: `roslaunch ~/catkin_ws/launch/img_subsystem.launch`
