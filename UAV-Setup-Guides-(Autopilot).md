@@ -186,13 +186,81 @@ As an example that may represent a typical indoor flying area, you will at least
 
 To use the _mavel_ package, you must give it a stable steam of odometry messages, as well as some form of navigation goals. The navigation references can be either a position setpoint, a predefined path, or points to be interpolated into a spline. The control is performed in the frame the odometry message is given in (e.g. `map` frame), so ensure that the references are also in this frame. Once an o odometry stream is established, a navigation reference has been provided, and the state feedback states that the UAV is armed, mavel will begin transmission of attitude and thrust reference.
 
-#### Tuning the Position Controller
-_TODO_
+#### Setting up Mavel
+Similar to the process used to obtain the launch files for mavel to the one used for mavros:
+```sh
+mkdir -p ~/catkin_ws/launch
+cd ~/catkin_ws/launch
+
+roscp mavel mavel.launch ./
+roscp mavel mavel_params.yaml ./
+```
+
+The mavel launch file will also have to be altered to tell it to use the local parameter file. Change the following line from:
+```xml
+<rosparam command="load" file="$(find mavel)/launch/mavel_params.yaml"/>
+```
+To (remember to put in your username):
+```xml
+<rosparam command="load" file="/home/USERNAME/catkin_ws/launch/mavel_params.yaml"/>
+```
+
+Your setup of mavel should now be ready to launch:
+```sh
+roslaunch ~/catkin_ws/launch/mavel.launch
+```
+
+As a final step, any high-level navigation interfaces will have to be remapped to use the `/mavel/reference/contrail` interfaces.
 
 #### Sending Positional Information to the Flight Controller
-Depending on the autopilot you decide to use, you may need to configure it to be on the same frame of reference as what mavel is operation on (i.e. the same frame as the motion capture system, usually "map").
+When perfoming positional/rotational control of a UAV, it is critical that the flight controller is aware of the local frame of reference, and, at the very least, it's current orientation to this frame. If flying indoors using a motion capture system, you cannot rely on your compass bearing to match the orientation of the flight area. 
 
-In reality, this usually means sending information from your motion capture system to the autopilot so it can extract an heading reading (such that it knows which way is forward). If you are using MAVROS, you should be able to send the pose as measured by the motion capture system to the `mocap\_pose\_estimate` [plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate), and it will handle the rest. There may also be some configuring of the autopilot to ensure it accepts this estimate, so make sure you refer to the autopilot documents for more information on this.
+For this reason, it is required to send information from your motion capture system to the autopilot so it can extract an heading reading (such that it knows which way is forward). If you are using MAVROS, you should be able to send the pose as measured by the motion capture system to the `mocap\_pose\_estimate` [plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate), and it will handle the rest. There may also be some configuring of the autopilot to ensure it accepts this estimate, so make sure you refer to the autopilot documents for more information on this. Depending on the autopilot you decide to use, you may need to configure it to be on the same frame of reference as what mavel is operation on (i.e. the same frame as the motion capture system, usually "map").
+
+If using a VICON system (and the _vicon\_bridge_ node), you will need to add in a remapping to your _mavros_ launch file to redirect the vicon information to the UAV. If you followed the guide above, simply add in the following line near the top of `px4.launch`, replacing `DRONENAME` with the appropriate name set by the _vicon\_bridge_:
+```xml
+<remap from="/mavros/mocap/pose" to="/vicon/DRONENAME/DRONENAME" />
+```
+
+#### First Flight
+It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from mavel/contrail in _rviz_ to ensure the UAV is being guided to the correct location, then move the UAV to that location and ensure that the waypoint, etc., is registered as being reached by contrail.
+
+---
+**Note:** Before continuing, ensure that you are able to correctly set a paths for:
+- A simple takeoff: a single waypoint at location `[0.0,0.0,1.0]` with heading `[0.0]`.
+- A simple landing: a single waypoint at location `[0.0,0.0,0.0]` with heading `[0.0]`.
+
+--- 
+
+To get the environment running, in separate terminals, run the following commands:
+```sh
+roslaunch qutas_lab_450 environment.launch gui:=true
+```
+```sh
+roslaunch ~/catkin_ws/launch/px4.launch
+```
+```sh
+# Launch the navigation / path planning nodes
+```
+```sh
+roslaunch ~/catkin_ws/launch/mavel.launch
+```
+
+Here is a rough checklist to ensure the system is running as expected:
+- The backend (`qutas_lab_450 environment.launch`) displays that _vicon\_bridge_ has located and is tracking the UAV.
+- MAVROS (`~/catkin_ws/launch/px4.launch`) has successfully connected to the UAV, and it is ready to be controlled.
+- The navigation nodes have successfully loaded and transmitted a path for the UAV to follow.
+- Mavel (`~/catkin_ws/launch/mavel.launch`) displays that it has received a path and is only waiting for the UAV to be armed.
+- RVIZ and RQT are running as expected, and any data displayed looks correct
+
+Once you have verified that the system is running as expected, use the MAVROS GUI in _rqt_ to do the arming procedure:
+1. Set the flight mode to "OFFBOARD" (and ensure that the autopilot accepts the mode change in the MAVROS terminal).
+2. Send the "ARM" command.
+
+You UAV should now perform a takeoff, and with any luck, will fly up and hover at the waypoint set. To land the UAV, send the "simple landing path" you made earlier, and manually disarm the UAV once it has touched down.
+
+#### Tuning the Position Controller
+When using _mavel_ to perform position control
 
 ## UAV Position Control with the PX4 Firmware
 _TODO_
