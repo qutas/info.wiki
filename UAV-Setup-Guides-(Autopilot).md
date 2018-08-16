@@ -217,9 +217,16 @@ When perfoming positional/rotational control of a UAV, it is critical that the f
 
 For this reason, it is required to send information from your motion capture system to the autopilot so it can extract an heading reading (such that it knows which way is forward). If you are using MAVROS, you should be able to send the pose as measured by the motion capture system to the `mocap\_pose\_estimate` [plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate), and it will handle the rest. There may also be some configuring of the autopilot to ensure it accepts this estimate, so make sure you refer to the autopilot documents for more information on this. Depending on the autopilot you decide to use, you may need to configure it to be on the same frame of reference as what mavel is operation on (i.e. the same frame as the motion capture system, usually "map").
 
-If using a VICON system (and the _vicon\_bridge_ node), you will need to add in a remapping to your _mavros_ launch file to redirect the vicon information to the UAV. If you followed the guide above, simply add in the following line near the top of `px4.launch`, replacing `DRONENAME` with the appropriate name set by the _vicon\_bridge_:
+If using a VICON system (and the _vicon\_bridge_ node), you will need to add in a remapping to your _mavros_ launch file to redirect the vicon information to the UAV. If you followed the guide above, **add in one** the following line near the top of `px4.launch`, replacing `DRONENAME` with the appropriate name set by the _vicon\_bridge_.
+
+If you are using high-speed connection (e.g. baud rate of 921600), you should be fine to simply connect the _vicon\_bridge_ interface directly to _mavros_ by remapping:
 ```xml
 <remap from="/mavros/mocap/pose" to="/vicon/DRONENAME/DRONENAME" />
+```
+If you are using low-speed telemetry (e.g. baud rate of 115200), it is necessary to throttle the messages that are sent (in this case, we drop 9 out of 10 messages, reducing the throughput by 90%):
+```xml
+<node pkg="topic_tools" type="drop" name="mocap_drop" clear_params="true" output="screen"
+args="/vicon/DRONENAME/DRONENAME 9 10 /mavros/mocap/pose"/>
 ```
 
 #### First Flight
