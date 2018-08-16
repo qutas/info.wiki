@@ -1,3 +1,11 @@
+## Preparing the Flight Controller
+Some initial steps are required before continuing with the rest of this guide. It is recommended that you take the time to understand the flight controller and how to configure it.
+
+#### Naze32
+Information on flashing Naze32 flight controllers with the [robin firmware](https://github.com/qutas/robin/). Further documentation on configuration and calibration can be [found here](https://github.com/qutas/robin/blob/master/documents/README.md).
+
+#### PX4
+Information on configuring PX4 autopilots can be [found here](http://docs.px4.io/en/config/).
 
 ## MAVROS First Steps
 It is assumed that you have configured your autopilot, installed ROS, and set up a catkin workspace (located at ~/catkin_ws).
