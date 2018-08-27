@@ -1,3 +1,9 @@
+## QUTAS Lab Backend
+To perform the most of the back-end setup and ROS integration, the [QUTAS Lab 450](https://github.com/qutas/qutas_lab_450) is used. The main component is launched with the following command:
+```sh
+roslaunch qutas_lab_450 environment.launch
+```
+
 ## Preparing the Flight Controller
 Some initial steps are required before continuing with the rest of this guide. It is recommended that you take the time to understand the flight controller and how to configure it.
 
