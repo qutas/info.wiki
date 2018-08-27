@@ -4,6 +4,8 @@ To perform the most of the back-end setup and ROS integration, the [QUTAS Lab 45
 roslaunch qutas_lab_450 environment.launch
 ```
 
+Provided that the VICON server is running, and that objects are loaded into the VICON Tracker, the tracking information should automatically be added into ROS.
+
 ## Preparing the Flight Controller
 Some initial steps are required before continuing with the rest of this guide. It is recommended that you take the time to understand the flight controller and how to configure it.
 
