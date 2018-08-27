@@ -186,7 +186,34 @@ As an example that may represent a typical indoor flying area, you will at least
 
 To use the _mavel_ package, you must give it a stable steam of odometry messages, as well as some form of navigation goals. The navigation references can be either a position setpoint, a predefined path, or points to be interpolated into a spline. The control is performed in the frame the odometry message is given in (e.g. `map` frame), so ensure that the references are also in this frame. Once an o odometry stream is established, a navigation reference has been provided, and the state feedback states that the UAV is armed, mavel will begin transmission of attitude and thrust reference.
 
-#### Setting up Mavel
+#### Example Environment Launch File
+An example of the launch file is provided in the `qutas_lab_450` package. To get the example running:
+```sh
+mkdir -p ~/catkin_ws/launch
+
+roscp qutas_lab_450 example_flight_control.launch ~/catkin_ws/launch/control.launch
+roscp mavel mavel_params.yaml ~/catkin_ws/launch/mavel_params.yaml
+```
+
+From here, you will need to edit the newly created `control.launch` file to specify your UAV:
+```sh
+nano ~/catkin_ws/launch/control.launch
+```
+Then change the following lines to the appropriate values for "uav_name" and the home file directory ("uavusrgX"):
+```xml
+<arg name="uav_name" default="uav" />
+
+<rosparam command="load" file="/home/uavusrgX/catkin_ws/launch/mavel_params.yaml"/>
+```
+
+You may also want to edit `~/catkin_ws/launch/mavel_params` further down the line to better tune the position tracking performance of the UAV.
+
+To launch the system, run:
+```sh
+roslaunch ~/catkin_ws/launch/controller.launch
+```
+
+#### Setting up Mavel From Scratch
 Similar to the process used to obtain the launch files for mavel to the one used for mavros:
 ```sh
 mkdir -p ~/catkin_ws/launch
@@ -212,7 +239,7 @@ roslaunch ~/catkin_ws/launch/mavel.launch
 
 As a final step, any high-level navigation interfaces will have to be remapped to use the `/mavel/reference/contrail` interfaces.
 
-#### Sending Positional Information to the Flight Controller
+#### Sending Positional Information to the Flight Controller From Scratch
 When perfoming positional/rotational control of a UAV, it is critical that the flight controller is aware of the local frame of reference, and, at the very least, it's current orientation to this frame. If flying indoors using a motion capture system, you cannot rely on your compass bearing to match the orientation of the flight area. 
 
 For this reason, it is required to send information from your motion capture system to the autopilot so it can extract an heading reading (such that it knows which way is forward). If you are using MAVROS, you should be able to send the pose as measured by the motion capture system to the `mocap\_pose\_estimate` [plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate), and it will handle the rest. There may also be some configuring of the autopilot to ensure it accepts this estimate, so make sure you refer to the autopilot documents for more information on this. Depending on the autopilot you decide to use, you may need to configure it to be on the same frame of reference as what mavel is operation on (i.e. the same frame as the motion capture system, usually "map").
@@ -221,12 +248,12 @@ If using a VICON system (and the _vicon\_bridge_ node), you will need to add in 
 
 If you are using high-speed connection (e.g. baud rate of 921600), you should be fine to simply connect the _vicon\_bridge_ interface directly to _mavros_ by remapping:
 ```xml
-<remap from="/mavros/mocap/pose" to="/vicon/DRONENAME/DRONENAME" />
+<remap from="/mavros/mocap/pose" to="/vicon/DRONENAME/pose" />
 ```
 If you are using low-speed telemetry (e.g. baud rate of 115200), it is necessary to throttle the messages that are sent (in this case, we drop 9 out of 10 messages, reducing the throughput by 90%):
 ```xml
 <node pkg="topic_tools" type="drop" name="mocap_drop" clear_params="true" output="screen"
-args="/vicon/DRONENAME/DRONENAME 9 10 /mavros/mocap/pose"/>
+args="/vicon/DRONENAME/pose 9 10 /mavros/mocap/pose"/>
 ```
 
 #### First Flight
