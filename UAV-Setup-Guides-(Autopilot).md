@@ -210,7 +210,7 @@ You may also want to edit `~/catkin_ws/launch/mavel_params` further down the lin
 
 To launch the system, run:
 ```sh
-roslaunch ~/catkin_ws/launch/controller.launch
+roslaunch ~/catkin_ws/launch/control.launch
 ```
 
 #### Setting up Mavel From Scratch
