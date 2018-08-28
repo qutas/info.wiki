@@ -37,3 +37,51 @@ TODO: Put this in a comparison table
 - [cv_camera](http://wiki.ros.org/cv_camera)
 - [video_stream_opencv](http://wiki.ros.org/video_stream_opencv) - **This is the best general purpose one to date**
 - [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node) - **This is the only option for interfacing with the Raspberry Pi Camera**
+
+## Exporting rosbag Images to Video
+
+#### Setup
+To export images to a video file, there are a few things that you will need to do first:
+1. Create a working directory folder:
+```sh
+mkdir /tmp/video_export
+``` 
+2. Download the [export script](https://gist.github.com/pryre/8731c9859de6e3679fed03fe0b99698b) to the working folder. Note that this will exported compressed images from `/webcam/image_raw/compressed`, so you may need to edit the script to work with your camera:
+```sh
+cd /tmp/video_export
+wget https://gist.githubusercontent.com/pryre/8731c9859de6e3679fed03fe0b99698b/raw/9f612e4a46f5aae93c15a216a30ad6f2fbbf3a8d/image_saver.py
+```
+3. Figure out the framerate your video was running at (use `rostopic hz /webcam/image_raw/compressed`, but for your camera/image topic)
+
+#### Image Extraction
+To do the actual export process, open three different terminals and run the following commands:
+1. Terminal 1:
+```sh
+roscore
+```
+2. Terminal 2 (go to the directory `/tmp/video_export`):
+```sh
+python image_saver.py
+```
+3. Terminal 3 (replace `BAG_FILE_NAME` as with your bag file recording):
+```sh
+rosbag play BAG_FILE_NAME
+```
+
+Once the bag file recording is complete, the image files should now be saved in `/tmp/video_export`
+
+#### Recombine the images into a video
+The final step is to recombine all the images into a video file. To do this, we can use the tool [ffmpeg](https://www.ffmpeg.org/).
+
+The only trick here is that our image filenames are saved using their timestamps, so they may will need to be renamed such that ffmpeg can easily accept them (you may need to use `.png` instead):
+```
+cd /tmp/video_export
+rename -N 000001 -X 's/.*/$N/' *.jpg
+```
+
+Finally, we can combine our images into a video (make sure to enter the framerate of your video in `FRAMERATE` and to use `.png` if required):
+```
+ffmpeg -r FRAMERATE -i %06d.jpg -c:v libx264 -vf fps=30 -pix_fmt yuv420p out.mp4
+```
+
+Your exported video should now be compiled!
