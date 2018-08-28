@@ -46,7 +46,7 @@ To export images to a video file, there are a few things that you will need to d
 ```sh
 mkdir /tmp/video_export
 ``` 
-2. Download the [export script](https://gist.github.com/pryre/8731c9859de6e3679fed03fe0b99698b) to the working folder. Note that this will exported compressed images from `/webcam/image_raw/compressed`, so you may need to edit the script to work with your camera:
+2. Download the [export script](https://gist.github.com/pryre/8731c9859de6e3679fed03fe0b99698b) to the working folder. Note that this will exported compressed images from `/webcam/image_raw/compressed`, so you may need to edit the script to work with your camera by changing the `IMAGE_TOPIC` variable:
 ```sh
 cd /tmp/video_export
 wget https://gist.githubusercontent.com/pryre/8731c9859de6e3679fed03fe0b99698b/raw/9f612e4a46f5aae93c15a216a30ad6f2fbbf3a8d/image_saver.py
