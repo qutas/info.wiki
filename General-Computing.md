@@ -225,7 +225,7 @@ Guest IP: 10.0.0.5
 
 [[https://raw.github.com/qutas/info/master/Resources/vb_network_adapter.png|alt=VirtualBox Network Adapter]]
 
-To allow the guest machine to access the network adapter without the constraints introduced by the NAT network adapter, you must switch it to Bridged Mode:
+To allow the guest machine to access the network adapter without the constraints introduced by the NAT network adapter, you must switch it to [Bridged Mode](https://www.virtualbox.org/manual/ch06.html):
 1. Shutdown the Guest Machine.
 2. Edit the settings Guest Image Settings, and go to "Network".
 3. Switch the "Adapter 1" attachment to "Bridged".
