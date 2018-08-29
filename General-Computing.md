@@ -216,6 +216,26 @@ Or:
 sudo iwconfig wlan0 power off
 ```
 
+#### Transparent Networking in VirtualBox
+If you are running Linux using virtualization, you may encounter that there are difficulties when trying to establish a 2-way connection to/from the guest machine (a primary example on this is when setting up Distributed ROS in such an environment). By default, VirtualBox is configured to operate using a NAT network adapter, which will cause your IP addresses so look something like the following:
+```
+Host IP: 192.168.1.8
+Guest IP: 10.0.0.5
+```
+
+[[https://raw.github.com/qutas/info/master/Resources/vb_network_adapter.png|alt=VirtualBox Network Adapter]]
+
+To allow the guest machine to access the network adapter without the constraints introduced by the NAT network adapter, you must switch it to Bridged Mode:
+1. Shutdown the Guest Machine.
+2. Edit the settings Guest Image Settings, and go to "Network".
+3. Switch the "Adapter 1" attachment to "Bridged".
+4. Save the changes and start up the Guest Machine.
+5. Check that the assigned IP address's between the host and guests are the same.
+```
+Host IP: 192.168.1.8
+Guest IP: 192.168.1.8
+```
+
 ## Remote Access
 For most systems that are running without some form of easy access (e.g. an on-board computer), it is often desirable to have some form of method to access them remotely. The most versatile method is by using Secure Shell (SSH). SSH is a tool that allows us to log in as any user through a remote IP address.
 
