@@ -304,6 +304,9 @@ You UAV should now perform a takeoff, and with any luck, will fly up and hover a
 #### Tuning the Position Controller
 When using _mavel_ to perform position control
 
+## Controlling Axillary PWM Channels with MAVROS
+Please find an example node for PWM overrides [here](https://github.com/qutas/egh450_robin_servo_control). 
+
 ## UAV Position Control with the PX4 Firmware
 _TODO_
 
