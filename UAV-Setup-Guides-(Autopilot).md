@@ -273,9 +273,9 @@ args="/vicon/DRONENAME/pose 9 10 /mavros/mocap/pose"/>
 It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from mavel/contrail in _rviz_ to ensure the UAV is being guided to the correct location, then move the UAV to that location and ensure that the waypoint, etc., is registered as being reached by contrail.
 
 ---
-**Note:** Before continuing, ensure that you are able to correctly set a paths for:
-- A simple takeoff: a single waypoint at location `[0.0,0.0,1.0]` with heading `[0.0]`.
-- A simple landing: a single waypoint at location `[0.0,0.0,0.0]` with heading `[0.0]`.
+**Note:** Before continuing, the takeoff test waypoints in the `qutas_lab_450` are OK for your flight area:
+- Takeoff: a single waypoint at location `[0.0,0.0,1.0]` with heading `[0.0]`.
+- Landing: a single waypoint at location `[0.0,0.0,0.0]` with heading `[0.0]`.
 
 --- 
 
@@ -287,17 +287,17 @@ roslaunch qutas_lab_450 environment.launch gui:=true
 roslaunch ~/catkin_ws/launch/px4.launch
 ```
 ```sh
-# Launch the navigation / path planning nodes
+roslaunch qutas_lab_450 takeoff_test.launch
 ```
 ```sh
-roslaunch ~/catkin_ws/launch/mavel.launch
+roslaunch ~/catkin_ws/launch/control.launch
 ```
 
 Here is a rough checklist to ensure the system is running as expected:
 - The backend (`qutas_lab_450 environment.launch`) displays that _vicon\_bridge_ has located and is tracking the UAV.
 - MAVROS (`~/catkin_ws/launch/px4.launch`) has successfully connected to the UAV, and it is ready to be controlled.
-- The navigation nodes have successfully loaded and transmitted a path for the UAV to follow.
-- Mavel (`~/catkin_ws/launch/mavel.launch`) displays that it has received a path and is only waiting for the UAV to be armed.
+- The flight plan (`qutas_lab_450 takeoff_test.launch`) loads in and runs a basic takeoff/landing waypoint flight.
+- Mavel (`~/catkin_ws/launch/control.launch`) displays that it has received a path and is only waiting for the UAV to be armed.
 - RVIZ and RQT are running as expected, and any data displayed looks correct
 
 Once you have verified that the system is running as expected, use the MAVROS GUI in _rqt_ to do the arming procedure:
@@ -306,8 +306,8 @@ Once you have verified that the system is running as expected, use the MAVROS GU
 
 You UAV should now perform a takeoff, and with any luck, will fly up and hover at the waypoint set. To land the UAV, send the "simple landing path" you made earlier, and manually disarm the UAV once it has touched down.
 
-#### Tuning the Position Controller
-When using _mavel_ to perform position control
+## Tuning the Position Controller
+When using _mavel_ to perform position control...TODO!
 
 ## Controlling Axillary PWM Channels with MAVROS
 Please find an example node for PWM overrides [here](https://github.com/qutas/egh450_robin_servo_control). 
