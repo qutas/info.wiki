@@ -281,7 +281,7 @@ It is recommended that before attempting the first flight, you detach the propel
 
 To get the environment running, in separate terminals, run the following commands:
 ```sh
-roslaunch qutas_lab_450 environment.launch gui:=true
+roslaunch qutas_lab_450 environment.launch
 ```
 ```sh
 roslaunch ~/catkin_ws/launch/px4.launch
