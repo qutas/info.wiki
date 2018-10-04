@@ -19,3 +19,6 @@ Performing a camera calibration is a fairly critical task to ensure that any cal
 
 ## Image Processing
 [Image processor example](https://github.com/qutas/egh450_image_processor).
+
+## Target Estimation
+[Image processor example](https://github.com/qutas/egh450_target_solvepnp).
