@@ -88,3 +88,53 @@ In-depth information on setting up the Path-Planning & Navigation can be [found 
 
 ## On-board Image Processing
 In-depth information on setting up the On-Board Image Processing can be [found here](UAV-Setup-Guides-(Imagery)).
+
+## Extended ROS Tips & Tricks
+
+#### Audible Alerts from the GCS
+Many options exist for making audible noises, with a common option to use speech synthesizers like [espeak](http://espeak.sourceforge.net/) to read out text to the operator.
+
+To install espeak (and the Python bindings):
+```sh
+sudo apt install espeak python-speak
+```
+
+To test the synthesizer in the command line:
+```
+espeak "Hello World!"
+```
+
+To use the python bindings:
+```py
+from espeak import espeak
+
+espeak.synth("Hello World!")
+
+# This loop is only needed to stop the script exiting
+# This can be omitted if your program will not exit
+# immediately after the synth
+while espeak.is_playing():
+	pass
+```
+
+ROS Integration example:
+```py
+import rospy
+from std_msgs.msg import String
+
+from espeak import espeak
+
+def callback(data):
+	text = "I heard %s" % data.data
+	espeak.synth(text)
+	rospy.loginfo(text)
+
+if __name__ == "__main__":
+	rospy.init_node('node_name')
+	rospy.Subscriber("chatter", String, callback)
+
+	try:
+		rospy.spin()
+	except rospy.ROSInterrupyException:
+		pass
+```
