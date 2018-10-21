@@ -78,12 +78,12 @@ The final step is to recombine all the images into a video file. To do this, we 
 The only trick here is that our image filenames are saved using their timestamps, so they may will need to be renamed such that ffmpeg can easily accept them:
 ```
 cd /tmp/video_export
-ls -v *.png | gawk 'BEGIN{ a=1 }{ printf "mv %s %06d.jpg\n", $0, a++ }' | bash
+ls -v *.png | gawk 'BEGIN{ a=1 }{ printf "mv %s %06d.png\n", $0, a++ }' | bash
 ```
 
-Finally, we can combine our images into a video (make sure to enter the framerate of your video in `FRAMERATE` and to use `.png` if required):
+Finally, we can combine our images into a video (make sure to enter the framerate of your video in `FRAMERATE`):
 ```
-ffmpeg -r FRAMERATE -i %06d.jpg -c:v libx264 -vf fps=30 -pix_fmt yuv420p out.mp4
+ffmpeg -r FRAMERATE -i %06d.png -c:v libx264 -vf fps=30 -pix_fmt yuv420p out.mp4
 ```
 
 Your exported video should now be compiled!
