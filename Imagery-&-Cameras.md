@@ -75,10 +75,10 @@ Once the bag file recording is complete, the image files should now be saved in 
 #### Recombine the images into a video
 The final step is to recombine all the images into a video file. To do this, we can use the tool [ffmpeg](https://www.ffmpeg.org/).
 
-The only trick here is that our image filenames are saved using their timestamps, so they may will need to be renamed such that ffmpeg can easily accept them (you may need to replace the two `.jpg` names with `.png`):
+The only trick here is that our image filenames are saved using their timestamps, so they may will need to be renamed such that ffmpeg can easily accept them:
 ```
 cd /tmp/video_export
-ls -v *.jpg | gawk 'BEGIN{ a=1 }{ printf "mv %s %06d.jpg\n", $0, a++ }' | bash
+ls -v *.png | gawk 'BEGIN{ a=1 }{ printf "mv %s %06d.jpg\n", $0, a++ }' | bash
 ```
 
 Finally, we can combine our images into a video (make sure to enter the framerate of your video in `FRAMERATE` and to use `.png` if required):
