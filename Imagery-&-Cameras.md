@@ -63,8 +63,7 @@ roscore
 ```sh
 cd /tmp/video_export
 python image_saver.py /camera_name/image_topic
-# OR
-# python image_saver.py /camera_name/image_topic/compressed
+# OR: python image_saver.py /camera_name/image_topic/compressed
 ```
 3. Terminal 3 (replace `BAG_FILE_NAME` as with your bag file recording):
 ```sh
