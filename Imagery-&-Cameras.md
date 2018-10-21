@@ -46,7 +46,7 @@ To export images to a video file, there are a few things that you will need to d
 ```sh
 mkdir /tmp/video_export
 ``` 
-2. Download the [export script](https://gist.github.com/pryre/8731c9859de6e3679fed03fe0b99698b) to the working folder. Note that this will exported compressed images from `/webcam/image_raw/compressed`, so you may need to edit the script to work with your camera by changing the `IMAGE_TOPIC` variable:
+2. Download the [export script](https://gist.github.com/pryre/8731c9859de6e3679fed03fe0b99698b) to the working folder. Note that this will export `.png` compressed images and dump them into your the directory:
 ```sh
 cd /tmp/video_export
 wget https://raw.githubusercontent.com/qutas/info/master/Scripts/image_saver.py
@@ -59,9 +59,12 @@ To do the actual export process, open three different terminals and run the foll
 ```sh
 roscore
 ```
-2. Terminal 2 (go to the directory `/tmp/video_export`):
+2. Terminal 2:
 ```sh
-python image_saver.py
+cd /tmp/video_export
+python image_saver.py /camera_name/image_topic
+# OR
+# python image_saver.py /camera_name/image_topic/compressed
 ```
 3. Terminal 3 (replace `BAG_FILE_NAME` as with your bag file recording):
 ```sh
