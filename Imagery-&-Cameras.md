@@ -83,7 +83,7 @@ ls -v *.png | gawk 'BEGIN{ a=1 }{ printf "mv %s %06d.png\n", $0, a++ }' | bash
 
 Finally, we can combine our images into a video (make sure to enter the framerate of your video in `FRAMERATE`):
 ```
-ffmpeg -r FRAMERATE -i %06d.png -c:v libx264 -vf fps=30 -pix_fmt yuv420p out.mp4
+ffmpeg -r FRAMERATE -i %06d.png -c:v libx264 -vf fps=30 -crf 18 -pix_fmt yuv420p out.mp4
 ```
 
 Your exported video should now be compiled!
