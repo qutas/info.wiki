@@ -1,6 +1,6 @@
 ## Flashing a Disk Image to an SD Card or eMMC Chip
 The first step is to select and download an actual disk image. This won't be covered in detail, however the guides below provide links to some potential disk images to use. The file you should prepare to be flashed should be a `.img` file.
- 
+
 To begin the flashing procedure:
   1. Download [Etcher](https://etcher.io/)
   2. Plug in your disk
@@ -54,7 +54,11 @@ Enjoy your new space!
 ```
 
 ## Preparing the Pre-Compiled PiROS Raspberry Pi 3 Disk Image
-This disk image can be [found here](https://cloudstor.aarnet.edu.au/plus/s/Sscg1J3g0TkPAeb). The image itself is ~5.3GB, so you will most likely need an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
+This disk image can found at the links below:
+- [Raspberry Pi 2]()
+- [Raspberry Pi 3](https://cloudstor.aarnet.edu.au/plus/s/Sscg1J3g0TkPAeb)
+
+The image itself requires at least an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
 
 #### Login details
 Username: `pi`
@@ -66,7 +70,7 @@ The following packages have been pre-installed and configured:
 - tmux
 - picocom
 - python
-- [wiringpi](http://wiringpi.com/) and [wiringpi-python](https://github.com/WiringPi/WiringPi-Python)
+- [wiringpi-python](https://github.com/WiringPi/WiringPi-Python)
 - ROS
   - vision-opencv
   - raspicam_node
@@ -74,27 +78,28 @@ The following packages have been pre-installed and configured:
 
 #### Additional Configuration
 The following scripts are configured:
-- A graphical user interface can be started after logging in by running the command: `startx`
+- Graphical user interface
+  - The GUI may first need to be installed. To instal LXDE for example (see [General Computing](General-Computing)) for GUI options), run: `sudo apt install lxde`
+  - The GUI can be started after logging in by running the command: `startx`
 - A ROS catkin workspace has already been setup: `~/catkin_ws/`
 - Distributed ROS can be configured by running either of the following [kinetic](https://gist.github.com/pryre/37cb9d89aefc5479ca020b0abf0968f1) commands:
   - To use this device as the ROS master: `kinetic`
   - To connect to another device that is the ROS master (replace the IP with the actual IP or hostname): `kinetic 192.168.1.2` or `kinetic otherdevice`
-- The hardware serial port `uart0` has been enabled ready for use as: `/dev/serial0`
-  - The command `picocom /dev/serial0` can be used to manually interface with the serial port
-  - A login can be enabled to allow interfacing without a screen or WiFi by running the command: `sudo systemctl enable serial-getty@serial0.service`
-- A launch file for Naze32 flight controllers running the robin firmware has been configured for `/dev/serial0`: `~/catkin_ws/launch/naze32.launch`
+- The hardware serial port:
+  - Raspberry Pi 2:
+    - `uart0` has been enabled ready for use as: `/dev/ttyAMA0`
+    - A login **has** be enabled to allow interfacing without a screen or WiFi
+  - Raspberry Pi 3:
+    - `uart0` has been enabled ready for use as: `/dev/serial0`
+    - A login **can** be enabled to allow interfacing without a screen or WiFi
+  - Serial login:
+    - To enable (for RPi2): `sudo systemctl enable serial-getty@ttyAMA0.service`
+    - To disable (for RPi2): `sudo systemctl disable serial-getty@ttyAMA0.service`
+  - Interfacing with the serial port:
+    - Serial login must be disabled before the serial interface can be used for anything else
+	- The command `picocom` can be used to open a terminal port for viewing
 
 #### WiFi Issues and Initial Connection
-With the image that was initially released, the correct WiFi drivers were not included. A script has been created to fix this if you have already flashed the disk image. One the RPi
-```sh
-wget https://raw.githubusercontent.com/qutas/info/master/Scripts/wifi_drivers.sh
-chmod +x wifi_drivers.sh
-./wifi_drivers.sh
-sudo reboot
-```
-
-The WiFi device should now be good to continue.
-
 To perform the initial connection, you can use NetworkManager to handle everything. To perform a scan of available WiFi networks:
 ```sh
 sudo nmcli device wifi rescan
@@ -112,7 +117,7 @@ The connection should now be active, and will automatically connect when on your
 There are a few steps that are necessary to take to get your onboard computer running ROS. The first is to be aware that it is highly recommended (though not strictly necessary) to have the onboard computer running the correct version of Ubuntu for the ROS distribution you expect to run. As an example, the best choice for running ROS Kinetic is Ubuntu 16.xx, however, more information can be found on the [ROS installation guides](http://wiki.ros.org/kinetic/Installation/).
 
 #### Preparing the OS
-To begin, you will need to flash the OS image onto the SD card, disk, or hard-drive that your onboard computer will use. 
+To begin, you will need to flash the OS image onto the SD card, disk, or hard-drive that your onboard computer will use.
 
 Firstly, you will have to obtain the disk image of the OS that you wish to install. As an onboard computer typically will not have constant access to a monitor or display, it is recommended that you start with an image based off of Ubuntu Server. The server image is the same as normal Ubuntu, but does not come with a desktop installed by default (however if you change your mind later, the desktops are quite simple to install).
 
@@ -120,7 +125,7 @@ For Raspberry Pi 2/3, the [Ubuntu MATE](https://ubuntu-mate.org/raspberry-pi/) i
 
 For Odroid devices, the appropriate [Ubuntu 'Minimal'](https://odroid.in/ubuntu_16.04lts/) is recommended (look for the images with '...minimal-odroid-xu4...' in the name for XU4 devices).
 
-Follow [the instructions above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip) to flash the selected disk image. 
+Follow [the instructions above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip) to flash the selected disk image.
 
 #### Enable SSH
 In some cases, SSH does not come enabled by default. Depending on your disk image, you may be able to skip this section and come back to it later if you are getting the error "connection refused" when trying to log in via SSH.
@@ -144,7 +149,7 @@ sudo systemctl start ssh.service
 For a typical Ubuntu disk image, if you only have access to the SD card, you should be able to do the following:
 - Connect the SD card to a computer running linux
 - Mount the SD card, and open a terminal in the root directory
-- Run the following command: 
+- Run the following command:
 ```sh
 sudo ln -s ./usr/lib/systemd/system/sshd.service ./etc/systemd/system/multi-user.target.wants/sshd.service
 ```
