@@ -43,6 +43,16 @@ Finally, run the script a second time to complete the process:
 sudo ./resize.sh
 ```
 
+You should see something like the following:
+```
+Activating the new size
+resize2fs 1.42.13 (17-May-2015)
+The filesystem is already 1906688 (4k) blocks long.  Nothing to do!
+
+Done!
+Enjoy your new space!
+```
+
 ## Preparing the Pre-Compiled PiROS Raspberry Pi 3 Disk Image
 This disk image can be [found here](https://cloudstor.aarnet.edu.au/plus/s/Sscg1J3g0TkPAeb). The image itself is ~5.3GB, so you will most likely need an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
 
