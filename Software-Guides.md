@@ -12,9 +12,17 @@ To begin the flashing procedure:
 Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
 
 ## Resizing the Primary File System
+Resizing the primary file system must be done to ensure that the amount of space you have to use is actually represents the entire space available. Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
 
-Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
+This task can be performed in two ways, but only needs to be done once. Pick the way that most applies to you.
 
+#### Using raspi-config
+If you are using a Raspberry Pi compatible OS, you should have access to the `raspi-config` utility. The utility can be run in interactive mode with the command `sudo raspi-config`, however expanding the file system can be done in one step by running the following command instead:
+```sh
+sudo raspi-config --expand-rootfs
+```
+
+#### Using the QUTAS Resize Script
 Firstly, login to the computer via SSH (described below) or by using a monitor, and download the script (which can also be [found here](https://github.com/qutas/info/blob/master/Scripts/resize.sh)):
 ```sh
 wget https://raw.githubusercontent.com/qutas/info/master/Scripts/resize.sh
@@ -53,7 +61,7 @@ Done!
 Enjoy your new space!
 ```
 
-## Preparing the Pre-Compiled PiROS Raspberry Pi 3 Disk Image
+## Preparing the Pre-Compiled PiROS Raspberry Pi Disk Image
 This disk image can found at the links below:
 - [Raspberry Pi 2]()
 - [Raspberry Pi 3](https://cloudstor.aarnet.edu.au/plus/s/Sscg1J3g0TkPAeb)
