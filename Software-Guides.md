@@ -121,6 +121,25 @@ Done!
 Enjoy your new space!
 ```
 
+## Setting a Hostname
+When connected a properly configured router, this will allow you to connect to your onboard computer without needing to look up the IP address every time. You will have to change 2 files to correct set the host name (refer [here](General-Computing#gui-vs-cli) for some tips on using the command line). Replace `newhostname` with something else of your choosing (for a group project, something like "rpi-gX" may be a good choice).
+```sh
+sudo nano /etc/hosts
+# Add in a line at the top that says:
+127.0.0.1 newhostname
+```
+
+```sh
+sudo nano /etc/hostname
+# Replace the old name with the new one:
+newhostname
+```
+
+You should now reboot for everything to take effect and update correctly:
+```sh
+sudo reboot
+```
+
 ## Preparing an Onboard Computer from Scratch
 There are a few steps that are necessary to take to get your onboard computer running ROS. The first is to be aware that it is highly recommended (though not strictly necessary) to have the onboard computer running the correct version of Ubuntu for the ROS distribution you expect to run. As an example, the best choice for running ROS Kinetic is Ubuntu 16.xx, however, more information can be found on the [ROS installation guides](http://wiki.ros.org/kinetic/Installation/).
 
@@ -134,33 +153,6 @@ For Raspberry Pi 2/3, the [Ubuntu MATE](https://ubuntu-mate.org/raspberry-pi/) i
 For Odroid devices, the appropriate [Ubuntu 'Minimal'](https://odroid.in/ubuntu_16.04lts/) is recommended (look for the images with '...minimal-odroid-xu4...' in the name for XU4 devices).
 
 Follow [the instructions above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip) to flash the selected disk image.
-
-#### Enable SSH
-In some cases, SSH does not come enabled by default. Depending on your disk image, you may be able to skip this section and come back to it later if you are getting the error "connection refused" when trying to log in via SSH.
-
-First off, make sure you have an ssh server installed:
-```sh
-sudo apt install openssh-server
-```
-
-If you have access to a monitor and keyboard, you should be able to log in, access a terminal, and run the command:
-```sh
-sudo systemctl enable sshd.service
-sudo systemctl start sshd.service
-```
-Or in some versions:
-```sh
-sudo systemctl enable ssh.service
-sudo systemctl start ssh.service
-```
-
-For a typical Ubuntu disk image, if you only have access to the SD card, you should be able to do the following:
-- Connect the SD card to a computer running linux
-- Mount the SD card, and open a terminal in the root directory
-- Run the following command:
-```sh
-sudo ln -s ./usr/lib/systemd/system/sshd.service ./etc/systemd/system/multi-user.target.wants/sshd.service
-```
 
 #### First Boot
 It is recommended that you perform the first boot with the system configured as one of the following:
@@ -202,29 +194,45 @@ passwd username
 
 ---
 
+
+#### Enable SSH
+In some cases, SSH does not come enabled by default. Depending on your disk image, you may be able to skip this section and come back to it later if you are getting the error "connection refused" when trying to log in via SSH.
+
+First off, make sure you have an ssh server installed:
+```sh
+sudo apt install openssh-server
+```
+
+If you have access to a monitor and keyboard, you should be able to log in, access a terminal, and run the command:
+```sh
+sudo systemctl enable sshd.service
+sudo systemctl start sshd.service
+```
+Or in some versions:
+```sh
+sudo systemctl enable ssh.service
+sudo systemctl start ssh.service
+```
+
+For a typical Ubuntu disk image, if you only have access to the SD card, you should be able to do the following:
+- Connect the SD card to a computer running linux
+- Mount the SD card, and open a terminal in the root directory
+- Run the following command:
+```sh
+sudo ln -s ./usr/lib/systemd/system/sshd.service ./etc/systemd/system/multi-user.target.wants/sshd.service
+```
+
+#### System Management
+
+The first thing you should do on the new system is to expand the root file system to ensure you have as much space as you need (refer [here](Software-Guides#resizing-the-primary-file-system)).
+
 After you manage to log in, you probably want to perform a system update:
 ```sh
 sudo apt update
 sudo apt upgrade
 ```
 
-The last step in a typical upgrade is to set a custom hostname. When connected a properly configured router, this will allow you to connect to your onboard computer without needing to look up the IP address every time. You will have to change 2 files to correct set the host name (refer [here](General-Computing#gui-vs-cli) for some tips on using the command line). Replace `newhostname` with something else of your choosing (for a group project, something like "rpi-gX" may be a good choice).
-```sh
-sudo nano /etc/hosts
-# Add in a line at the top that says:
-127.0.0.1 newhostname
-```
-
-```sh
-sudo nano /etc/hostname
-# Replace the old name with the new one:
-newhostname
-```
-
-You should now reboot for everything to take effect and update correctly:
-```sh
-sudo reboot
-```
+The last step in a typical upgrade is to set a custom hostname (refer [here](Software-Guides#setting-a-hostname)).
 
 Now your system should be functioning and up to date! The next step is to install ROS and any other software you might need.
 
