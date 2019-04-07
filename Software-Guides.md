@@ -11,56 +11,6 @@ To begin the flashing procedure:
 
 Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
 
-## Resizing the Primary File System
-Resizing the primary file system must be done to ensure that the amount of space you have to use is actually represents the entire space available. Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
-
-This task can be performed in two ways, but only needs to be done once. Pick the way that most applies to you.
-
-#### Using raspi-config
-If you are using a Raspberry Pi compatible OS, you should have access to the `raspi-config` utility. The utility can be run in interactive mode with the command `sudo raspi-config`, however expanding the file system can be done in one step by running the following command instead:
-```sh
-sudo raspi-config --expand-rootfs
-```
-
-#### Using the QUTAS Resize Script
-Firstly, login to the computer via SSH (described below) or by using a monitor, and download the script (which can also be [found here](https://github.com/qutas/info/blob/master/Scripts/resize.sh)):
-```sh
-wget https://raw.githubusercontent.com/qutas/info/master/Scripts/resize.sh
-```
-
-Next, prepare the script to be executed and then run it:
-```sh
-chmod +x resize.sh
-sudo ./resize.sh
-```
-
-You should see something like the following:
-```sh
-Found the start point of mmcblk0p2: 266240
-Ok, Partition resized, please reboot now
-Once the reboot is completed please run this script agai
-```
-
-Now you will need to reboot the device:
-```sh
-sudo reboot
-```
-
-Finally, run the script a second time to complete the process:
-```sh
-sudo ./resize.sh
-```
-
-You should see something like the following:
-```
-Activating the new size
-resize2fs 1.42.13 (17-May-2015)
-The filesystem is already 1906688 (4k) blocks long.  Nothing to do!
-
-Done!
-Enjoy your new space!
-```
-
 ## Preparing the Pre-Compiled PiROS Raspberry Pi Disk Image
 This disk image can found at the links below:
 - [Raspberry Pi 2](https://cloudstor.aarnet.edu.au/plus/s/EwQN3nMWqTs87ZE)
@@ -120,6 +70,56 @@ sudo nmcli device wifi connect WIFINAME password WIFIPASSWORD
 ```
 
 The connection should now be active, and will automatically connect when on your next boot. Note that as the WiFi connection is a new connection to the router, you may need to find the new IP address before you can reconnect.
+
+## Resizing the Primary File System
+Resizing the primary file system must be done to ensure that the amount of space you have to use is actually represents the entire space available. Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
+
+This task can be performed in two ways, but only needs to be done once. Pick the way that most applies to you.
+
+#### Using raspi-config
+If you are using a Raspberry Pi compatible OS, you should have access to the `raspi-config` utility. The utility can be run in interactive mode with the command `sudo raspi-config`, however expanding the file system can be done in one step by running the following command instead:
+```sh
+sudo raspi-config --expand-rootfs
+```
+
+#### Using the QUTAS Resize Script
+Firstly, login to the computer via SSH (described below) or by using a monitor, and download the script (which can also be [found here](https://github.com/qutas/info/blob/master/Scripts/resize.sh)):
+```sh
+wget https://raw.githubusercontent.com/qutas/info/master/Scripts/resize.sh
+```
+
+Next, prepare the script to be executed and then run it:
+```sh
+chmod +x resize.sh
+sudo ./resize.sh
+```
+
+You should see something like the following:
+```sh
+Found the start point of mmcblk0p2: 266240
+Ok, Partition resized, please reboot now
+Once the reboot is completed please run this script agai
+```
+
+Now you will need to reboot the device:
+```sh
+sudo reboot
+```
+
+Finally, run the script a second time to complete the process:
+```sh
+sudo ./resize.sh
+```
+
+You should see something like the following:
+```
+Activating the new size
+resize2fs 1.42.13 (17-May-2015)
+The filesystem is already 1906688 (4k) blocks long.  Nothing to do!
+
+Done!
+Enjoy your new space!
+```
 
 ## Preparing an Onboard Computer from Scratch
 There are a few steps that are necessary to take to get your onboard computer running ROS. The first is to be aware that it is highly recommended (though not strictly necessary) to have the onboard computer running the correct version of Ubuntu for the ROS distribution you expect to run. As an example, the best choice for running ROS Kinetic is Ubuntu 16.xx, however, more information can be found on the [ROS installation guides](http://wiki.ros.org/kinetic/Installation/).
