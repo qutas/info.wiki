@@ -49,7 +49,7 @@ With this "typical" type of setup, there can be many choices for hardware, but i
      - `time stamp`
      - `string frame_id`
    - A Topic is like a shared mailbox for ROS Node to send messages to (Publish messages) and receive messages from (Subscribe to messages).
-   - A Service is like a private mailbox where you can send out a letter (a Service Request), have something happen, then get a return letter with a result (a Service Response).  
+   - A Service is like a private mailbox where you can send out a letter (a Service Request), have something happen, then get a return letter with a result (a Service Response).
 2. Read up about [ROS Names](http://wiki.ros.org/Names):
    - If a node's name is `test_node`, and it's namespace is `/robot`:
      - Publishing the global topic `/foo/bar` will create the topic: `/foo/bar`
@@ -80,8 +80,11 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    - [rqt](http://wiki.ros.org/rqt) - A plugin-based panel display for interfacing and with nodes and message data.
    - [rviz](http://wiki.ros.org/rviz) - A utility to perform 3D visualization of geometric data.
 
-## The QUTAS Flight Environment
-In-depth information on setting up the QUTAS Flight Environment can be [found here](UAV-Setup-Guides-(Autopilot)).
+## The QUTAS Flight Stack
+In-depth information on setting up the QUTAS Flight Stack can be [found here](UAV-Setup-Guides-(QUTAS-Flight-Stack)).
+
+## Autopilot & Flight Contol
+In-depth information on setting up the Autopilot & Flight Contol can be [found here](UAV-Setup-Guides-(Autopilot)).
 
 ## Path-Planning & Navigation
 In-depth information on setting up the Path-Planning & Navigation can be [found here](UAV-Setup-Guides-(Path-Planning-&-Navigation)).
