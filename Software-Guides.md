@@ -57,7 +57,7 @@ The following scripts are configured:
     - Serial login must be disabled before the serial interface can be used for anything else
 	- The command `picocom` can be used to open a terminal port for viewing
 
-#### WiFi Issues and Initial Connection
+#### WiFi Initial Connection & Issues
 To perform the initial connection, you can use NetworkManager to handle everything. To perform a scan of available WiFi networks:
 ```sh
 sudo nmcli device wifi rescan
