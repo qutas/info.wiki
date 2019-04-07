@@ -41,13 +41,15 @@ The QUTAS Flight Stack (QFS) is comprised of the following software:
 - [egh450\_navigation\_interface](https://github.com/qutas/egh450_navigation_interface)
 
 #### Prerequisites
-The QFS
+Before continuing, make sure you have done the following steps:
+- Installed ROS correctly and are able to run `roscore` successfully (refer [here](http://wiki.ros.org/ROS/Installation)).
+- Set up a catkin workspace (refer [here](http://wiki.ros.org/catkin/Tutorials/create_a_workspace)).
+- Have `wstool installed`:
 ```
 sudo apt-get install python-wstool
 ```
 
 #### Setup
-
 First we need to prepare the workspace:
 ```sh
 mkdir -p ~/catkin_ws
@@ -77,3 +79,8 @@ rqt --force-discover
 ```
 
 With the flight stack set up, you should check out some of the links in the package listing for more information. If you are here for the first time, or just want to try out a demonstration, it is recommended that you take a look at one of the simulator packages.
+
+---
+**Note:** The steps that you have completed will have downloaded and updated the packages to their latest versions, and also compiled the packages. You will not have to repeat these steps when looking at the individual packages, and can simply jump straight to the "how to run" examples.
+
+--
