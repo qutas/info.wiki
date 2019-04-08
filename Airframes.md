@@ -1,3 +1,6 @@
+## QUTAS Schematics
+See the [repository folder](https://github.com/qutas/info/tree/master/Schematics) for schematics.
+
 ## Reference Documents
 Depending on your autopilot, you may be expected to setup motors, servos, etc., to in specific locations. Additionally, it is critical that the connections to the flight controller are as expected by the flight software.
 
