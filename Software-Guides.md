@@ -19,6 +19,8 @@ This disk image can found at the links below:
 The image itself requires at least an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
 
 #### Login details
+To log into your Pi for the first time, you will have to use a serial terminal like [putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). The serial port to use will be dependent on your PC, but the PiROS image is configured to use a buadrate of 115200.
+
 Username: `pi`
 
 Password: `raspberry`
