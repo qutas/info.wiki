@@ -84,6 +84,7 @@
   * [Autopilot & Flight Contol](UAV-Setup-Guides#autopilot--flight-contol)
   * [Path-Planning & Navigation](UAV-Setup-Guides#path-planning--navigation)
   * [On-Board Image Processing](UAV-Setup-Guides#on-board-image-processing)
+  * [Extended ROS Tips & Tricks](UAV-Setup-Guides#extended-ros-tips--tricks)
 * [**Software Guides**](Software-Guides)
   * [Flashing a Disk Image to an SD Card or eMMC Chip](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip)
   * [Resizing the Primary File System](Software-Guides#resizing-the-primary-file-system)
