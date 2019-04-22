@@ -52,6 +52,10 @@ sudo apt-get install python-wstool
 ```
 sudo apt-get install ros-kinetic-mavros-msgs
 ```
+- Correctly set up your [catkin workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace). Running the command `echo $ROS_PACKAGE_PATH` should output the text below:
+```
+/home/USERNAME/catkin_ws/src:/opt/ros/kinetic/share
+```
 #### Setup
 First we need to prepare the workspace:
 ```sh
