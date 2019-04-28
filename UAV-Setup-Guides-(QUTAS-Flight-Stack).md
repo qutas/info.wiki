@@ -52,10 +52,8 @@ sudo apt-get install python-wstool
 ```
 sudo apt-get install ros-kinetic-robot ros-kinetic-geometry2 ros-kinetic-mavros-msgs
 ```
-- Correctly set up your [catkin workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace). Running the command `echo $ROS_PACKAGE_PATH` should output the text below:
-```
-/home/USERNAME/catkin_ws/src:/opt/ros/kinetic/share
-```
+- Correctly set up your [catkin workspace](ROS#the-catkin-workspace).
+
 #### Setup
 First we need to prepare the workspace:
 ```sh
@@ -91,14 +89,3 @@ With the flight stack set up, you should check out some of the links in the pack
 **Note:** The steps that you have completed will have downloaded and updated the packages to their latest versions, and also compiled the packages. You will not have to repeat these steps when looking at the individual packages, and can simply jump straight to the "how to run" examples.
 
 ---
-
-#### Using the QFS after setup
-The catkin setup neglects to mention some steps to automation, specifically, the fact that you must tell ROS where your packages are each time you open a new terminal. You can which packages ROS can see by opening a new terminal an running the command:
-```
-echo $ROS_PACKAGE_PATH
-```
-In the output shown, you should see the directory that is your catkin workspace. If you do not, it is because the process of adding your catkin workspace is not automated. To automate the process, run the following command:
-```
-echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
-```
-Open a new terminal, then run the `echo` command from before. Now your catkin workspace should be listed. If you have set up the catkin workspace to be added automatically using this method, all the included packages should be found automatically each time you open a new terminal.
