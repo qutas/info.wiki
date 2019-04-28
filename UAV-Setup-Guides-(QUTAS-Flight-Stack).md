@@ -50,7 +50,7 @@ sudo apt-get install python-wstool
 ```
 - Installed the QFS supporting packages:
 ```
-sudo apt-get install ros-kinetic-mavros-msgs
+sudo apt-get install ros-kinetic-robot ros-kinetic-geometry2 ros-kinetic-mavros-msgs
 ```
 - Correctly set up your [catkin workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace). Running the command `echo $ROS_PACKAGE_PATH` should output the text below:
 ```
