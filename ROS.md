@@ -118,6 +118,19 @@ For more information on the programming in ROS, and the other sorts of things th
 
 The source files for the following examples can be found in the [kinetic\_sample\_packages](https://gitgub.com/qutas/kinetic_sample_packages) repository. Before going to check these out, make sure you are familiar with the ROS package structure.
 
+### Setting Up a Catkin Workspace
+The catkin workspace is an area for you to download, develop, compile, and test ROS nodes. Instructions on the primary setup can be [found here](http://wiki.ros.org/catkin/Tutorials/create_a_workspace), you should follow these steps before continuing.
+
+The catkin setup neglects to mention some steps to automation, specifically, the fact that you must tell ROS where your packages are each time you open a new terminal. You can which packages ROS can see by opening a new terminal an running the command:
+```
+echo $ROS_PACKAGE_PATH
+```
+In the output shown, you should see the directory that is your catkin workspace. If you do not, it is because the process of adding your catkin workspace is not automated. To automate the process, run the following command:
+```
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+```
+Open a new terminal, then run the `echo` command from before. Now your catkin workspace should be listed. If you have set up the catkin workspace to be added automatically using this method, all the included packages should be found automatically each time you open a new terminal.
+
 ### ROS Node Example
 Below, we have the source code for the most basic _main_ of a Node (comments have been removed for brevity). We will also include the class in the same file (where as in the source examples, they are included from a separate class file).
 
