@@ -43,7 +43,7 @@ The QUTAS Flight Stack (QFS) is comprised of the following software:
 #### Prerequisites
 Before continuing, make sure you have done the following steps:
 - Installed ROS correctly and are able to run `roscore` successfully (refer [here](http://wiki.ros.org/ROS/Installation)).
-- Set up a catkin workspace (refer [here](http://wiki.ros.org/catkin/Tutorials/create_a_workspace)).
+- Correctly set up and initialized your [catkin workspace](ROS#the-catkin-workspace).
 - Installed `wstool`:
 ```
 sudo apt-get install python-wstool
@@ -52,7 +52,6 @@ sudo apt-get install python-wstool
 ```
 sudo apt-get install ros-kinetic-robot ros-kinetic-geometry2 ros-kinetic-mavros-msgs
 ```
-- Correctly set up your [catkin workspace](ROS#the-catkin-workspace).
 
 #### Setup
 First we need to prepare the workspace:
