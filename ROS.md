@@ -111,14 +111,7 @@ For more information on _rqt_, check the [ROS Wiki](http://wiki.ros.org/rqt).
 
 For more information on _rviz_, check the [ROS Wiki](http://wiki.ros.org/rviz).
 
-## Writing ROS Nodes
-As previously described, ROS Nodes are simply individual programs that use ROS to communicate behind the scenes. This section will be a brief overview and breakdown of a basic Node written in both C++ and Python. In the C++ case, there are multiple ways in which this type of node could be constructed, but for the purposes of similarity, we will look at a class-based subscriber/publisher. 
-
-For more information on the programming in ROS, and the other sorts of things that are possible, please refer to the [ROS Wiki](http://wiki.ros.org/ROS/Tutorials/).
-
-The source files for the following examples can be found in the [kinetic\_sample\_packages](https://gitgub.com/qutas/kinetic_sample_packages) repository. Before going to check these out, make sure you are familiar with the ROS package structure.
-
-### Setting Up a Catkin Workspace
+## The Catkin Workspace
 The catkin workspace is an area for you to download, develop, compile, and test ROS nodes. Instructions on the primary setup can be [found here](http://wiki.ros.org/catkin/Tutorials/create_a_workspace), you should follow these steps before continuing.
 
 The catkin setup neglects to mention some steps to automation, specifically, the fact that you must tell ROS where your packages are each time you open a new terminal. You can which packages ROS can see by opening a new terminal an running the command:
@@ -130,6 +123,13 @@ In the output shown, you should see the directory that is your catkin workspace.
 echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 ```
 Open a new terminal, then run the `echo` command from before. Now your catkin workspace should be listed. If you have set up the catkin workspace to be added automatically using this method, all the included packages should be found automatically each time you open a new terminal.
+
+## Writing ROS Nodes
+As previously described, ROS Nodes are simply individual programs that use ROS to communicate behind the scenes. This section will be a brief overview and breakdown of a basic Node written in both C++ and Python. In the C++ case, there are multiple ways in which this type of node could be constructed, but for the purposes of similarity, we will look at a class-based subscriber/publisher. 
+
+For more information on the programming in ROS, and the other sorts of things that are possible, please refer to the [ROS Wiki](http://wiki.ros.org/ROS/Tutorials/).
+
+The source files for the following examples can be found in the [kinetic\_sample\_packages](https://gitgub.com/qutas/kinetic_sample_packages) repository. Before going to check these out, make sure you are familiar with the ROS package structure.
 
 ### ROS Node Example
 Below, we have the source code for the most basic _main_ of a Node (comments have been removed for brevity). We will also include the class in the same file (where as in the source examples, they are included from a separate class file).
