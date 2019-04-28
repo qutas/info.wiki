@@ -21,6 +21,7 @@
   * [Why use ROS?](ROS#why-use-ros)
   * [Useful Resources](ROS#useful-resources)
   * [ROS Commands & Tools](ROS#ros-commands--tools)
+  * [The Catkin Workspace](ROS#the-catkin-workspace)
   * [Writing ROS Nodes](ROS#writing-ros-nodes)
   * [Distributed ROS](ROS#distributed-ros)
 * [**Sensors & Estimation**](Sensors-&-Estimation)
