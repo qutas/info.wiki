@@ -5,6 +5,9 @@ The QUTAS Flight Stack (QFS) is comprised of the following software:
 
 - [breadcrumb](https://github.com/qutas/breadcrumb)
 - [contrail](https://github.com/qutas/contrail)
+- [contrail_msgs](https://github.com/qutas/contrail)
+- [rqt_contrail_commander](https://github.com/qutas/contrail)
+- [rqt_contrail_planner](https://github.com/qutas/contrail)
 - [mavel](https://github.com/qutas/mavel)
 - [pid\_controller\_lib](https://github.com/qutas/pid_controller_lib)
 - [tinyspline\_ros](https://github.com/qutas/tinyspline_ros)
