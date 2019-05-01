@@ -75,6 +75,7 @@ curl https://raw.githubusercontent.com/qutas/info/master/Stack/$QFS_PACKAGE.rosi
 wstool merge -t src /tmp/$QFS_PACKAGE.rosinstall
 ```
 
+#### Downloading & Updating the Workspace 
 Once you are happy with the added packages, we update and rebuild the workspace:
 ```sh
 cd ~/catkin_ws/
