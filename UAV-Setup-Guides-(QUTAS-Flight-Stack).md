@@ -13,7 +13,7 @@ The QUTAS Flight Stack (QFS) is comprised of the following software:
 - [tinyspline\_ros](https://github.com/qutas/tinyspline_ros)
 - [qutas\_lab\_450](https://github.com/qutas/qutas_lab_450)
 
-*These packages are included as part of the `contail` meta-package.
+*These packages are included as part of the `contrail` meta-package.
 
 ###### Visualization Packages (qfs_viz)
 
