@@ -55,7 +55,7 @@ sudo apt-get install python-wstool
 ```
 - Installed the QFS supporting packages:
 ```
-sudo apt-get install ros-kinetic-robot ros-kinetic-geometry2 ros-kinetic-image-transport-plugins ros-kinetic-mavros-msgs python-scipy python-matplotlib 
+sudo apt-get install ros-kinetic-robot ros-kinetic-geometry2 ros-kinetic-image-transport-plugins ros-kinetic-mavros-msgs python-matplotlib 
 ```
 
 #### Setup
