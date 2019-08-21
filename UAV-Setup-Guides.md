@@ -210,3 +210,58 @@ if __name__ == "__main__":
 ```
 
 To view the marker, simply run the python node, then in rviz, set the marker topic to `/tile_marker`.
+
+
+#### Test Node for Payload Actuation
+Interfacing with the flight controller (further described [here](https://github.com/qutas/robin/blob/master/documents/INTERFACING.md#actuator-control-input)) can be achieved by sending a `SET_ACTUATOR_CONTROL_TARGET` message from the GCS. This can be achieved using ROS and MAVROS using the [actuator\_control plugin](http://wiki.ros.org/mavros#mavros.2BAC8-Plugins.actuator_control).
+
+In this case, the flight controller will look to the `ACTUATOR_OB_*` parameters to determine which actuators should be changed. With this parameters configured, and MAVROS running, the following example node can be run to toggle all inputs on and off using Python:
+```py
+#!/usr/bin/env python
+import rospy
+from mavros_msgs.msg import ActuatorControl
+
+# Group mix values taken from the Robin interfacing document
+GROUP_MIX_OB_PWM = 4
+GROUP_MIX_OB_DIGITAL = 5
+
+if __name__ == '__main__':
+	# Setup the ROS backend for this node
+	rospy.init_node('actuator_controller', anonymous=True)
+	# Setup the publisher that will send data to mavros
+	pub = rospy.Publisher('/mavros/actuator_control', ActuatorControl, queue_size=10)
+
+	# Configure our program (will turn actuators on/off at 1Hz)
+	rate = rospy.Rate(1)
+	is_low = True
+
+	# Prepare some "set all" actuator lists.
+	#In practice, only specific ports should be set on or off
+	all_actuators_off = [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+	all_actuators_on = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+	try:
+		while not rospy.is_shutdown():
+			# Prepare message to send to MAVROS
+			# http://docs.ros.org/api/mavros_msgs/html/msg/ActuatorControl.html
+			msg_out = ActuatorControl()
+			msg_out.header.stamp = rospy.Time.now()
+			msg_out.group_mix = GROUP_MIX_OB_DIGITAL
+
+			# Figure out if we are turning actuators on or off
+			is_low = not is_low
+			if is_low:
+				msg_out.controls = all_actuators_off
+				rospy.loginfo("Set servos low")
+			else:
+				msg_out.controls = all_actuators_on
+				rospy.loginfo("Set servos high")
+
+			# Publish the complete message to MAVROS
+			pub.publish(msg_out)
+
+			# Sleep for a bit and repeat while loop
+			rate.sleep()
+	except rospy.ROSInterruptException:
+		pass
+```
