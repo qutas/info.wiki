@@ -3,8 +3,49 @@ Contrail is a high-level navigator, allowing for a planned path to be autonomous
 
 [Contrail interfacing example](https://github.com/qutas/egh450_navigation_interface).
 
-A fairly minimal example of using the contrail action client in python is shown below:
-```sh
+A minimal example of using the contrail action client in python is shown below:
+```python
+#!/usr/bin/env python2
+
+import roslib
+roslib.load_manifest('contrail')
+import rospy
+import actionlib
+from actionlib_msgs.msg import GoalStatus
+
+from contrail.msg import TrajectoryAction, TrajectoryGoal
+from geometry_msgs.msg import Vector3
+
+if __name__ == '__main__':
+	# Setup ROS and wait for contrail to connect
+	rospy.init_node('load_waypoints', anonymous=True)
+
+	rospy.loginfo("Waiting for contrail to connect...")
+	client_base = actionlib.SimpleActionClient("/emulated_uav/mavel/contrail", TrajectoryAction)
+	client_base.wait_for_server()
+
+	# Build new goal message
+	# https://github.com/qutas/contrail/blob/master/contrail/action/Trajectory.action
+	goal_base = TrajectoryGoal()
+
+	# Start point
+	goal_base.positions.append(Vector3(x=1.0,y=0.0,z=1.0))
+	goal_base.yaws.append(0.0)
+	# End point
+	goal_base.positions.append(Vector3(x=1.0,y=0.0,z=1.0))
+	goal_base.yaws.append(0.0)
+
+	goal_base.duration = rospy.Duration.from_sec(10)
+
+	# Set a start time to be "start imidiately"
+	goal_base.start = rospy.Time(0)
+
+	# Transmit the goal to contrail
+	client_base.send_goal(goal_base)
+```
+
+A more in-depth example of using the contrail action client in python is shown below:
+```python
 #!/usr/bin/env python2
 
 import sys
