@@ -29,7 +29,7 @@ if __name__ == '__main__':
 	goal_base = TrajectoryGoal()
 
 	# Start point
-	goal_base.positions.append(Vector3(x=1.0,y=0.0,z=1.0))
+	goal_base.positions.append(Vector3(x=0.0,y=0.0,z=1.0))
 	goal_base.yaws.append(0.0)
 	# End point
 	goal_base.positions.append(Vector3(x=1.0,y=0.0,z=1.0))
