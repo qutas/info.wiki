@@ -275,7 +275,7 @@ It is recommended that before attempting the first flight, you detach the propel
 ---
 **Note:** Before continuing, the takeoff test waypoints in the `qutas_lab_450` are OK for your flight area:
 - Takeoff: a single waypoint at location `[0.0,0.0,1.0]` with heading `[0.0]`.
-- Landing: a single waypoint at location `[0.0,0.0,0.0]` with heading `[0.0]`.
+- Landing: a single waypoint at location `[0.0,0.0,-0.2]` with heading `[0.0]` (the negative Z value is to ensure a nice landing).
 
 --- 
 
@@ -287,10 +287,10 @@ roslaunch qutas_lab_450 environment.launch
 roslaunch ~/catkin_ws/launch/px4.launch
 ```
 ```sh
-roslaunch qutas_lab_450 takeoff_test.launch
+roslaunch ~/catkin_ws/launch/control.launch
 ```
 ```sh
-roslaunch ~/catkin_ws/launch/control.launch
+roslaunch qutas_lab_450 takeoff_test.launch
 ```
 
 Here is a rough checklist to ensure the system is running as expected:
@@ -304,7 +304,7 @@ Once you have verified that the system is running as expected, use the MAVROS GU
 1. Set the flight mode to "OFFBOARD" (and ensure that the autopilot accepts the mode change in the MAVROS terminal).
 2. Send the "ARM" command.
 
-You UAV should now perform a takeoff, and with any luck, will fly up and hover at the waypoint set. To land the UAV, send the "simple landing path" you made earlier, and manually disarm the UAV once it has touched down.
+You UAV should now perform a takeoff, and with any luck, will fly up and hover at the 1-metre waypoint, then land. You will have to manually disarm the UAV once it has landed.
 
 ## Tuning the Position Controller
 When using _mavel_ to perform position control...TODO!
