@@ -109,6 +109,9 @@ if __name__ == '__main__':
 
 			# Transmit the goal to contrail
 			client_base.send_goal(goal_base)
+
+			# If shutdown is issued (eg. CTRL+C), cancel current mission before rospy is shutdown
+			rospy.on_shutdown(lambda : client_base.cancel_goal())
 			# Wait for the task to be complete
 			client_base.wait_for_result()
 
