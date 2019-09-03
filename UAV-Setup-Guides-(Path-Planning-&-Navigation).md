@@ -1,7 +1,7 @@
 ## Interfacing with Contrail
-Contrail is a high-level navigator, allowing for a planned path to be autonomously followed.
+Contrail is a set of high-level guidance libraries, allowing for a planned path to be autonomously followed.
 
-[Contrail interfacing example](https://github.com/qutas/egh450_navigation_interface).
+#### Minimal Point-to-Point Example
 
 A minimal example of using the contrail action client in python is shown below:
 ```python
@@ -43,6 +43,8 @@ if __name__ == '__main__':
 	# Transmit the goal to contrail
 	client_base.send_goal(goal_base)
 ```
+
+#### Point-to-Point Navigation
 
 A more in-depth example of using the contrail action client in python is shown below:
 ```python
@@ -123,6 +125,12 @@ if __name__ == '__main__':
 		rospy.loginfo("Waypoint mission complete!")
 		rospy.signal_shutdown("complete")
 ```
+
+#### Starting and Stopping Planner
+
+[Contrail interfacing example](https://github.com/qutas/egh450_navigation_interface).
+
+
 
 ## Interfacing with Breadcrumb
 Breadcrumb handles some of the background work required to perform navigation in a cluttered environment.
