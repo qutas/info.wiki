@@ -46,8 +46,7 @@ if __name__ == '__main__':
 
 #### Point-to-Point Navigation
 
-A more in-depth example of implementing a waypoint navigator using contrail can be 
-- [found here](https://github.com/qutas/info/blob/master/Scripts/waypoint_navigator.py)
+A more in-depth example of implementing a waypoint navigator using contrail can be [found here](https://github.com/qutas/info/blob/master/Scripts/waypoint_navigator.py).
 
 #### Starting and Stopping Planner
 
