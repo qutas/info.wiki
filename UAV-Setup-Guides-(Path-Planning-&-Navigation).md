@@ -128,9 +128,7 @@ if __name__ == '__main__':
 
 #### Starting and Stopping Planner
 
-[Contrail interfacing example](https://github.com/qutas/egh450_navigation_interface).
-
-
+The final example is presented as a proper package, with a Python node that generates a set flight path, and handles an interruption to pause the flight for 5 seconds before continuing. See the [Contrail interfacing example](https://github.com/qutas/egh450_navigation_interface) for more information.
 
 ## Interfacing with Breadcrumb
 Breadcrumb handles some of the background work required to perform navigation in a cluttered environment.
