@@ -33,7 +33,7 @@ class ImageProcessor():
 		# ...
 
 	def callback_img(self, msg_in):
-		if self.time_finished_processing > msg_in.header.stamp:
+		if msg_in.header.stamp > self.time_finished_processing:
 			# Convert ROS image to CV image
 			try:
 				cv_image = self.bridge.compressed_imgmsg_to_cv2( msg_in, "bgr8" )
