@@ -22,3 +22,27 @@ Performing a camera calibration is a fairly critical task to ensure that any cal
 
 ## Target Estimation
 [Target pose estimation using SolvePnP](https://github.com/qutas/egh450_target_solvepnp).
+
+## Skipping Images to Avoid Processing Lag
+If you are experiencing lag with your processed images, it is possible that you are experiencing a buffer backlog. To avoid processing older messages, make the following changes to the [image processor example](UAV-Setup-Guides-(Imagery)#image-processing) above:
+```Python
+
+class ImageProcessor():
+	def __init__(self):
+		self.time_finished_processing = rospy.Time(0)
+		# ...
+
+	def callback_img(self, msg_in):
+		if self.time_finished_processing > msg_in.header.stamp:
+			# Convert ROS image to CV image
+			try:
+				cv_image = self.bridge.compressed_imgmsg_to_cv2( msg_in, "bgr8" )
+			except CvBridgeError as e:
+				print(e)
+
+			# Rest of processing steps ...
+
+			# Place the following below last line of code of this function (before changes)
+			self.time_finished_processing = rospy.Time.now()
+```
+By adding this additional check on the timestamp of the image, the processor should discard images that were received during the processing steps. Thus, you should always end up processing the latest image (within some small margin).
