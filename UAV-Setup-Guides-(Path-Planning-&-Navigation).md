@@ -51,7 +51,7 @@ A more in-depth example of implementing a waypoint navigator using contrail can 
 
 #### Asynchronous Point-to-Point Navigator
 
-This next example expands on the Point-to-Point Navigation example to show an implementation that does not rely on the "wait_for_result()" function of contrail. This is necessary for projects where the navigator has multiple tasks to juggle (such as starting and stopping the mission dynamically). This example can be [found here](https://github.com/qutas/info/blob/master/Scripts/async_waypoint_navigator.py).
+This next example expands on the Point-to-Point Navigation example to show an implementation that does not rely on the "wait_for_result()" function of contrail. This is necessary for projects where the navigator has multiple tasks to juggle (such as starting and stopping the mission dynamically). This example can be [found here](https://github.com/qutas/info/blob/master/Scripts/waypoint_navigator_async.py).
 
 #### Starting and Stopping Planner
 
