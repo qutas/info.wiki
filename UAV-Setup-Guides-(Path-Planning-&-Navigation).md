@@ -48,6 +48,11 @@ if __name__ == '__main__':
 
 A more in-depth example of implementing a waypoint navigator using contrail can be [found here](https://github.com/qutas/info/blob/master/Scripts/waypoint_navigator.py).
 
+
+#### Asynchronous Point-to-Point Navigator
+
+This next example expands on the Point-to-Point Navigation example to show an implementation that does not rely on the "wait_for_result()" function of contrail. This is necessary for projects where the navigator has multiple tasks to juggle (such as starting and stopping the mission dynamically). This example can be [found here](https://github.com/qutas/info/blob/master/Scripts/async_waypoint_navigator.py).
+
 #### Starting and Stopping Planner
 
 The final example is presented as a proper package, with a Python node that generates a set flight path, and handles an interruption to pause the flight for 5 seconds before continuing. See the [Contrail interfacing example](https://github.com/qutas/egh450_navigation_interface) for more information.
