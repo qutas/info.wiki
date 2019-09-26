@@ -58,9 +58,110 @@ This next example expands on the Point-to-Point Navigation example to show an im
 The final example is presented as a proper package, with a Python node that generates a set flight path, and handles an interruption to pause the flight for 5 seconds before continuing. See the [Contrail interfacing example](https://github.com/qutas/egh450_navigation_interface) for more information.
 
 ## Interfacing with Breadcrumb
-Breadcrumb handles some of the background work required to perform navigation in a cluttered environment.
+Breadcrumb handles some of the background work required to perform navigation in a cluttered environment by offering a [ROS service](http://wiki.ros.org/Services) that will calculate an [A* flight plan](https://en.wikipedia.org/wiki/A*_search_algorithm).
 
-[Breadcrumb interfacing example](https://github.com/qutas/egh450_path_planning).
+A minimum example is shown below. Before continuing, make sure you have [downloaded breadcrumb](https://github.com/qutas/breadcrumb#download--compile), and are [running it successfully](https://github.com/qutas/breadcrumb#running-breadcrumb) (you will have to also start the `uavusr_emulator`, or something similar, to provide an occupancy grid for breadcrumb to use).
+```sh
+#!/usr/bin/env python2
+
+import rospy
+
+from breadcrumb.srv import RequestPath
+from breadcrumb.srv import RequestPathRequest
+
+if __name__ == '__main__':
+	# Setup ROS and wait for contrail to connect
+	rospy.init_node('path_planner', anonymous=True)
+
+	# Wait to connect with Breadcrumb
+	# Code will error if you try to connect to a service
+	# that does not exist
+	rospy.wait_for_service('/breadcrumb/request_path')
+	srvc_bc = rospy.ServiceProxy('/breadcrumb/request_path', RequestPath)
+
+	# Set up a path request for breadcrumb
+	req = RequestPathRequest()
+	req.start.x = -1.5
+	req.start.y = -1.5
+	req.start.z = 1.0
+	req.end.x = 1.5
+	req.end.y = 1.5
+	req.end.z = 1.0
+
+	res = srvc_bc(req)
+
+	# Breadcrumb will return a vector of poses if a solution was found
+	# If no solution was found (i.e. no solution, or request bad
+	# start/end), then breadcrumb returns and empty vector
+	if len(res.path.poses) > 0:
+		# Loop through the solution returned from breadcrumb
+		for i in xrange(len(res.path.poses) - 1):
+			rospy.loginfo("    [%0.2f;%0.2f;%0.2f]",
+						  res.path.poses[i].position.x,
+						  res.path.poses[i].position.y,
+						  res.path.poses[i].position.z)
+	else:
+		rospy.logerr("solution not found")
+```
+A more in-depth example (for multiple waypoints) is as follows:
+```python
+#!/usr/bin/env python2
+
+import rospy
+
+from breadcrumb.srv import RequestPath
+from breadcrumb.srv import RequestPathRequest
+
+if __name__ == '__main__':
+	# Setup ROS and wait for contrail to connect
+	rospy.init_node('path_planner', anonymous=True)
+
+	# List of waypoints (XYZ-Yaw)
+	waypoints = [[-1.0,-1.0,0.0,0.0],
+				 [ 1.5,-1.0,0.0,0.0],
+				 [ 1.5, 1.5,0.0,0.0]]
+
+	# Wait to connect with Breadcrumb
+	# Code will error if you try to connect to a service
+	# that does not exist
+	rospy.wait_for_service('/breadcrumb/request_path')
+	srvc_bc = rospy.ServiceProxy('/breadcrumb/request_path', RequestPath)
+
+	# Loop through the list of waypoints
+	for i in xrange(len(waypoints)-1):
+		# Set up a path request for breadcrumb
+		req = RequestPathRequest()
+		req.start.x = waypoints[i][0]
+		req.start.y = waypoints[i][1]
+		req.start.z = waypoints[i][2]
+		req.end.x = waypoints[i+1][0]
+		req.end.y = waypoints[i+1][1]
+		req.end.z = waypoints[i+1][2]
+
+		res = srvc_bc(req)
+
+		# Breadcrumb will return a vector of poses if a solution was found
+		# If no solution was found (i.e. no solution, or request bad
+		# start/end), then breadcrumb returns and empty vector
+		# XXX: You could also use res.path_sparse (see breadcrumb docs)
+		if len(res.path.poses) > 0:
+			# Print the path to the screen
+			rospy.loginfo("Segment %i:", i+1)
+			rospy.loginfo("[%0.2f;%0.2f;%0.2f] => [%0.2f;%0.2f;%0.2f]",
+						  req.start.x,req.start.y,req.start.z,
+						  req.end.x,req.end.y,req.end.z)
+
+			# Loop through the solution returned from breadcrumb
+			for i in xrange(len(res.path.poses) - 1):
+				rospy.loginfo("    [%0.2f;%0.2f;%0.2f]",
+							  res.path.poses[i].position.x,
+							  res.path.poses[i].position.y,
+							  res.path.poses[i].position.z)
+		else:
+			rospy.logerr("solution not found")
+```
+
+See [this package](https://github.com/qutas/egh450_path_planning) for a more in-depth example of interfacing breadcrumb with contrail to generate a safe flight plan.
 
 ## Using TF2 for Frame transformations:
 This guide explains how to use the concepts of the transformation library [TF2](http://wiki.ros.org/tf2). The primary resources used are the [TF Broadcaster](http://wiki.ros.org/tf2/Tutorials/Writing%20a%20tf2%20broadcaster%20%28Python%29), and the [TF Listener](http://wiki.ros.org/tf2/Tutorials/Writing%20a%20tf2%20listener%20%28Python%29).
