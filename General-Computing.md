@@ -254,6 +254,58 @@ To get around this, most complex systems will implement 2 other systems:
 
 To combat the issues of time synchronization, there are many methods that can be used, however, for the sake of simplicity, we will use a client-server model. Fortunately for us, most large computer-based organizations (should) run a time server. Although this is not on the local subnet (or router), we (hopefully) have a gigabit connection to the timeserver through the network, so for the purposes of the occasional sync (as we don't really have to worry about long-term bandwidth congestion), this will do quite nicely for our purposes.
 
+#### Regular NTP
+This method uses the `systemd-timesyncd` method for time syncronisation with a server, and is appropriate for systems where only approximate synchronization is required (>1ms accuracy). First, ensure you have access to the `timedatectl`, you should get a response that looks like:
+```
+               Local time: Fri 2019-10-25 18:47:19 AEST
+           Universal time: Fri 2019-10-25 08:47:19 UTC
+                 RTC time: Fri 2019-10-25 08:47:19
+                Time zone: Australia/Brisbane (AEST, +1000)
+System clock synchronized: no
+              NTP service: inactive
+          RTC in local TZ: no
+```
+
+Next, open the file `/etc/systemd/timesyncd.conf` and perform the following configuration to set your time server (QUT's timeserver for example):
+```
+[Time]
+NTP=time.qut.edu.au
+FallbackNTP=0.oceania.pool.ntp.org 1.oceania.pool.ntp.org 2.oceania.pool.ntp.org 3.oceania.pool.ntp.org
+```
+Where you could use any time server for the fallback NTP connection.
+
+Next, enable and (re)start the time syncronisation daemon:
+```
+sudo systemctl enable systemd-timesyncd.service
+sudo systemctl restart systemd-timesyncd.service
+```
+
+Finally, verify your configuration, use `timedatectl show-timesync --all`:
+```
+ LinkNTPServers=
+SystemNTPServers=time.qut.edu.au
+FallbackNTPServers=0.oceania.pool.ntp.org 1.oceania.pool.ntp.org 2.oceania.pool.ntp.org 3.oceania.pool.ntp.org
+ServerName=time.qut.edu.au
+ServerAddress=(null)
+RootDistanceMaxUSec=5s
+PollIntervalMinUSec=32s
+PollIntervalMaxUSec=34min 8s
+PollIntervalUSec=0
+Frequency=0
+```
+And check if NTP is active with `timedatectl` (it may take a few seconds to activate):
+```
+               Local time: Fri 2019-10-25 18:59:56 AEST
+           Universal time: Fri 2019-10-25 08:59:56 UTC
+                 RTC time: Fri 2019-10-25 08:59:56
+                Time zone: Australia/Brisbane (AEST, +1000)
+System clock synchronized: no
+              NTP service: active
+          RTC in local TZ: no
+```
+If is lists `inactive`, the syncronisation simply hasn't completed yet.
+
+#### High-Quality NTP
 First off, we need to install and start the package called "chrony" on all computers that will be using network. Next, we just have to tell chrony where to look to find the best timeserver. Open the file "/etc/chrony/chrony.conf" (on Ubuntu-type systems) and scroll down to the first line that is uncommented, it should look something like:
 ```
 server 0.pool.ubuntu...
