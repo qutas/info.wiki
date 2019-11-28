@@ -147,7 +147,7 @@ In `rviz`, the plugin `Marker` allows you to set a specific marker in the world 
 
 To publish a simple marker to rviz using Python:
 ```py
-#!/usr/bin/env python2
+#!/usr/bin/env python
 
 import rospy
 from visualization_msgs.msg import Marker
