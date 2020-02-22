@@ -386,7 +386,7 @@ export ROS_MASTER_URI=http://192.168.1.YYY:11311
 
 Furthermore, for a device that sometimes needs to be set up with Distributed ROS, you could add a bash function to your ".bashrc" file. This will allow you to run the command "kinetic" to automatically configure the ROS master. Running "kinetic" without any arguments will configure the terminal to be set up as the ROS master. Running the command "kinetic 192.168.1.YYY" will configure the terminal to connect to a ROS master on the IP: 192.168.1.YYY.
 ```bash
-kinetic() {
+disros() {
   # Setup for distributed ROS
   export ROS_IP="$(hostname -I)"
   echo "Identifying as: $ROS_IP"
