@@ -3,9 +3,9 @@ The first step is to select and download an actual disk image. This won't be cov
 
 ---
 
-<details>
-<summary>To begin the flashing procedure</summary>
+<details><summary>Instructions</summary>
 
+To begin the flashing procedure:
   1. Download [Etcher](https://etcher.io/)
   2. Plug in your disk
   3. Run Etcher
@@ -21,21 +21,23 @@ Once the flash is complete, you should be able to plug the disk back into the on
 ## Preparing the Pre-Compiled PiROS Raspberry Pi Disk Image
 There are two sets of disk images available. Please ensure you select the correct one for the version of Ubuntu & ROS that you plan on using.
 
-<details>
-<summary>PiROS Melodic (Ubuntu 18.04)</summary>
+---
+
+<details><summary>PiROS Melodic (Ubuntu 18.04)</summary>
 
 This PiROS disk image for RPi versions 2, 3, and 4 can be [found here](https://cloudstor.aarnet.edu.au/plus/s/jHZofBJmlAmsS2q).
 
 </details>
 
-<details>
-<summary>PiROS Kinetic (Ubuntu 16.04)</summary>
+<details><summary>PiROS Kinetic (Ubuntu 16.04)</summary>
 
 This disk image can found at the links below:
 - [Raspberry Pi 2](https://cloudstor.aarnet.edu.au/plus/s/mTEOTtF9wfvTAZ6)
 - [Raspberry Pi 3](https://cloudstor.aarnet.edu.au/plus/s/ixq53PTZ1ZIXSdC)
 
 </details>
+
+---
 
 The disk images require at least an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
 
@@ -47,19 +49,18 @@ Username: `pi`
 Password: `raspberry`
 
 #### Installed Packages
-<details>
-<summary>The following packages have been pre-installed and configured</summary>
+
+The following packages have been pre-installed and configured:
 
 - tmux
 - picocom
 - python
+- OpenCV (via ROS)
 - [wiringpi-python](https://github.com/WiringPi/WiringPi-Python)
-- ROS
+- ROS:
   - vision-opencv
   - raspicam_node
   - mavros and mavros_extras
-
-</details>
 
 #### Additional Configuration
 The following scripts are configured:
@@ -68,25 +69,30 @@ The following scripts are configured:
   - The GUI can be started after logging in by running the command: `startx`
 - A ROS catkin workspace has already been setup: `~/catkin_ws/`
 - Distributed ROS can be configured by:
-<details>
-<summary>PiROS Melodic (Ubuntu 18.04)</summary>
+
+---
+
+<details><summary>PiROS Melodic (Ubuntu 18.04)</summary>
 
 Running either of the following [disros](https://github.com/qutas/info/wiki/ROS#automation) commands:
   - To use this device as the ROS master: `disros`
   - To connect to another device that is the ROS master (replace the IP with the actual IP or hostname): `disros 192.168.1.2` or `disros otherdevice`
 </details>
 
-<details>
-<summary>PiROS Kinetic (Ubuntu 16.04)</summary>
+<details><summary>PiROS Kinetic (Ubuntu 16.04)</summary>
 
 Running either of the following [kinetic](https://gist.github.com/pryre/37cb9d89aefc5479ca020b0abf0968f1) commands:
   - To use this device as the ROS master: `kinetic`
   - To connect to another device that is the ROS master (replace the IP with the actual IP or hostname): `kinetic 192.168.1.2` or `kinetic otherdevice`
 </details>
 
+---
+
 - The hardware serial port:
-<details>
-<summary>PiROS Melodic (Ubuntu 18.04)</summary>
+
+---
+
+<details><summary>PiROS Melodic (Ubuntu 18.04)</summary>
 
 `uart0` has been enabled ready for use as: `/dev/ttyS0`. A login **has** be enabled to allow interfacing without a screen or WiFi. To change serial login:
     - To enable: `sudo systemctl enable serial-getty@ttyS0.service`
@@ -96,8 +102,7 @@ Running either of the following [kinetic](https://gist.github.com/pryre/37cb9d89
     - The command `picocom` can be used to open a terminal port for viewing
 </details>
 
-<details>
-<summary>PiROS Kinetic (Ubuntu 16.04)</summary>
+<details><summary>PiROS Kinetic (Ubuntu 16.04)</summary>
 
   - Raspberry Pi 2:
     - `uart0` has been enabled ready for use as: `/dev/ttyAMA0`
@@ -112,6 +117,8 @@ Running either of the following [kinetic](https://gist.github.com/pryre/37cb9d89
     - Serial login must be disabled before the serial interface can be used for anything else
     - The command `picocom` can be used to open a terminal port for viewing
 </details>
+
+---
 
 #### WiFi Initial Connection & Issues
 To perform the initial connection, you can use NetworkManager to handle everything. To perform a scan of available WiFi networks:
@@ -132,8 +139,9 @@ You should also refer to the [Networking in Linux](https://github.com/qutas/info
 ## Resizing the Primary File System
 Resizing the primary file system must be done to ensure that the amount of space you have to use is actually represents the entire space available. Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
 
-<details>
-<summary>PiROS Melodic (Ubuntu 18.04)</summary>
+---
+
+<details><summary>PiROS Melodic (Ubuntu 18.04)</summary>
 
 To resize the system, run the following command:
 ```
@@ -168,8 +176,7 @@ Enjoy your new space!
 ```
 </details>
 
-<details>
-<summary>PiROS Kinetic (Ubuntu 16.04)</summary>
+<details><summary>PiROS Kinetic (Ubuntu 16.04)</summary>
 
 This task can be performed in two ways, but only needs to be done once. Pick the way that most applies to you.
 
@@ -219,6 +226,8 @@ Enjoy your new space!
 ```
 </details>
 
+---
+
 ## Setting a Hostname
 When connected a properly configured router, this will allow you to connect to your onboard computer without needing to look up the IP address every time. You will have to change 2 files to correct set the host name (refer [here](General-Computing#gui-vs-cli) for some tips on using the command line). Replace `newhostname` with something else of your choosing (for a group project, something like "rpi-gX" may be a good choice).
 ```sh
@@ -241,8 +250,9 @@ sudo reboot
 ## Preparing an Onboard Computer from Scratch
 There are a few steps that are necessary to take to get your onboard computer running ROS. The first is to be aware that it is highly recommended (though not strictly necessary) to have the onboard computer running the correct version of Ubuntu for the ROS distribution you expect to run. As an example, the best choice for running ROS Kinetic is Ubuntu 16.xx, however, more information can be found on the [ROS installation guides](http://wiki.ros.org/kinetic/Installation/).
 
-<details>
-<summary>Instructions</summary>
+---
+
+<details><summary>Instructions</summary>
 
 #### Preparing the OS
 To begin, you will need to flash the OS image onto the SD card, disk, or hard-drive that your onboard computer will use.
@@ -338,11 +348,14 @@ The last step in a typical upgrade is to set a custom hostname (refer [here](Sof
 Now your system should be functioning and up to date! The next step is to install ROS and any other software you might need.
 </details>
 
+---
+
 ## Non-Standard Baud Rates for Pixhawk Variants
 Users of PixHawk and PixRacer should refer [here](http://dev.px4.io/offboard-control.html#2-enable-the-companion-computer-interface) before following this guide.
 
-<details>
-<summary>Instructions</summary>
+---
+
+<details><summary>Instructions</summary>
 
 If anything goes wrong, remember that you can always reset your safely firmware through QGCS (use the latest stable build)!
 
@@ -415,3 +428,5 @@ Now you will have to open up QGCS, and redo the autopilot calibrations.sudo ln -
 You should also be able to connect the PixFalcon to MavROS using the USB serial adapter you have previously made (but remember to change the baud rate in the launch file to 921600)!
 
 </details>
+
+---
