@@ -123,19 +123,49 @@ sudo nmcli device wifi connect WIFINAME password WIFIPASSWORD
 
 The connection should now be active, and will automatically connect when on your next boot. Note that as the WiFi connection is a new connection to the router, you may need to find the new IP address before you can reconnect.
 
+You should also refer to the [Networking in Linux](https://github.com/qutas/info/wiki/General-Computing#networking-in-linux) guide to get maximum performance out of your system.
+
 ## Resizing the Primary File System
 Resizing the primary file system must be done to ensure that the amount of space you have to use is actually represents the entire space available. Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
 
 <details>
 <summary>PiROS Melodic (Ubuntu 18.04)</summary>
 
+To resize the system, run the following command:
+```
+sudo resize_filesystem
+```
+
+You should see something like the following:
+```sh
+Found the start point of mmcblk0p2: 266240
+Ok, Partition resized, please reboot now
+Once the reboot is completed please run this script again
+```
+
+Now you will need to reboot the device:
+```sh
+sudo reboot
+```
+
+Finally, run the script a second time to complete the process:
+```sh
+sudo resize_filesystem
+```
+
+You should see something like the following:
+```
+Activating the new size
+resize2fs 1.42.13 (17-May-2015)
+The filesystem is already 1906688 (4k) blocks long.  Nothing to do!
+
+Done!
+Enjoy your new space!
+```
 </details>
 
 <details>
 <summary>PiROS Kinetic (Ubuntu 16.04)</summary>
-
-</details>
-
 
 This task can be performed in two ways, but only needs to be done once. Pick the way that most applies to you.
 
@@ -183,6 +213,7 @@ The filesystem is already 1906688 (4k) blocks long.  Nothing to do!
 Done!
 Enjoy your new space!
 ```
+</details>
 
 ## Setting a Hostname
 When connected a properly configured router, this will allow you to connect to your onboard computer without needing to look up the IP address every time. You will have to change 2 files to correct set the host name (refer [here](General-Computing#gui-vs-cli) for some tips on using the command line). Replace `newhostname` with something else of your choosing (for a group project, something like "rpi-gX" may be a good choice).
