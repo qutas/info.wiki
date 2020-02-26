@@ -1,7 +1,9 @@
 ## Flashing a Disk Image to an SD Card or eMMC Chip
 The first step is to select and download an actual disk image. This won't be covered in detail, however the guides below provide links to some potential disk images to use. The file you should prepare to be flashed should be a `.img` file.
 
-To begin the flashing procedure:
+<details>
+<summary>To begin the flashing procedure</summary>
+
   1. Download [Etcher](https://etcher.io/)
   2. Plug in your disk
   3. Run Etcher
@@ -10,13 +12,28 @@ To begin the flashing procedure:
   6. Begin the flash
 
 Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
+</details>
 
 ## Preparing the Pre-Compiled PiROS Raspberry Pi Disk Image
+There are two sets of disk images available. Please ensure you select the correct one for the version of Ubuntu & ROS that you plan on using.
+
+<details>
+<summary>PiROS Melodic (Ubuntu 18.04)</summary>
+
+This PiROS disk image for RPi versions 2, 3, and 4 can be [found here](https://cloudstor.aarnet.edu.au/plus/s/jHZofBJmlAmsS2q).
+
+</details>
+
+<details>
+<summary>PiROS Kinetic (Ubuntu 16.04)</summary>
+
 This disk image can found at the links below:
 - [Raspberry Pi 2](https://cloudstor.aarnet.edu.au/plus/s/mTEOTtF9wfvTAZ6)
 - [Raspberry Pi 3](https://cloudstor.aarnet.edu.au/plus/s/ixq53PTZ1ZIXSdC)
 
-The image itself requires at least an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
+</details>
+
+The disk images require at least an 8GB SD Card to properly flash the disk image. Download the image and flash the disk image as [detailed above](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip).
 
 #### Login details
 To log into your Pi for the first time, you will have to use a serial terminal like [putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). The serial port to use will be dependent on your PC, but the PiROS image is configured to use a buadrate of 115200.
@@ -26,7 +43,9 @@ Username: `pi`
 Password: `raspberry`
 
 #### Installed Packages
-The following packages have been pre-installed and configured:
+<details>
+<summary>The following packages have been pre-installed and configured</summary>
+
 - tmux
 - picocom
 - python
@@ -36,16 +55,46 @@ The following packages have been pre-installed and configured:
   - raspicam_node
   - mavros and mavros_extras
 
+</details>
+
 #### Additional Configuration
 The following scripts are configured:
 - Graphical user interface
   - The GUI may first need to be installed. To instal LXDE for example (see [General Computing](General-Computing)) for GUI options), run: `sudo apt install lxde`
   - The GUI can be started after logging in by running the command: `startx`
 - A ROS catkin workspace has already been setup: `~/catkin_ws/`
-- Distributed ROS can be configured by running either of the following [kinetic](https://gist.github.com/pryre/37cb9d89aefc5479ca020b0abf0968f1) commands:
+- Distributed ROS can be configured by:
+<details>
+<summary>PiROS Melodic (Ubuntu 18.04)</summary>
+
+Running either of the following [disros](https://github.com/qutas/info/wiki/ROS#automation) commands:
+  - To use this device as the ROS master: `disros`
+  - To connect to another device that is the ROS master (replace the IP with the actual IP or hostname): `disros 192.168.1.2` or `disros otherdevice`
+</details>
+
+<details>
+<summary>PiROS Kinetic (Ubuntu 16.04)</summary>
+
+Running either of the following [kinetic](https://gist.github.com/pryre/37cb9d89aefc5479ca020b0abf0968f1) commands:
   - To use this device as the ROS master: `kinetic`
   - To connect to another device that is the ROS master (replace the IP with the actual IP or hostname): `kinetic 192.168.1.2` or `kinetic otherdevice`
+</details>
+
 - The hardware serial port:
+<details>
+<summary>PiROS Melodic (Ubuntu 18.04)</summary>
+
+`uart0` has been enabled ready for use as: `/dev/ttyS0`. A login **has** be enabled to allow interfacing without a screen or WiFi. To change serial login:
+    - To enable: `sudo systemctl enable serial-getty@ttyS0.service`
+    - To disable: `sudo systemctl disable serial-getty@ttyS0.service`
+  - Interfacing with the serial port:
+    - Serial login must be disabled before the serial interface can be used for anything else
+    - The command `picocom` can be used to open a terminal port for viewing
+</details>
+
+<details>
+<summary>PiROS Kinetic (Ubuntu 16.04)</summary>
+
   - Raspberry Pi 2:
     - `uart0` has been enabled ready for use as: `/dev/ttyAMA0`
     - A login **has** be enabled to allow interfacing without a screen or WiFi
@@ -57,7 +106,8 @@ The following scripts are configured:
     - To disable (for RPi2): `sudo systemctl disable serial-getty@ttyAMA0.service`
   - Interfacing with the serial port:
     - Serial login must be disabled before the serial interface can be used for anything else
-	- The command `picocom` can be used to open a terminal port for viewing
+    - The command `picocom` can be used to open a terminal port for viewing
+</details>
 
 #### WiFi Initial Connection & Issues
 To perform the initial connection, you can use NetworkManager to handle everything. To perform a scan of available WiFi networks:
@@ -75,6 +125,17 @@ The connection should now be active, and will automatically connect when on your
 
 ## Resizing the Primary File System
 Resizing the primary file system must be done to ensure that the amount of space you have to use is actually represents the entire space available. Depending on the OS image that you download, the system partition may automatically be resized on your first boot. To make sure that your system has as much disk space as possible, it may be necessary to perform a live resize the system partition.
+
+<details>
+<summary>PiROS Melodic (Ubuntu 18.04)</summary>
+
+</details>
+
+<details>
+<summary>PiROS Kinetic (Ubuntu 16.04)</summary>
+
+</details>
+
 
 This task can be performed in two ways, but only needs to be done once. Pick the way that most applies to you.
 
@@ -144,6 +205,9 @@ sudo reboot
 
 ## Preparing an Onboard Computer from Scratch
 There are a few steps that are necessary to take to get your onboard computer running ROS. The first is to be aware that it is highly recommended (though not strictly necessary) to have the onboard computer running the correct version of Ubuntu for the ROS distribution you expect to run. As an example, the best choice for running ROS Kinetic is Ubuntu 16.xx, however, more information can be found on the [ROS installation guides](http://wiki.ros.org/kinetic/Installation/).
+
+<details>
+<summary>Instructions</summary>
 
 #### Preparing the OS
 To begin, you will need to flash the OS image onto the SD card, disk, or hard-drive that your onboard computer will use.
@@ -237,9 +301,13 @@ sudo apt upgrade
 The last step in a typical upgrade is to set a custom hostname (refer [here](Software-Guides#setting-a-hostname)).
 
 Now your system should be functioning and up to date! The next step is to install ROS and any other software you might need.
+</details>
 
 ## Non-Standard Baud Rates for Pixhawk Variants
 Users of PixHawk and PixRacer should refer [here](http://dev.px4.io/offboard-control.html#2-enable-the-companion-computer-interface) before following this guide.
+
+<details>
+<summary>Instructions</summary>
 
 If anything goes wrong, remember that you can always reset your safely firmware through QGCS (use the latest stable build)!
 
@@ -310,3 +378,5 @@ Rebooting.
 Now you will have to open up QGCS, and redo the autopilot calibrations.sudo ln -s ./usr/lib/systemd/system/sshd.service ./etc/systemd/system/multi-user.target.wants/sshd.service
 
 You should also be able to connect the PixFalcon to MavROS using the USB serial adapter you have previously made (but remember to change the baud rate in the launch file to 921600)!
+
+</details>
