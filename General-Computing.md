@@ -14,6 +14,8 @@ Within the Linux community, there is a fairly large split between those who pref
 
 For example, it is recommended for on-board computers, which will be running most of the time with out a screen plugged in, to be run without any sort of GUI environment set to startup by default, as it will save computing resources for needed computations. For a full sized computer, such as one that will be used to develop software on, it is probably a good idea to run a GUI to make life easier for the developer.
 
+<details><summary>Click for further details.</summary>
+
 By this point, you have probably heard of the Ubuntu distribution. Like all other Linux distributions (to be brief), Ubuntu is simply a collection of supported software that is packaged together in a certain manner. Going from here, there are multiple desktop environments that can be used, each with different levels of ability. In Ubuntu, there are multiple versions of prepackaged desktop environments.
 
 | Name     | Ubuntu Distro  | Description                                            |
@@ -47,8 +49,12 @@ Some file system notes:
 Some more advanced tools:
 * **tmux** - Allows for detached sessions (keeps processes alive if disconnected), terminals in 1 window, multiple windows, etc.
 
+</details>
+
 ## Preparing a Work Environment
-Before we can dive into using Linux, we will need to install it in some manner.
+Before we can dive into using Linux, we will need to install it in some manner. The simplest method is to use a SoC-type computer (such as a Raspberry Pi). You can also install Linux as an OS on nearly any PC.
+
+<details><summary>Click for further details.</summary>
 
 #### The "Non-Committal" Way
 The easiest way to try Linux in a semi-permanent fashion is to use virtualization. The typical method would be to use a hypervisor, such as "VirtualBox", to effectively emulate the entire system. This method will only create a Virtual Machine which exist as files on your hard drive, and are therefore very easy to uninstall when you are done with 
@@ -69,7 +75,7 @@ The "proper" way to install Linux is by actually installing it to the hard drive
 
 For further information on a good place to start, go check out the [Ubuntu Dual Boot guide](https://help.ubuntu.com/community/WindowsDualBoot) for further information.
 
-## Serial Access
+#### Serial Access
 As a start point, or as a reliable backup, it may be desirable to configure a login prompt over a hardware serial line. In modern systems, first you must identify the serial port (in this example, we want to start the serial on "/dev/ttyS2"), then it should be as simple as running the following commands:
 ```sh
 systemctl enable serial-getty@ttyS2.service
@@ -81,6 +87,8 @@ systemctl enable serial-getty@ttyACM0.service
 systemctl start serial-getty@ttyACM0.service
 ```
 
+</details>
+
 ## Networking in Linux
 Networking in Linux is a fairly open experience, as the system will allow nearly any combination of configurations if it is set up correctly. Unfortunately, such a setup takes time, and may not be the most appropriate for a system that can afford to be much simpler.
 
@@ -89,9 +97,49 @@ The best way to list the available networking devices is with the following comm
 ifconfig
 ```
 
-For most systems, there are two primary options for getting a basic connection up and running, either configuring a connection manually, or using a network manager to handle all of the hard work in the background. If you are using a system that has a pre-packaged OS (like Ubuntu) you probably want to skip to the [Automated/Managed](General-Computing#automatedmanaged) section.
+For most systems, there are two primary options for getting a basic connection up and running, either configuring a connection manually, or using a network manager to handle all of the hard work in the background. If you are using a system that has a pre-packaged OS (like Ubuntu or PiROS) you probably want to start with the [Automated/Managed](General-Computing#automatedmanaged) method.
+
+#### Automated/Managed
+
+<details><summary>Click for further details.</summary>
+
+Before continuing, note that a user may need to be in the "netdev" group to control these network managers:
+```sh
+sudo usermod -aG netdev $USER
+```
+Remember to log out and back in to make sure the group permissions are updated.
+
+If you are using a user-friendly OS (like Ubuntu), there's a good change that NetworkManager is already set up and configured, so you should probably start there.
+
+---
+**Note:** With managed network solutions, there is a very important point to make: **only one solution can be used at a time**. If multiple solutions are used, there **will** be issues with your network connectivity. This means that once you install a network manager, you must disable the lines for devices configured in the "Quick Setup" process.
+
+---
+
+As far as network managers go, there are 3 main contenders (as of time of writing):
+* **NetworkManager** - A very configurable, expandable, and scalable network manager
+  * Start with `sudo systemctl start NetworkManager.service`
+  * Can be controlled through the command line with `nmcli`
+  * Can be controlled through a GUI with `nm-applet`
+  * Can be configured to run multiple connections at once
+* **wicd** - A simple, reliable, and scripting-friendly network manager
+  * Start with `sudo systemctl start wicd.service`
+  * Can be controlled through the command line with `wicd-cli`
+  * Can be controlled through the command line as an interface with `wicd-curses`
+  * Can be controlled through a GUI with `wicd-gtk`
+  * Can only have one connection active at any one time
+* **connman** - A light-weight networking solution aimed at ARM-based devices
+  * Start with `sudo systemctl start connman.service`
+  * Can be controlled through the command line with `connmanctl`
+  * Can be controlled through a GUI with `cmst`
+  * Can only have one connection active at any one time
+
+</details>
 
 #### Manual Setup
+
+<details><summary>Click for further details.</summary>
+
 For most devices, the best place to start is by getting the ethernet port configured (if it isn't already).
 
 ---
@@ -121,40 +169,9 @@ The system will need to be rebooted for the settings to be applied.
 
 For newer systems, the folder "/etc/interfaces.d/" can be used to configure multiple setups and devices. To use this option, simply create a file "/etc/interfaces.d/eth0.cfg" and add the same lines as above to it. This won't be covered here for brevity.
 
-#### Automated/Managed
-Before continuing, note that a user may need to be in the "netdev" group to control these network managers:
-```sh
-sudo usermod -aG netdev $USER
-```
-Remember to log out and back in to make sure the group permissions are updated.
+</details>
 
-If you are using a user-friendly OS (like Ubuntu), there's a good change that NetworkManager is already set up and configured, so you should probably start there.
-
-
----
-**Note:** With managed network solutions, there is a very important point to make: **only one solution can be used at a time**. If multiple solutions are used, there **will** be issues with your network connectivity. This means that once you install a network manager, you must disable the lines for devices configured in the "Quick Setup" process.
-
----
-
-As far as network managers go, there are 3 main contenders (as of time of writing):
-* **NetworkManager** - A very configurable, expandable, and scalable network manager
-  * Start with `sudo systemctl start NetworkManager.service`
-  * Can be controlled through the command line with `nmcli`
-  * Can be controlled through a GUI with `nm-applet`
-  * Can be configured to run multiple connections at once
-* **wicd** - A simple, reliable, and scripting-friendly network manager
-  * Start with `sudo systemctl start wicd.service`
-  * Can be controlled through the command line with `wicd-cli`
-  * Can be controlled through the command line as an interface with `wicd-curses`
-  * Can be controlled through a GUI with `wicd-gtk`
-  * Can only have one connection active at any one time
-* **connman** - A light-weight networking solution aimed at ARM-based devices
-  * Start with `sudo systemctl start connman.service`
-  * Can be controlled through the command line with `connmanctl`
-  * Can be controlled through a GUI with `cmst`
-  * Can only have one connection active at any one time
-
-#### Wireless Networking
+## Wireless Networking
 Wireless networking can be configured in multiple different ways, depending on the application of your system.
 
 #### Using a Router
@@ -170,6 +187,8 @@ A newer configuration where a single device will act as a host/router, allowing 
 Due to the way the 802.11 (WiFi) standard is defined, [there is a random and variable delay for a device to wait while the channel is busy](https://en.wikipedia.org/wiki/Timing_Synchronization_Function). Combined with general noise and interference, this can cause WiFi to be very unreliable, in respect to trying to maintain a low-latency transmission. Out of previous experience, WiFi cannot realistically be relied on for anything that requires a latency <50ms.
 
 Other issues to consider is how to handle disconnections, or devices not connecting in the first place.
+
+<details><summary>Click for further details.</summary>
 
 **Power Save Polling**
 
@@ -216,8 +235,14 @@ Or:
 sudo iwconfig wlan0 power off
 ```
 
-#### Transparent Networking in VirtualBox
-If you are running Linux using virtualization, you may encounter that there are difficulties when trying to establish a 2-way connection to/from the guest machine (a primary example on this is when setting up Distributed ROS in such an environment). By default, VirtualBox is configured to operate using a NAT network adapter, which will cause your IP addresses so look something like the following:
+</details>
+
+## Transparent Networking in VirtualBox
+If you are running Linux using virtualization, you may encounter that there are difficulties when trying to establish a 2-way connection to/from the guest machine (a primary example on this is when setting up Distributed ROS in such an environment).
+
+<details><summary>Click for further details.</summary>
+
+By default, VirtualBox is configured to operate using a NAT network adapter, which will cause your IP addresses so look something like the following:
 ```
 Host IP: 192.168.1.8
 Guest IP: 10.0.0.5
@@ -236,6 +261,8 @@ Host IP: 192.168.1.8
 Guest IP: 192.168.1.8
 ```
 
+</details>
+
 ## Remote Access
 For most systems that are running without some form of easy access (e.g. an on-board computer), it is often desirable to have some form of method to access them remotely. The most versatile method is by using Secure Shell (SSH). SSH is a tool that allows us to log in as any user through a remote IP address.
 
@@ -252,10 +279,16 @@ To get around this, most complex systems will implement 2 other systems:
 * A dedicated local network for the computers to converse over without worrying about other computers clogging up available bandwidth (usually through the use of an router)
 * A method for synchronizing system time across multiple devices
 
+<details><summary>Click for further details.</summary>
+
 To combat the issues of time synchronization, there are many methods that can be used, however, for the sake of simplicity, we will use a client-server model. Fortunately for us, most large computer-based organizations (should) run a time server. Although this is not on the local subnet (or router), we (hopefully) have a gigabit connection to the timeserver through the network, so for the purposes of the occasional sync (as we don't really have to worry about long-term bandwidth congestion), this will do quite nicely for our purposes.
 
 #### Regular NTP
-This method uses the `systemd-timesyncd` method for time syncronisation with a server, and is appropriate for systems where only approximate synchronization is required (>1ms accuracy). First, ensure you have access to the `timedatectl`, you should get a response that looks like:
+This method uses the `systemd-timesyncd` method for time syncronisation with a server, and is appropriate for systems where only approximate synchronization is required (>1ms accuracy).
+
+<details><summary>Click for further details.</summary>
+
+First, ensure you have access to the `timedatectl`, you should get a response that looks like:
 ```
                Local time: Fri 2019-10-25 18:47:19 AEST
            Universal time: Fri 2019-10-25 08:47:19 UTC
@@ -305,7 +338,14 @@ System clock synchronized: no
 ```
 If is lists `inactive`, the syncronisation simply hasn't completed yet.
 
+</details>
+
 #### High-Quality NTP
+
+This method uses the `chrony` method for time syncronisation with a server, and is appropriate for systems where accurate synchronization is required (<1ms accuracy).
+
+<details><summary>Click for further details.</summary>
+
 First off, we need to install and start the package called "chrony" on all computers that will be using network. Next, we just have to tell chrony where to look to find the best timeserver. Open the file "/etc/chrony/chrony.conf" (on Ubuntu-type systems) and scroll down to the first line that is uncommented, it should look something like:
 ```
 server 0.pool.ubuntu...
@@ -334,8 +374,14 @@ chronyc tracking -a
 ```
 If the server you entered is listed near the top, then success!
 
+</details>
+
+</details>
+
 ## Changing Software Priority
 When you run a program, it will generally be set to a priority common to all other software that has been run at a user level (i.e. not system-critical software). This means that all user-run processes will be given an equal chance to perform any necessary calculations. It may however be desirable for a program that is will use up a lot of resources, if given the chance, to run at a lower priority than other programs, to allow for a fairer sharing of resources. Likewise, it may be desirable for some mission-critical programs to run at a higher priority, to ensure that they are operating with the best possible conditions.
+
+<details><summary>Click for further details.</summary>
 
 In Linux, the priority of a process is controlled through two different scales. For most use cases, the scale of _niceness_ is what we can use to tell Linux to pay more attention to a process, or to be more likely to give it system resources when requested. The _niceness_ is a scale of -20 to +19, where; -20 will tell Linux to treat it with the highest priority, 0 is the default, and 19 will tell Linux that the process can but put on hold if a more important process needs to run.
 
@@ -368,8 +414,13 @@ The weight is roughly equivalent to 1024 / (1.25 ^ nice_value). As the nice valu
 
 ---
 
+</details>
+
 ## Accessing USB Devices
 In Linux, there is some devices that may not be accessible without the correct permissions.
+
+
+<details><summary>Click for further details.</summary>
 
 #### USB Flash Drives
 Unlike a normal desktop computer set up to be used in a GUI, Linux won't automatically mount a USB flash drive so it can be accessed by a user.
@@ -407,3 +458,5 @@ Before we can use a video device such as a webcam, we must add our user to the "
 sudo usermod -aG video $USER
 ```
 Remember to log out and back in to make sure the group permissions are updated.
+
+</details>
