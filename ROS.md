@@ -11,7 +11,7 @@ The use of different Nodes to handle different problems also allows ease of spli
 Another major advantage of ROS is that it provides access as a Distributed Network. Each and any node can be ran on different hardware, but will still communicate as if it were all on the same computer, if the network is properly configured. For this reason, a navigation controller and user interface can be ran on a GCS, while the flight control software is ran on-board with the image processing, while the images are post-processed on a second GCS and made available over a web interface. This drastically simplifies the work needed to write interfaces such as sockets and data streams to pass information between the separate systems.
 
 ## Useful Resources
-As of the time of writing, it is probably best to use **ROS Kinetic** (and Ubuntu 16.xx as a result). This is as Kinetic is the current Long Term Release, and should offer the most support for any issues.
+As of the time of writing, it is probably best to use **ROS Melodic** (and Ubuntu 18.xx as a result). This is as Kinetic is the current Long Term Release, and should offer the most support for any issues.
 
 For more information, please check: http://wiki.ros.org/
 
@@ -23,6 +23,8 @@ For more information on the different meta-packages ROS offers, please check: ht
 This section will briefly outline some of the more standard commands and tools available through ROS, and how they can be used.
 
 Unless specifically stated, most of the following tools can be run from any directory, as they will automatically locate the necessary folders/packages within your environment.
+
+<details><summary>Click for further details.</summary>
 
 ### roscore
 The _roscore_ is the launches the ROS master interface, which organizes all running Nodes, and will handle service requests, among other things. It must be run to start the ROS environment (with the only exception being that the _roslaunch_ tool will start a _roscore_ in the background if one is not running already).
@@ -111,6 +113,8 @@ For more information on _rqt_, check the [ROS Wiki](http://wiki.ros.org/rqt).
 
 For more information on _rviz_, check the [ROS Wiki](http://wiki.ros.org/rviz).
 
+</details>
+
 ## The Catkin Workspace
 The catkin workspace is an area for you to download, develop, compile, and test ROS nodes. Instructions on the primary setup can be [found here](http://wiki.ros.org/catkin/Tutorials/create_a_workspace), you should follow these steps before continuing.
 
@@ -133,6 +137,8 @@ The source files for the following examples can be found in the [kinetic\_sample
 
 ### ROS Node Example
 Below, we have the source code for the most basic _main_ of a Node (comments have been removed for brevity). We will also include the class in the same file (where as in the source examples, they are included from a separate class file).
+
+<details><summary>Click for further details.</summary>
 
 Both examples have been kept as similar as possible, and as such, only the python code will be explained in depth. It assumes that you are familiar with proper python layout.
 
@@ -194,8 +200,12 @@ The `rospy.spin()` function will lock the thread until something causes the Node
 
 In the C++ example, we only need to call `ros::spin();`, as the class destructors will handle the shutdown sequence automatically.
 
+</details>
+
 ### Spinner Class
 In the previous code, the `Spinner` class was used to handle all of the actual functionality of our Node. For the purposes of this example, our Node will perform 2 different functions to demonstrate the capabilities of ROS. This goes back to the previous discussion that a Node can have as many publishers and subscribers as it needs to.
+
+<details><summary>Click for further details.</summary>
 
 First off, we will create a timer to publish a message (a `std_msgs/Empty`) at a set interval. The reason for doing this over other methods that we can (reasonably) reliably have a function that executes every so often, and it also runs on the callback queue (i.e. as long as we do `rospy.spin()`, then the timer will run without interrupting our callbacks).
 
@@ -341,8 +351,12 @@ When the subscriber gets called, we are provided with the `msg_in` variable. Thi
 
 As previously described, the purpose of this callback is convert the message from one type to another. When new data is received, we create an output message, copy across the relevant data from the input to the output, then publish the new message.
 
+</details>
+
 ## Distributed ROS
-A key idea behind ROS is that it always runs assuming it was on a distributed network. When this is not the case, all information in ROS points towards "localhost". What this means is that when we want to run ROS over a network using multiple systems, all we need to do is change some of these assumptions.
+A key idea behind ROS is that it always runs assuming it was on a distributed network. When this is not the case, all information in ROS points towards "localhost", _i.e._ the local or single computer. What this means is that when we want to run ROS over a network using multiple systems, all we need to do is change some of these assumptions.
+
+<details><summary>Click for further details.</summary>
 
 There are 2 main environment variables (ones that you set through the terminal/bash/ssh/etc.) that must be set:
 * **ROS_MASTER_URI**: information on where the ROS master is located, and how it should be contacted.
@@ -363,6 +377,8 @@ export ROS_MASTER_URI=http://192.168.1.XXX:11311
 ### Common Issues
 Here are some common issues you may face when trying to configure and use Distributed ROS. Here we use "node_A" and "node_B" as an example of 2 nodes running on separate PCs. We assume that "node_A" is working as expected, with issues arising when trying to run "node_B".
 
+<details><summary>Click for further details.</summary>
+
 #### "ERROR: Unable to communicate with master!" when running "node_B":
 * Most likely the ROS_MASTER_URI has not been correctly set
 * Ensure you typed "http" and not "https"
@@ -377,14 +393,20 @@ Here are some common issues you may face when trying to configure and use Distri
 #### "Couldn't find an AF_INET address for ..." error message in "node_B":
 * If your environment doesn't support using a hostname (i.e. you can't ping the other PC just using it's hostname), then you will have to set the do the do the following on each PC: `export ROS_HOSTNAME="$(hostname -I)"`
 
+</details>
+
 ### Automation
-To save some time when using a device that always connects to a separate ROS master, you could add the following commands to the ".bashrc" file. The ROS_IP business will automatically fill in the variable with your IP address (as long as you have a simple connection, and the device is connected when the terminal is opened), and you'll need to replace the IP address in the ROS_MASTER_URI. 
+To save some time when using a device that always connects to a separate ROS master, you could add the following commands to the ".bashrc" file.
+
+<details><summary>Click for further details.</summary>
+
+The following `ROS_...` commands will automatically fill in the variable with your IP address (as long as you are connected to a network when it is run opened), and you'll need to replace the IP address in the `ROS_MASTER_URI` with the IP of the master: 
 ```bash
 export ROS_IP=$(hostname -I)
 export ROS_MASTER_URI=http://192.168.1.YYY:11311
 ```
 
-Furthermore, for a device that sometimes needs to be set up with Distributed ROS, you could add a bash function to your ".bashrc" file. This will allow you to run the command "kinetic" to automatically configure the ROS master. Running "kinetic" without any arguments will configure the terminal to be set up as the ROS master. Running the command "kinetic 192.168.1.YYY" will configure the terminal to connect to a ROS master on the IP: 192.168.1.YYY.
+Furthermore, for a device that sometimes needs to be set up with Distributed ROS, you could add a bash function to your ".bashrc" file. This will allow you to run the command "disros" to automatically configure the ROS master. Running "disros" without any arguments will configure the terminal to be set up as the ROS master. Running the command "disros 192.168.1.YYY" will configure the terminal to connect to a ROS master on the IP: 192.168.1.YYY.
 ```bash
 disros() {
   # Setup for distributed ROS
@@ -398,3 +420,5 @@ disros() {
   fi
 }
 ```
+
+</details>
