@@ -1,6 +1,8 @@
 ## Flashing a Disk Image to an SD Card or eMMC Chip
 The first step is to select and download an actual disk image. This won't be covered in detail, however the guides below provide links to some potential disk images to use. The file you should prepare to be flashed should be a `.img` file.
 
+---
+
 <details>
 <summary>To begin the flashing procedure</summary>
 
@@ -13,6 +15,8 @@ The first step is to select and download an actual disk image. This won't be cov
 
 Once the flash is complete, you should be able to plug the disk back into the onboard computer and start up the device.
 </details>
+
+---
 
 ## Preparing the Pre-Compiled PiROS Raspberry Pi Disk Image
 There are two sets of disk images available. Please ensure you select the correct one for the version of Ubuntu & ROS that you plan on using.
