@@ -65,7 +65,7 @@ The following packages have been pre-installed and configured:
 #### Additional Configuration
 The following scripts are configured:
 - Graphical user interface
-  - The GUI may first need to be installed. To instal LXDE for example (see [General Computing](General-Computing)) for GUI options), run: `sudo apt install lxde`
+  - The GUI may first need to be installed. To instal LXDE for example (see [General Computing](General-Computing)) for GUI options), run: `sudo apt install xinit lxde`
   - The GUI can be started after logging in by running the command: `startx`
 - A ROS catkin workspace has already been setup: `~/catkin_ws/`
 - Distributed ROS can be configured by:
