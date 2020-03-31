@@ -1,6 +1,9 @@
 ## QUTAS Flight Stack
 The QUTAS Flight Stack (QFS) is comprised of the following software:
 
+###### Base Packages (qfs_all)
+Combines all of the following packages into one.
+
 ###### Base Packages (qfs_base)
 
 - [breadcrumb](https://github.com/qutas/breadcrumb)
