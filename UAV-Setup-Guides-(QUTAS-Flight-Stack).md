@@ -60,7 +60,7 @@ sudo apt-get install python-wstool
 
 ---
 
-<details><summary>Melodic</summary>
+<details><summary>ROS Melodic</summary>
 
 ```
 sudo apt install ros-melodic-robot ros-melodic-geometry2 ros-melodic-image-transport-plugins ros-melodic-mavros-msgs python-matplotlib
@@ -68,7 +68,8 @@ sudo apt install ros-melodic-robot ros-melodic-geometry2 ros-melodic-image-trans
 
 </details>
 
-<details><summary>Kinetic<summary>
+
+<details><summary>ROS Kinetic<summary>
 
 ```
 sudo apt install ros-kinetic-robot ros-kinetic-geometry2 ros-kinetic-image-transport-plugins ros-kinetic-mavros-msgs python-matplotlib 
