@@ -1,9 +1,6 @@
 ## QUTAS Flight Stack
 The QUTAS Flight Stack (QFS) is comprised of the following software:
 
-###### Base Packages (qfs_all)
-Combines all of the following packages into one.
-
 ###### Base Packages (qfs_base)
 
 - [breadcrumb](https://github.com/qutas/breadcrumb)
@@ -47,6 +44,9 @@ Combines all of the following packages into one.
 - [egh450\_robin\_servo_control](https://github.com/qutas/egh450_robin_servo_control)
 - [egh450\_image\_processor](https://github.com/qutas/egh450_image_processor)
 - [egh450\_navigation\_interface](https://github.com/qutas/egh450_navigation_interface)
+
+###### All Packages (qfs_all)
+Combines all of the previous packages into one.
 
 #### Prerequisites
 Before continuing, make sure you have done the following steps:
