@@ -77,6 +77,7 @@ With this "typical" type of setup, there can be many choices for hardware, but i
      - `-l`: loop the replay after it's finished (can be used with `-s` and `-d` to replay a recording segment on loop)
      - `--clock`: output clock data (use with the `use_sim_time` parameter to use the timestamps captured in the bag file)
 6. Visualization and Feedback of data in ROS:
+   - [rostopic](http://wiki.ros.org/rostopic) - Allows you to list available topics, display message data, and perform various diagnostic tasks through the command line.
    - [rqt](http://wiki.ros.org/rqt) - A plugin-based panel display for interfacing and with nodes and message data.
    - [rviz](http://wiki.ros.org/rviz) - A utility to perform 3D visualization of geometric data.
 
