@@ -38,6 +38,9 @@ class ImageProcessor():
 		self.sub_img = rospy.Subscriber('/raspicam_node/image/compressed', CompressedImage, self.callback_img)
 		self.pub_img = rospy.Publisher('~image_raw/compressed', CompressedImage, queue_size=1)
 
+		# Make sure we clean up all our code before exitting
+		rospy.on_shutdown(self.shutdown)
+
 	def shutdown(self):
 		# Unregister anything that needs it here
 		self.sub_img.unregister()
@@ -68,17 +71,10 @@ if __name__ == '__main__':
 	rospy.init_node('egh450_image_processor', anonymous=True)
 
 	ip = ImageProcessor()
-
 	rospy.loginfo("[IMG] Processing images...")
 
 	# Loop here until quit
-	try:
-		rospy.spin()
-	except rospy.ROSInterruptException:
-		rospy.loginfo("[IMG] Processor shutting down")
-	finally:
-		# Shutdown
-		ip.shutdown()
+	rospy.spin()
 ```
 
 
