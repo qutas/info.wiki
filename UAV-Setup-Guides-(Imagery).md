@@ -50,7 +50,7 @@ class ImageProcessor():
 		try:
 			cv_image = self.bridge.compressed_imgmsg_to_cv2( msg_in, "bgr8" )
 		except CvBridgeError as e:
-			print(e)
+			rospy.logerr(e)
 
 		# ===================
 		# Do processing here!
@@ -64,7 +64,7 @@ class ImageProcessor():
 		try:
 			self.pub_img.publish( self.bridge.cv2_to_compressed_imgmsg( gray ) )
 		except CvBridgeError as e:
-			print(e)
+			rospy.logerr(e)
 
 if __name__ == '__main__':
 	# Initialize
