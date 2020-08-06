@@ -8,12 +8,12 @@ A minimal example of using the contrail action client in python is shown below:
 #!/usr/bin/env python2
 
 import roslib
-roslib.load_manifest('contrail')
+roslib.load_manifest('contrail_manager')
 import rospy
 import actionlib
 from actionlib_msgs.msg import GoalStatus
 
-from contrail.msg import TrajectoryAction, TrajectoryGoal
+from contrail_manager.msg import TrajectoryAction, TrajectoryGoal
 from geometry_msgs.msg import Vector3
 
 if __name__ == '__main__':
