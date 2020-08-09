@@ -17,6 +17,19 @@ You should now be able to open two terminals:
 ## Camera Calibration
 Performing a camera calibration is a fairly critical task to ensure that any calculations that are performed using your imagery are as correct as they could possibly be. For a standard monocular camera, check the [Monocular Camera Calibration](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration) tutorial.
 
+---
+**Note:** If you are calibrating a Raspberry Pi camera that is running `raspicam_node`, you will need to use a slightly different process as the raw image stream is disabled by default. Refer to [these instructions on the node's README](https://github.com/UbiquityRobotics/raspicam_node#calibration) for further information. 
+
+**Remember to set the board size and square size correctly when running the above instructions (specifically the `--size 8x6` and `--square 0.074` parts in the commands on their README)!**
+
+---
+
+Once the camera calibration has been completed, remember to "commit" the final results. This _should_ instruct your camera node to save them internally, such that they are automatically loaded when the camera node starts. Restarting your camera node should give a message that looks like:
+
+```
+[ INFO] [...]: Camera calibration file /home/piros/.ros/camera_info/camera_v2_460x380.yaml loaded!
+```
+
 ## Image Processing
 A simple image processing script for Python is provided below:
 ```Python
