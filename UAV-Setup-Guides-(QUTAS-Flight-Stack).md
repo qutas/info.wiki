@@ -21,6 +21,7 @@ The QUTAS Flight Stack (QFS) is comprised of the following software:
 - [rqt\_robin\_gcs](https://github.com/qutas/rqt_robin_gcs)
 - [rqt\_mavros\_gui](https://github.com/qutas/rqt_mavros_gui)
 - [rqt\_eydropper](https://github.com/qutas/rqt_eydropper)
+- [rqt\_quaternion\_view](https://github.com/qutas/rqt_quaternion_view)
 
 ###### Flight Control Packages (qfs_fc)
 
