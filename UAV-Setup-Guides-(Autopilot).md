@@ -360,6 +360,41 @@ Once you have verified that the system is running as expected, use the MAVROS GU
 
 You UAV should now perform a takeoff, and with any luck, will fly up and hover at the 1-metre waypoint, then land. You will have to manually disarm the UAV once it has landed.
 
+#### Custom Flight Paths
+
+Once you have performed a successful take-off test, the system should be ready to perform some autonomous navigation.
+
+---
+
+<details><summary>Preparing a Custom Flight Path</summary>
+
+The first step is to copy across the launch file for that will perform your guidance:
+
+```sh
+cd ~/catkin_ws/launch
+
+roscp qutas_lab_450 takeoff_test.launch ./guidance.launch
+```
+
+This will give you a new launch file in your catkin workspace launch directory that you can use to run missions. Running the following command will repeat the take-off test above:
+
+```sh
+roslaunch ~/catkin_ws/launch/guidance.launch
+```
+
+To load a different path plan, change the line:
+```
+<rosparam command="load" file="$(find qutas_lab_450)/config/takeoff_test.yaml"/>
+```
+To:
+```
+<rosparam command="load" file="/PATH/TO/PLAN.yaml"/>
+```
+
+</details>
+
+---
+
 ## Tuning the Position Controller
 When using _mavel_ to perform position control...TODO!
 
