@@ -337,7 +337,7 @@ def callback_a(msg_in):
 def shutdown():
 	# Clean up our ROS subscriber if they were set, avoids error messages in logs
 	if sub is not None:
-		sub.unregister()
+		sub_a.unregister()
 
 	# XXX: Could perform some failsafe actions here!
 
@@ -354,8 +354,8 @@ if __name__ == '__main__':
 	# Setup the publisher for a single actuator (use additional subscribers for extra actuators)
 	sub_a = rospy.Subscriber('/actuator_control/actuator_a', Bool, callback_a)
 
-	# Make sure we clean up all our code before exitting
-	rospy.on_shutdown(self.shutdown)
+	# Make sure we clean up all our code before exiting
+	rospy.on_shutdown(shutdown)
 
 	# Loop forever
 	rospy.spin()
