@@ -241,6 +241,8 @@ To view the marker, simply run the python node, then in rviz, set the marker top
 
 #### Test Node for Payload Actuation
 
+Payload actuation can be achieved in a number of ways, although it is typically convenient to utilise existing on-board computational devices if possible (e.g. the on-board computer or the flight controller) as this reduces the amount of additional components and unnecessary weight.
+
 ---
 
 <details><summary>Click here to show code examples for integration with the flight controller</summary>
@@ -296,6 +298,67 @@ if __name__ == '__main__':
 			rate.sleep()
 	except rospy.ROSInterruptException:
 		pass
+```
+
+</details>
+
+---
+
+---
+
+<details><summary>Click here to show code examples for integration with a Raspberry Pi</summary>
+
+Interfacing with a Raspberry Pi can be achieved by utilising the GPIO pins directly using a library like [RPi.GPIO](https://sourceforge.net/p/raspberry-gpio-python/wiki/Examples/). Once you have a working actuator, extending the functions of the GPIO so that it can be interfaced with other subsystems is then the more difficult part. However, ROS can be used to simplify this process.
+
+---
+
+**Note:** ROS does not work when run as a super user (e.g. using "sudo"). Running a ROS script with "sudo" may cause damage to your software setup! If your system is configured correctly, you should not need to use "sudo" to access the GPIO and run the following script.
+
+---
+
+Interfacing with other subsystems can be achieved using a simple ROS node:
+```py
+#!/usr/bin/env python
+import rospy
+import RPi.GPIO as GPIO
+from std_msgs.msg import bool
+
+sub_a = None
+chan_list = [11,12] # Set the channels you want to use (see RPi.GPIO docs!)
+
+def callback_a(msg_in):
+	# A bool message contains one field called "data" which can be true or false
+	# http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
+	if msg_in.data:
+		GPIO.output(chan_list, GPIO.HIGH)
+	else:
+		GPIO.output(chan_list, GPIO.LOW)
+
+def shutdown():
+	# Clean up our ROS subscriber if they were set, avoids error messages in logs
+	if sub is not None:
+		sub.unregister()
+
+	# XXX: Could perform some failsafe actions here!
+
+	# Close down our GPIO
+	GPIO.cleanup()
+
+if __name__ == '__main__':
+	# Setup the ROS backend for this node
+	rospy.init_node('actuator_controller', anonymous=True)
+
+	# Setup the GPIO
+        GPIO.setup(chan_list, GPIO.OUT)
+
+	# Setup the publisher for a single actuator (use additional subscribers for extra actuators)
+	sub_a = rospy.Subscriber('/actuator_control/actuator_a', Bool, callback_a)
+
+	# Make sure we clean up all our code before exitting
+	rospy.on_shutdown(self.shutdown)
+
+	# Loop forever
+	rospy.spin()
 ```
 
 </details>
