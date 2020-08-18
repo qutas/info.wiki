@@ -20,17 +20,41 @@ It is assumed that you have configured your autopilot, installed ROS, and set up
 
 Interfacing the autopilot with ROS is the next big step. To do this, the MAVROS software is highly recommended.
 #### Installation
-On Ubuntu, MAVROS is supported and available through the official ROS repositories. There are 2 main packages, "mavros" and "mavros-extras". It is recommended that both are installed. As a reference, the follow instructions are taken from the [Binary Installation](https://github.com/mavlink/mavros/blob/master/mavros/README.md#binary-installation-deb), run:
-```sh
-sudo apt install ros-kinetic-mavros ros-kinetic-mavros-extras
 
+Only follow these steps if MAVROS is not already installed and configured on your device (or you are getting errors regarding "geographiclib datasets").
+
+<details><summary>Installation Steps</summary>
+
+On Ubuntu, MAVROS is supported and available through the official ROS repositories. There are 2 main packages, "mavros" and "mavros-extras". It is recommended that both are installed. As a reference, the follow instructions are taken from the [Binary Installation](https://github.com/mavlink/mavros/blob/master/mavros/README.md#binary-installation-deb), run:
+
+<details><summary>ROS Melodic</summary>
+
+```
+sudo apt ros-melodic-mavros ros-melodic-mavros-extras
+```
+
+</details>
+
+<details><summary>ROS Kinetic</summary>
+
+```
+sudo apt ros-kinetic-mavros ros-kinetic-mavros-extras
+```
+
+</details>
+
+To finish the installation, a set of geographic datasets must be installed (otherwise MAVROS will not start).
+
+```sh
 cd /tmp
 wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/install_geographiclib_datasets.sh
 chmod +x ./install_geographiclib_datasets.sh
 sudo ./install_geographiclib_datasets.sh
 ```
 
-From here, it is recommended that you look at the [MAVROS page on the ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
+</details>
+
+Before continuing, it is recommended that you look at the [MAVROS page on the ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
 
 #### Configuration
 To get MAVROS up and running, we first establish a connecting between the flight controller the computer running MAVROS:
