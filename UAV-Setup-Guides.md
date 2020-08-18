@@ -21,6 +21,11 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 4. [ROS Wiki Tutorials](http://wiki.ros.org/ROS/Tutorials).
 
 #### Prepare Your Environment
+
+---
+
+<details><summary>Click here to show reference material regarding ROS and initial UAV setup</summary>
+
 1. Refer to [Software Guides](Software-Guides) SoC/on-board computer materials.
 2. [Installing ROS (Kinetic)](http://wiki.ros.org/kinetic/Installation/Ubuntu). [Installing ROS (Melodic)](http://wiki.ros.org/melodic/Installation/Ubuntu).
 3. [Set up your workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace).
@@ -81,6 +86,10 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    - [rqt](http://wiki.ros.org/rqt) - A plugin-based panel display for interfacing and with nodes and message data.
    - [rviz](http://wiki.ros.org/rviz) - A utility to perform 3D visualization of geometric data.
 
+</details>
+
+---
+
 ## The QUTAS Flight Stack
 In-depth information on setting up the QUTAS Flight Stack can be [found here](UAV-Setup-Guides-(QUTAS-Flight-Stack)).
 
@@ -97,6 +106,10 @@ In-depth information on setting up the On-Board Image Processing can be [found h
 
 #### Audible Alerts from the GCS
 Many options exist for making audible noises, with a common option to use speech synthesizers like [espeak](http://espeak.sourceforge.net/) to read out text to the operator.
+
+---
+
+<details><summary>Click here to show code examples</summary>
 
 To install espeak (and the Python bindings):
 ```sh
@@ -143,8 +156,16 @@ if __name__ == "__main__":
 		pass
 ```
 
+</details>
+
+---
+
 #### Displaying Custom Markers in RVIZ
 In `rviz`, the plugin `Marker` allows you to set a specific marker in the world display, and is useful for all sorts of feedback to the operator. The `Marker` plugin listens for a [visualization_msgs/Marker](http://docs.ros.org/api/visualization_msgs/html/msg/Marker.html) message, and will display it accordingly.
+
+---
+
+<details><summary>Click here to show code examples</summary>
 
 To publish a simple marker to rviz using Python:
 ```py
@@ -214,8 +235,16 @@ if __name__ == "__main__":
 
 To view the marker, simply run the python node, then in rviz, set the marker topic to `/tile_marker`.
 
+</details>
+
+---
 
 #### Test Node for Payload Actuation
+
+---
+
+<details><summary>Click here to show code examples for integration with the flight controller</summary>
+
 Interfacing with the flight controller (further described [here](https://github.com/qutas/robin/blob/master/documents/INTERFACING.md#actuator-control-input)) can be achieved by sending a `SET_ACTUATOR_CONTROL_TARGET` message from the GCS. This can be achieved using ROS and MAVROS using the [actuator\_control plugin](http://wiki.ros.org/mavros#mavros.2BAC8-Plugins.actuator_control).
 
 In this case, the flight controller will look to the `ACTUATOR_OB_*` parameters to determine which actuators should be changed. With this parameters configured, and MAVROS running, the following example node can be run to toggle all inputs on and off using Python:
@@ -268,3 +297,7 @@ if __name__ == '__main__':
 	except rospy.ROSInterruptException:
 		pass
 ```
+
+</details>
+
+---
