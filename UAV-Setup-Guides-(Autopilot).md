@@ -23,9 +23,13 @@ Interfacing the autopilot with ROS is the next big step. To do this, the MAVROS 
 
 Only follow these steps if MAVROS is not already installed and configured on your device (or you are getting errors regarding "geographiclib datasets").
 
+---
+
 <details><summary>Installation Steps</summary>
 
 On Ubuntu, MAVROS is supported and available through the official ROS repositories. There are 2 main packages, "mavros" and "mavros-extras". It is recommended that both are installed. As a reference, the follow instructions are taken from the [Binary Installation](https://github.com/mavlink/mavros/blob/master/mavros/README.md#binary-installation-deb), run:
+
+---
 
 <details><summary>ROS Melodic</summary>
 
@@ -43,6 +47,8 @@ sudo apt ros-kinetic-mavros ros-kinetic-mavros-extras
 
 </details>
 
+---
+
 To finish the installation, a set of geographic datasets must be installed (otherwise MAVROS will not start).
 
 ```sh
@@ -53,6 +59,8 @@ sudo ./install_geographiclib_datasets.sh
 ```
 
 </details>
+
+---
 
 Before continuing, it is recommended that you look at the [MAVROS page on the ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
 
@@ -115,6 +123,13 @@ MAVROS started. MY ID 1.240, TARGET ID 1.1
 If you get more messages after that, then your configuration worked! If not, the you may have got your serial port or baud rate incorrect.
 
 ## UAV Attitude Control through Teleoperation
+
+Teleoperation is a means of testing the autonomous control of your UAV by transmitting attitude commands via the GCS to the autopilot, typically by using a joystick. This is not required (and can be somewhat tricky to perform), but is an option to verify the control inputs in the case that full autonomous control is not operating correctly. 
+
+---
+
+<details><summary>Configuring and Performing Teleoperation</summary>
+
 Before we continue, it is assumed that you are using a flight controller running a firmware that is compatible with the SET_ATTITUDE_TARGET MAVLINK message (such as the [PX4 Firmware](http://github.com/px4/Firmware) or [robin](http://github.com/qutas/robin)). It is also assumed that you have MAVROS up and running on, with a stable connection to the flight controller, you have enabled the setpoint_raw MAVROS plugin, and that you have a catkin workspace configured and ready to use.
 
 Firstly, download and compile the _teleop\_offboard\_attitude_ package:
@@ -190,6 +205,8 @@ rosrun mavros mavsafety arm
 
 Remember to disarm the UAV after the flight is completed.
 
+</details>
+
 ## UAV Position Control with the QUTAS Flight Stack
 Due to the intricacies of using GPS enabled autopilots indoors, better results may be achieved using a ROS-based control stack to perform indoor position control of an autopilot. This provides the additional benefit being able to use a cheap flight controller rather than a complete autopilot.
 
@@ -251,6 +268,13 @@ roslaunch ~/catkin_ws/launch/control.launch
 ```
 
 #### Setting up Mavel From Scratch
+
+If you are setting up Mavel for a new flight environment (i.e. you cannot use the above example), or would like to know more about the steps undertaken. 
+
+---
+
+<details><summary>Mavel from Scratch</summary>
+
 Similar to the process used to obtain the launch files for mavel to the one used for mavros:
 ```sh
 mkdir -p ~/catkin_ws/launch
@@ -293,7 +317,11 @@ If you are using low-speed telemetry (e.g. baud rate of 115200), it is necessary
 args="/vicon/DRONENAME/pose 9 10 /mavros/mocap/pose"/>
 ```
 
-#### First Flight
+</details>
+
+---
+
+## First Flight
 It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from mavel/contrail in _rviz_ to ensure the UAV is being guided to the correct location, then move the UAV to that location and ensure that the waypoint, etc., is registered as being reached by contrail.
 
 ---
