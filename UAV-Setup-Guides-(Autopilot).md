@@ -207,6 +207,8 @@ Remember to disarm the UAV after the flight is completed.
 
 </details>
 
+---
+
 ## UAV Position Control with the QUTAS Flight Stack
 Due to the intricacies of using GPS enabled autopilots indoors, better results may be achieved using a ROS-based control stack to perform indoor position control of an autopilot. This provides the additional benefit being able to use a cheap flight controller rather than a complete autopilot.
 
