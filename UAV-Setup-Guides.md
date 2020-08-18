@@ -329,9 +329,12 @@ chan_list = [11,12] # Set the channels you want to use (see RPi.GPIO docs!)
 def callback_a(msg_in):
 	# A bool message contains one field called "data" which can be true or false
 	# http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
-	if msg_in.data:
+	# XXX: The following "GPIO.output" should be replaced to meet the needs of your actuators! 
+	# if msg_in.data:
+		rospy.log_info("Setting output high!")
 		GPIO.output(chan_list, GPIO.HIGH)
 	else:
+		rospy.log_info("Setting output low!")
 		GPIO.output(chan_list, GPIO.LOW)
 
 def shutdown():
@@ -359,6 +362,11 @@ if __name__ == '__main__':
 
 	# Loop forever
 	rospy.spin()
+```
+
+Running that script will allow you to then send commands to the actuator:
+```
+rostopic pub /actuator_control/actuator_a std_msgs/Bool '{data: True}'
 ```
 
 </details>
