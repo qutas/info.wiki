@@ -321,7 +321,7 @@ Interfacing with other subsystems can be achieved using a simple ROS node:
 #!/usr/bin/env python
 import rospy
 import RPi.GPIO as GPIO
-from std_msgs.msg import bool
+from std_msgs.msg import Bool
 
 sub_a = None
 chan_list = [11,12] # Set the channels you want to use (see RPi.GPIO docs!)
