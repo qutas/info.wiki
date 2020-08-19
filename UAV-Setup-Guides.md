@@ -330,7 +330,7 @@ def callback_a(msg_in):
 	# A bool message contains one field called "data" which can be true or false
 	# http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
 	# XXX: The following "GPIO.output" should be replaced to meet the needs of your actuators! 
-	# if msg_in.data:
+	if msg_in.data:
 		rospy.log_info("Setting output high!")
 		GPIO.output(chan_list, GPIO.HIGH)
 	else:
