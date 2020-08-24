@@ -72,7 +72,7 @@ sudo apt install ros-melodic-robot ros-melodic-geometry2 ros-melodic-video-strea
 <details><summary>ROS Kinetic</summary>
 
 ```
-sudo apt install ros-kinetic-robot ros-kinetic-geometry2 ros-kinetic-image-transport-plugins ros-kinetic-mavros-msgs ros-kinetic-joy python-matplotlib
+sudo apt install ros-kinetic-robot ros-kinetic-geometry2 ros-kinetic-video-stream-opencv ros-kinetic-image-transport-plugins ros-kinetic-mavros-msgs ros-kinetic-joy python-matplotlib
 ```
 
 </details>
