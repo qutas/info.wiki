@@ -64,7 +64,7 @@ sudo apt-get install python-wstool
 <details><summary>ROS Melodic</summary>
 
 ```
-sudo apt install ros-melodic-robot ros-melodic-geometry2 ros-melodic-image-transport-plugins ros-melodic-mavros-msgs ros-melodic-joy python-matplotlib
+sudo apt install ros-melodic-robot ros-melodic-geometry2 ros-melodic-video-stream-opencv ros-melodic-image-transport-plugins ros-melodic-mavros-msgs ros-melodic-joy python-matplotlib
 ```
 
 </details>
