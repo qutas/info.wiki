@@ -25,7 +25,7 @@ if __name__ == '__main__':
 	client_base.wait_for_server()
 
 	# Build new goal message
-	# https://github.com/qutas/contrail/blob/master/contrail/action/Trajectory.action
+	# https://github.com/qutas/contrail/blob/master/contrail_manager/action/Trajectory.action
 	goal_base = TrajectoryGoal()
 
 	# Start point
