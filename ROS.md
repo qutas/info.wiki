@@ -410,7 +410,7 @@ Furthermore, for a device that sometimes needs to be set up with Distributed ROS
 ```bash
 disros() {
   # Setup for distributed ROS
-  export ROS_IP="$(hostname -I)"
+  export ROS_IP="$(hostname -I | cut -d' ' -f1)"
   echo "Identifying as: $ROS_IP"
   
   if [ "$#" -eq 1 ]
