@@ -121,6 +121,15 @@ To test the synthesizer in the command line:
 espeak "Hello World!"
 ```
 
+---
+
+**Note:** If you experience errors with the above command, try running it with:
+```
+PA_ALSA_PLUGHW=1 espeak "Hello World!"
+```
+
+---
+
 To use the python bindings:
 ```py
 from espeak import espeak
@@ -133,6 +142,15 @@ espeak.synth("Hello World!")
 while espeak.is_playing():
 	pass
 ```
+
+---
+
+**Note:** If you experience errors with the above command, try running it with (for example, if you saved the script as "speech.py"):
+```
+PA_ALSA_PLUGHW=1 python speech.py
+```
+
+---
 
 ROS Integration example:
 ```py
