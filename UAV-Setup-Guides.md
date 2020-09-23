@@ -113,7 +113,7 @@ Many options exist for making audible noises, with a common option to use speech
 
 To install espeak (and the Python bindings):
 ```sh
-sudo apt install espeak python-speak
+sudo apt install espeak python-espeak
 ```
 
 To test the synthesizer in the command line:
