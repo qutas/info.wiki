@@ -49,7 +49,11 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 
 </details>
 
+---
+
 #### Working with ROS & Automating Your Environment
+
+---
 
 <details><summary>Click here to show reference material further information that may assist system development</summary>
 
