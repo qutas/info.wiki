@@ -47,6 +47,10 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    2. Imagery Processing: See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page.
    3. Microcontrollers: See the [ROS Wiki - rosserial](http://wiki.ros.org/rosserial) page.
 
+</details>
+
+<details><summary>Click here to show reference material further information that may assist system development</summary>
+
 #### Working with ROS & Automating Your Environment
 1. Understand ROS [Messages](http://wiki.ros.org/Messages), [Topics](http://wiki.ros.org/Topics), and [Services](http://wiki.ros.org/Services):
    - A Message is like a mailed letter, with a specific set of internal variables. For example, the message [std\_msgs/Header](http://docs.ros.org/api/std_msgs/html/msg/Header.html) contains the following data variables:
