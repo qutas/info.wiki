@@ -423,10 +423,10 @@ def callback_a(msg_in):
 	# http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
 	# XXX: The following "GPIO.output" should be replaced to meet the needs of your actuators! 
 	if msg_in.data:
-		rospy.log_info("Setting output high!")
+		rospy.loginfo("Setting output high!")
 		GPIO.output(chan_list, GPIO.HIGH)
 	else:
-		rospy.log_info("Setting output low!")
+		rospy.loginfo("Setting output low!")
 		GPIO.output(chan_list, GPIO.LOW)
 
 def shutdown():
