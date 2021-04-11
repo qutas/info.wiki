@@ -105,7 +105,7 @@ In-depth information on setting up the initial software for GCS and on-board com
 ## The QUTAS Flight Stack
 In-depth information on setting up the QUTAS Flight Stack can be [found here](UAV-Setup-Guides-(QUTAS-Flight-Stack)).
 
-## Autopilot & Flight Contol
+## Autopilot & Flight Control
 In-depth information on setting up the Autopilot & Flight Contol can be [found here](UAV-Setup-Guides-(Autopilot)).
 
 ## Path-Planning & Navigation
