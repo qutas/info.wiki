@@ -79,8 +79,3 @@ A comparison of UAS simulation environments
 [In Progress]
 
 Some brief how-to's on getting a typical UAV up and running.
-
-#### [Software Guides](Software-Guides)
-[In Progress]
-
-Some brief how-to's on getting a typical software systems up and running.
