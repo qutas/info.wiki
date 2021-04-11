@@ -78,7 +78,7 @@
   * [UAVTAQ Emulator](Simulation#uavtaq-emulator)
   * [Robin Simulations](Simulation#robin-simulations)
   * [PX4 Simulations](Simulation#px4-simulations)
-* [**UAV Setup Guides**](UAV-Setup-Guides)
+* [**UAV Setup Guides (2020)**](UAV-Setup-Guides)
   * [Basic Configuration](UAV-Setup-Guides#basic-configuration)
   * [First Steps](UAV-Setup-Guides#first-steps)
   * [The QUTAS Flight Stack](UAV-Setup-Guides#the-qutas-flight-stack)
