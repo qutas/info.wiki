@@ -86,7 +86,7 @@
   * [Path-Planning & Navigation](UAV-Setup-Guides-(2020)#path-planning--navigation)
   * [On-Board Image Processing](UAV-Setup-Guides-(2020)#on-board-image-processing)
   * [Extended ROS Tips & Tricks](UAV-Setup-Guides-(2020)#extended-ros-tips--tricks)
-* [**UAV Setup Guides (2021--)**](UAV-Setup-Guides-(2020))
+* [**UAV Setup Guides (2021--)**](UAV-Setup-Guides-(2021))
 * [**Software Guides**](Software-Guides)
   * [Flashing a Disk Image to an SD Card or eMMC Chip](Software-Guides#flashing-a-disk-image-to-an-sd-card-or-emmc-chip)
   * [Resizing the Primary File System](Software-Guides#resizing-the-primary-file-system)
