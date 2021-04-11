@@ -26,24 +26,19 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 
 <details><summary>Click here to show reference material regarding ROS and initial UAV setup</summary>
 
-1. Refer to [Software Guides](Software-Guides) SoC/on-board computer materials.
-2. [Installing ROS (Noetic)](http://wiki.ros.org/noetic/Installation/Ubuntu).
-3. [Set up your workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace).
-4. [Creating a ROS package](http://wiki.ros.org/ROS/Tutorials/CreatingPackage).
-5. [Understand how to compile your workspace](http://wiki.ros.org/ROS/Tutorials/BuildingPackages).
-6. Learn how to use `git` in 5 steps:
+1. [Installing ROS (Noetic)](http://wiki.ros.org/noetic/Installation/Ubuntu).
+2. [Set up your workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace).
+3. [Creating a ROS package](http://wiki.ros.org/ROS/Tutorials/CreatingPackage).
+4. [Understand how to compile your workspace](http://wiki.ros.org/ROS/Tutorials/BuildingPackages).
+5. Learn how to use `git` in 5 steps:
    1. Sign up for a [Github account](https://github.com/join).
    2. [Create a new remote repository](https://help.github.com/articles/create-a-repo/).
    3. [Add your new package to the repository](https://help.github.com/articles/adding-an-existing-project-to-github-using-the-command-line/).
    4. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/).
    5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/).
-7. Install any additional software:
+6. Install any additional software:
    1. Autopilot, GCS, & Navigation:
       - `mavros` and `mavros_extras`: Follow the steps listed in the [QUTAS Flight Environment guide](UAV-Setup-Guides-(Autopilot)#installation).
-      - `contrail`: Follow the [Installation Instructions](https://github.com/qutas/contrail/blob/master/contrail/README.md#installation).
-      - `egh450_navigation_interface`: Follow the [Installation Instructions](https://github.com/qutas/egh450_navigation_interface#download--compile).
-      - `rqt_mavros_gui`: Follow the [Installation Instructions](https://github.com/qutas/rqt_mavros_gui#download--compile).
-      - `rqt_robin_gcs`: Follow the [Installation Instructions](https://github.com/qutas/rqt_robin_gcs#download--compile).
    2. Imagery Processing: See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page.
    3. Microcontrollers: See the [ROS Wiki - rosserial](http://wiki.ros.org/rosserial) page.
 
