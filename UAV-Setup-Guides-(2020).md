@@ -99,6 +99,9 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 
 ---
 
+## The Software Guides
+In-depth information on setting up the initial software for GCS and on-board computers can be [found here](Software-Guides).
+
 ## The QUTAS Flight Stack
 In-depth information on setting up the QUTAS Flight Stack can be [found here](UAV-Setup-Guides-(QUTAS-Flight-Stack)).
 
