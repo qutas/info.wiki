@@ -1,0 +1,121 @@
+**Build a drone in a day!** (_Disclaimer: may take more than a day_)
+
+## Basic configuration
+As of time of writing, a basic configuration for an UAV with an on-board computer would use the following pieces of software to operate:
+* Operating System (Linux) - ideally some version of Ubuntu for best support with ROS
+* Robotic Operating System (ROS) - to allow modular and expandable software development
+* An flight controller / autopilot bridge - to allow communication with some form of a low-level controller
+* Navigation software - to command the flight controller on what to do
+* Data collection / processing - whatever else is required for the UAV to complete it's task
+
+With this "typical" type of setup, there can be many choices for hardware, but it usually looks something like the following:
+* Airframe - any type of autopilot-supported configuration
+* Autopilot - PixHawk (or MavLink compatible, such as the Naze32 running the [robin](https://www.github.com/qutas/robin) firmware)
+* Computer - a SoC-type device (capable of running Ubuntu)
+
+## First Steps
+#### Understand ROS:
+1. [What is ROS](ROS#what-is-ros)?
+2. [Why use ROS](ROS#why-use-ros)?
+3. [Useful Resources](ROS#useful-resources).
+4. [ROS Wiki Tutorials](http://wiki.ros.org/ROS/Tutorials).
+
+#### Prepare Your Environment
+
+---
+
+<details><summary>Click here to show reference material regarding ROS and initial UAV setup</summary>
+
+1. Refer to [Software Guides](Software-Guides) SoC/on-board computer materials.
+2. [Installing ROS (Kinetic)](http://wiki.ros.org/kinetic/Installation/Ubuntu). [Installing ROS (Melodic)](http://wiki.ros.org/melodic/Installation/Ubuntu).
+3. [Set up your workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace).
+4. [Creating a ROS package](http://wiki.ros.org/ROS/Tutorials/CreatingPackage).
+5. [Understand how to compile your workspace](http://wiki.ros.org/ROS/Tutorials/BuildingPackages).
+6. Learn how to use `git` in 5 steps:
+   1. Sign up for a [Github account](https://github.com/join).
+   2. [Create a new remote repository](https://help.github.com/articles/create-a-repo/).
+   3. [Add your new package to the repository](https://help.github.com/articles/adding-an-existing-project-to-github-using-the-command-line/).
+   4. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/).
+   5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/).
+7. Install any additional software:
+   1. Autopilot, GCS, & Navigation:
+      - `mavros` and `mavros_extras`: Follow the steps listed in the [QUTAS Flight Environment guide](UAV-Setup-Guides-(Autopilot)#installation).
+      - `contrail`: Follow the [Installation Instructions](https://github.com/qutas/contrail/blob/master/contrail/README.md#installation).
+      - `egh450_navigation_interface`: Follow the [Installation Instructions](https://github.com/qutas/egh450_navigation_interface#download--compile).
+      - `rqt_mavros_gui`: Follow the [Installation Instructions](https://github.com/qutas/rqt_mavros_gui#download--compile).
+      - `rqt_robin_gcs`: Follow the [Installation Instructions](https://github.com/qutas/rqt_robin_gcs#download--compile).
+   2. Imagery Processing: See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page.
+   3. Microcontrollers: See the [ROS Wiki - rosserial](http://wiki.ros.org/rosserial) page.
+
+</details>
+
+---
+
+#### Working with ROS & Automating Your Environment
+
+---
+
+<details><summary>Click here to show reference material further information that may assist system development</summary>
+
+1. Understand ROS [Messages](http://wiki.ros.org/Messages), [Topics](http://wiki.ros.org/Topics), and [Services](http://wiki.ros.org/Services):
+   - A Message is like a mailed letter, with a specific set of internal variables. For example, the message [std\_msgs/Header](http://docs.ros.org/api/std_msgs/html/msg/Header.html) contains the following data variables:
+     - `uint32 seq`
+     - `time stamp`
+     - `string frame_id`
+   - A Topic is like a shared mailbox for ROS Node to send messages to (Publish messages) and receive messages from (Subscribe to messages).
+   - A Service is like a private mailbox where you can send out a letter (a Service Request), have something happen, then get a return letter with a result (a Service Response).
+2. Read up about [ROS Names](http://wiki.ros.org/Names):
+   - If a node's name is `test_node`, and it's namespace is `/robot`:
+     - Publishing the global topic `/foo/bar` will create the topic: `/foo/bar`
+     - Publishing the relative topic `foo/bar` will create the topic: `/robot/foo/bar`
+     - Publishing the private topic `~foo/bar` will create the topic: `/robot/test_node/foo/bar`
+    - By private topics, it ensures that unrelated topics won't conflict. For example, two different nodes can have the topic name `~feedback`, which will be resolved as the separate topics: `/node_1/feedback` and `/node_2/feedback`.
+3. Understand how to use [roslaunch](http://wiki.ros.org/roslaunch), mainly how to:
+   - Create a launch file and run it.
+     - Example in the [uavusr_emulator package example](https://github.com/qutas/uavusr_emulator/blob/master/launch/emulator.launch)).
+     - Run it with: `roslaunch uavusr_emulator emulator.launch`.
+   - Use use the [remap tag](http://wiki.ros.org/roslaunch/XML/remap) to change topic names and link nodes together without editing node source code.
+   - Use a single Launch file to start multiple ROS Nodes.
+4. Understand how ROS [Parameters](http://wiki.ros.org/Parameter%20Server) work:
+   - Parameter client examples for [Python](http://wiki.ros.org/rospy/Overview/Parameter%20Server) and [C++](http://wiki.ros.org/roscpp/Overview/Parameter%20Server).
+   - Use [Parameters](http://wiki.ros.org/roslaunch/XML/rosparam) in a ROS Launch file.
+   - Further reading on [Dynamic Reconfigure](http://wiki.ros.org/dynamic_reconfigure).
+5. Read up on [rosbag](http://wiki.ros.org/rosbag/Commandline) and recording data in ROS:
+   - Record data with `rosbag record /topic/example`, with useful flags:
+     - `-a`: record all topics (use care if there is raw images being captured)
+     - `-d`: record for a specific duration
+     - `--node`: Record all topics from a specific node
+   - Replay data with `rosbag play filename.bag`:
+     - `-s`: start the replay at a specific time in the recording
+     - `-d`: only replay data for a specific duration of time
+     - `-l`: loop the replay after it's finished (can be used with `-s` and `-d` to replay a recording segment on loop)
+     - `--clock`: output clock data (use with the `use_sim_time` parameter to use the timestamps captured in the bag file)
+6. Visualization and Feedback of data in ROS:
+   - [rostopic](http://wiki.ros.org/rostopic) - Allows you to list available topics, display message data, and perform various diagnostic tasks through the command line.
+   - [rqt](http://wiki.ros.org/rqt) - A plugin-based panel display for interfacing and with nodes and message data.
+   - [rviz](http://wiki.ros.org/rviz) - A utility to perform 3D visualization of geometric data.
+
+</details>
+
+---
+
+## The Software Guides
+[These guides will be released shortly]
+
+## The QUTAS Flight Stack
+[These guides will be released shortly]
+
+## Autopilot & Flight Control
+[These guides will be released shortly]
+
+## Path-Planning & Navigation
+[These guides will be released shortly]
+
+## On-board Image Processing
+[These guides will be released shortly]
+
+## Payload & Deployment
+[These guides will be released shortly]
+
+## Operator Interfaces
+[These guides will be released shortly]
