@@ -75,7 +75,6 @@ A brief introduction to using OpenCV with ROS for on-board systems
 
 A comparison of UAS simulation environments
 
-#### [UAV Setup Guides](UAV-Setup-Guides)
-[In Progress]
+#### [UAV Setup Guides](UAV-Setup-Guides-(2020))
 
 Some brief how-to's on getting a typical UAV up and running.
