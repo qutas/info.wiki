@@ -27,7 +27,7 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 <details><summary>Click here to show reference material regarding ROS and initial UAV setup</summary>
 
 1. Refer to [Software Guides](Software-Guides) SoC/on-board computer materials.
-2. [Installing ROS (Kinetic)](http://wiki.ros.org/kinetic/Installation/Ubuntu). [Installing ROS (Melodic)](http://wiki.ros.org/melodic/Installation/Ubuntu).
+2. [Installing ROS (Noetic)](http://wiki.ros.org/noetic/Installation/Ubuntu).
 3. [Set up your workspace](http://wiki.ros.org/catkin/Tutorials/create_a_workspace).
 4. [Creating a ROS package](http://wiki.ros.org/ROS/Tutorials/CreatingPackage).
 5. [Understand how to compile your workspace](http://wiki.ros.org/ROS/Tutorials/BuildingPackages).
