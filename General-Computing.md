@@ -14,6 +14,8 @@ Within the Linux community, there is a fairly large split between those who pref
 
 For example, it is recommended for on-board computers, which will be running most of the time with out a screen plugged in, to be run without any sort of GUI environment set to startup by default, as it will save computing resources for needed computations. For a full sized computer, such as one that will be used to develop software on, it is probably a good idea to run a GUI to make life easier for the developer.
 
+---
+
 <details><summary>Click for further details.</summary>
 
 By this point, you have probably heard of the Ubuntu distribution. Like all other Linux distributions (to be brief), Ubuntu is simply a collection of supported software that is packaged together in a certain manner. Going from here, there are multiple desktop environments that can be used, each with different levels of ability. In Ubuntu, there are multiple versions of prepackaged desktop environments.
@@ -51,8 +53,12 @@ Some more advanced tools:
 
 </details>
 
+---
+
 ## Preparing a Work Environment
 Before we can dive into using Linux, we will need to install it in some manner. The simplest method is to use a SoC-type computer (such as a Raspberry Pi). You can also install Linux as an OS on nearly any PC.
+
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -89,6 +95,8 @@ systemctl start serial-getty@ttyACM0.service
 
 </details>
 
+---
+
 ## Networking in Linux
 Networking in Linux is a fairly open experience, as the system will allow nearly any combination of configurations if it is set up correctly. Unfortunately, such a setup takes time, and may not be the most appropriate for a system that can afford to be much simpler.
 
@@ -100,6 +108,8 @@ ifconfig
 For most systems, there are two primary options for getting a basic connection up and running, either configuring a connection manually, or using a network manager to handle all of the hard work in the background. If you are using a system that has a pre-packaged OS (like Ubuntu or PiROS) you probably want to start with the [Automated/Managed](General-Computing#automatedmanaged) method.
 
 #### Automated/Managed
+
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -136,7 +146,11 @@ As far as network managers go, there are 3 main contenders (as of time of writin
 
 </details>
 
+---
+
 #### Manual Setup
+
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -171,6 +185,8 @@ For newer systems, the folder "/etc/interfaces.d/" can be used to configure mult
 
 </details>
 
+---
+
 ## Wireless Networking
 Wireless networking can be configured in multiple different ways, depending on the application of your system.
 
@@ -187,6 +203,8 @@ A newer configuration where a single device will act as a host/router, allowing 
 Due to the way the 802.11 (WiFi) standard is defined, [there is a random and variable delay for a device to wait while the channel is busy](https://en.wikipedia.org/wiki/Timing_Synchronization_Function). Combined with general noise and interference, this can cause WiFi to be very unreliable, in respect to trying to maintain a low-latency transmission. Out of previous experience, WiFi cannot realistically be relied on for anything that requires a latency <50ms.
 
 Other issues to consider is how to handle disconnections, or devices not connecting in the first place.
+
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -237,8 +255,12 @@ sudo iwconfig wlan0 power off
 
 </details>
 
+---
+
 ## Transparent Networking in VirtualBox
 If you are running Linux using virtualization, you may encounter that there are difficulties when trying to establish a 2-way connection to/from the guest machine (a primary example on this is when setting up Distributed ROS in such an environment).
+
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -263,6 +285,8 @@ Guest IP: 192.168.1.8
 
 </details>
 
+---
+
 ## Remote Access
 For most systems that are running without some form of easy access (e.g. an on-board computer), it is often desirable to have some form of method to access them remotely. The most versatile method is by using Secure Shell (SSH). SSH is a tool that allows us to log in as any user through a remote IP address.
 
@@ -279,12 +303,16 @@ To get around this, most complex systems will implement 2 other systems:
 * A dedicated local network for the computers to converse over without worrying about other computers clogging up available bandwidth (usually through the use of an router)
 * A method for synchronizing system time across multiple devices
 
+---
+
 <details><summary>Click for further details.</summary>
 
 To combat the issues of time synchronization, there are many methods that can be used, however, for the sake of simplicity, we will use a client-server model. Fortunately for us, most large computer-based organizations (should) run a time server. Although this is not on the local subnet (or router), we (hopefully) have a gigabit connection to the timeserver through the network, so for the purposes of the occasional sync (as we don't really have to worry about long-term bandwidth congestion), this will do quite nicely for our purposes.
 
 #### Regular NTP
 This method uses the `systemd-timesyncd` method for time syncronisation with a server, and is appropriate for systems where only approximate synchronization is required (>1ms accuracy).
+
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -340,9 +368,13 @@ If is lists `inactive`, the syncronisation simply hasn't completed yet.
 
 </details>
 
+---
+
 #### High-Quality NTP
 
 This method uses the `chrony` method for time syncronisation with a server, and is appropriate for systems where accurate synchronization is required (<1ms accuracy).
+
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -376,10 +408,16 @@ If the server you entered is listed near the top, then success!
 
 </details>
 
+---
+
 </details>
+
+---
 
 ## Changing Software Priority
 When you run a program, it will generally be set to a priority common to all other software that has been run at a user level (i.e. not system-critical software). This means that all user-run processes will be given an equal chance to perform any necessary calculations. It may however be desirable for a program that is will use up a lot of resources, if given the chance, to run at a lower priority than other programs, to allow for a fairer sharing of resources. Likewise, it may be desirable for some mission-critical programs to run at a higher priority, to ensure that they are operating with the best possible conditions.
+
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -416,9 +454,73 @@ The weight is roughly equivalent to 1024 / (1.25 ^ nice_value). As the nice valu
 
 </details>
 
+---
+
+## Memory & Swap
+
+All computers have limitations on the amount of memory (RAM) that is available to use. In larger computers, such as modern desktops and laptops, this is often much more than we need for our day-to-day tasks. On-board computers are not so fortunate in this regard, and are often limited with a suitable amount of memory for specific tasks, but not enough to compile software or perform large computations.
+
+To avoid these limitations, we can enable a feature called _swap_, which effectively uses our hard-drive as "virtual memory". This is slower if we need to us it for real-time applications (e.g. video processing) but is usually a better outcome than running out of memory all together. It also allows for features such as "hibernate", which saves our desktop state (current RAM) to disk during a power down. Fortunately for us, Linux is aware of the speed issues, and will only use swap as a last-choice.
+
+---
+
+<details><summary>Click for further details.</summary>
+
+There are a few different ways to enable swap, but the currently accepted trend is to create a _swap file_ in the filesystem, as this is often the most versatile and easy-to-prepare solution.
+
+First, check if swap is enabled. It is typically disabled to save space (Raspberry Pi images usually fall into this trend). To check, run the command:
+
+```
+sudo swapon --show
+```
+
+If no file or device is displayed, that means it is disabled and you should continue. If you have some file or output, then you _may_ not have to go any further.
+
+To create the swap file, we must set a size (_e.g._ 2GB) and set the permissions so only the root user can access the file (security is always good!):
+```
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+```
+
+If you received any errors, it is likely that the device already exists or you do not have enough space on the device for the file-size specified.
+
+If the creation was successful, the next step is to allocate the file as a _swap file_, and enable it:
+```
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
+
+You should now be able to check the results with:
+```
+sudo swapon --show
+```
+
+If `/swapfile` is listed, then you have successfully created the swap file!
+
+Finally, we need to tell Linux to automatically enable the swap file on boot. Open the `/etc/fstab` file (the file that controls mounting devices on boot) in a text editor:
+```
+sudo nano /etc/fstab
+```
+
+...and add the following line at the bottom of the file:
+
+```
+/swapfile swap swap defaults 0 0
+```
+
+Reboot your device, and check if the swap file has been automattically enabled:
+```
+sudo swapon --show
+```
+
+</details>
+
+---
+
 ## Accessing USB Devices
 In Linux, there is some devices that may not be accessible without the correct permissions.
 
+---
 
 <details><summary>Click for further details.</summary>
 
@@ -460,3 +562,5 @@ sudo usermod -aG video $USER
 Remember to log out and back in to make sure the group permissions are updated.
 
 </details>
+
+---
