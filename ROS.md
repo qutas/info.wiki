@@ -11,8 +11,6 @@ The use of different Nodes to handle different problems also allows ease of spli
 Another major advantage of ROS is that it provides access as a Distributed Network. Each and any node can be ran on different hardware, but will still communicate as if it were all on the same computer, if the network is properly configured. For this reason, a navigation controller and user interface can be ran on a GCS, while the flight control software is ran on-board with the image processing, while the images are post-processed on a second GCS and made available over a web interface. This drastically simplifies the work needed to write interfaces such as sockets and data streams to pass information between the separate systems.
 
 ## Useful Resources
-As of the time of writing, it is probably best to use **ROS Melodic** (and Ubuntu 18.xx as a result). This is as Kinetic is the current Long Term Release, and should offer the most support for any issues.
-
 For more information, please check: http://wiki.ros.org/
 
 In the installation guide of ROS, it recommends that you install the full desktop stack for the best functionality. It may be more convenient however to install a baseline version, for example if you only need to run ROS on an on-board computer.
