@@ -143,10 +143,6 @@ sudo apt-get install python-wstool
 sudo apt install ros-noetic-robot ros-noetic-geometry2 ros-noetic-video-stream-opencv ros-noetic-image-transport-plugins ros-noetic-mavros-msgs ros-noetic-joy python-matplotlib
 ```
 
-</details>
-
----
-
 #### Setup
 First we need to prepare the workspace:
 ```sh
