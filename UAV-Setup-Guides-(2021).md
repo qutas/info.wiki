@@ -95,13 +95,13 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 ---
 
 ## The Software Guides
-[These guides will be released shortly]
-
-#### The QUTAS Flight Stack
 
 ---
 
 <details><summary>Click here to see more</summary>
+
+#### The QUTAS Flight Stack
+
 
 The QUTAS Flight Stack (QFS) is comprised of the following software:
 
@@ -212,6 +212,23 @@ Some initial steps are required before continuing with the rest of this guide. I
 ###### PX4
 Information on configuring PX4 autopilots can be [found here](http://docs.px4.io/en/config/).
 
+Install QGroundControl in your local machine using [these instructions](https://docs.qgroundcontrol.com/master/en/getting_started/download_and_install.html#download-and-install).
+
+Open QGroundControl, connect your FCU using a USB cable and flash the supported [firmware v1.9.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.9.2) following [these instructions](https://docs.px4.io/master/en/config/firmware.html#installing-px4-master-beta-or-custom-firmware).
+
+Recalibrate your vehicle sensors using QGroundControl.
+
+Once you have flashed the new firmware you will need to run through the necessary calibration steps for your UAV and the px4 firmware. Connect the UAV to QGroundControl to perform the following calibration steps.
+
+Then a number of flight controller parameters need to be edited within the QGroundControl software in order to enable VICON based localisation:
+```
+EKF2_EV_DELAY = 50 // Default 175
+EKF2_AID_MASK = 24 // Enable Bits 3 and 4 (Vision Position and Vision Yaw Fusion) and Disable GPS Fusion
+EKF2_HGT_MODE = 3 // Disable Barometric Height and Enable Vision Height
+RTL_RETURN_ALT = 2 //These edit the failsafe mode to prevent crashing into the ceiling
+RTL_DESCEND_ALT = 2
+```
+
 #### MAVROS First Steps
 It is assumed that you have configured your autopilot, installed ROS, and set up a catkin workspace (located at ~/catkin_ws).
 
@@ -240,7 +257,10 @@ roscat mavros install_geographiclib_datasets.sh | sudo bash
 
 ---
 
-###### Configuration
+Make sure to follow the instrucitons on [accessing serial adpaters in linux](https://github.com/qutas/info/wiki/General-Computing#serial-adapters).
+
+
+###### Software Configuration
 Before continuing, it is recommended that you look at the [MAVROS page on the ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
 
 To get MAVROS up and running, we first establish a connecting between the flight controller the computer running MAVROS:
