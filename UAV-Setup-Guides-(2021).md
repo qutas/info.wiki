@@ -723,6 +723,7 @@ By adding this additional check on the timestamp of the image, the processor sho
 ---
 
 <details><summary>Click here to see more</summary>
+
 #### Test Node for Payload Actuation
 
 Payload actuation can be achieved in a number of ways, although it is typically convenient to utilise existing on-board computational devices if possible (e.g. the on-board computer or the flight controller) as this reduces the amount of additional components and unnecessary weight.
