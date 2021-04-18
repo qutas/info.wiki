@@ -345,8 +345,8 @@ To launch the system, run:
 roslaunch ~/catkin_ws/launch/control.launch
 ```
 
-#### First Flight
-It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from mavel/contrail in _rviz_ to ensure the UAV is being guided to the correct location, then move the UAV to that location and ensure that the waypoint, etc., is registered as being reached by contrail.
+#### First Automated Flight
+It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from mavel/contrail in _rviz_ to ensure the UAV is being guided to the correct location, then move the UAV to that location and ensure that the waypoint, etc., is registered as being reached by `spar`.
 
 ---
 **Note:** Before continuing, the takeoff test waypoints in the `qutas_lab_450` are OK for your flight area:
@@ -355,109 +355,667 @@ It is recommended that before attempting the first flight, you detach the propel
 
 ---
 
-To get the environment running, in separate terminals, run the following commands:
+To get the environment running, in separate terminals, run the following commands...
+
+...On the GCS:
+```sh
+roscore
+```
 ```sh
 roslaunch qutas_lab_450 environment.launch
 ```
-```sh
-roslaunch ~/catkin_ws/launch/px4.launch
-```
+
+...On the on-board computer:
 ```sh
 roslaunch ~/catkin_ws/launch/control.launch
 ```
+
+You should have feedback of the system connecting
+
+...On the GCS:
 ```sh
-roslaunch qutas_lab_450 takeoff_test.launch
+rosrun spar_node takeoff_and_land
 ```
 
 Here is a rough checklist to ensure the system is running as expected:
-- The backend (`qutas_lab_450 environment.launch`) displays that _vicon\_bridge_ has located and is tracking the UAV.
-- MAVROS (`~/catkin_ws/launch/px4.launch`) has successfully connected to the UAV, and it is ready to be controlled.
-- The flight plan (`qutas_lab_450 takeoff_test.launch`) loads in and runs a basic takeoff/landing waypoint flight.
-- Mavel (`~/catkin_ws/launch/control.launch`) displays that it has received a path and is only waiting for the UAV to be armed.
-- RVIZ and RQT are running as expected, and any data displayed looks correct
+- The backend (`qutas_lab_450 environment.launch`) displays that _vrpn\_client\_ros_ has located and is tracking the UAV.
+- MAVROS (`~/catkin_ws/launch/control.launch`) has successfully connected to the UAV, and it is ready to be controlled:
+	- `CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot`
+- Spar has connected to MAVROS and the autopilot (`qutas_lab_450 takeoff_test.launch`):
+  - `[Spar] Recieved pose...`
+  - `[Spar] Recieved mav_state...`
+- You can also start RVIZ and RQT to check any data displayed looks correct
 
 Once you have verified that the system is running as expected, use the MAVROS GUI in _rqt_ to do the arming procedure:
 1. Set the flight mode to "OFFBOARD" (and ensure that the autopilot accepts the mode change in the MAVROS terminal).
 2. Send the "ARM" command.
 
-You UAV should now perform a takeoff, and with any luck, will fly up and hover at the 1-metre waypoint, then land. You will have to manually disarm the UAV once it has landed.
+You should now see reported actions from `mavros` confirming arming, and `spar` confirming take-over of control:
+- `[Spar] Started action server!`
+- `[Spar] flight action: Accepted`
+
+You UAV should now perform a takeoff, and with any luck, will fly up and hover at the 1-metre waypoint for a few seconds, then land. You _may_ have to manually disarm the UAV once it has landed.
 
 #### Custom Flight Paths
 
-Once you have performed a successful take-off test, the system should be ready to perform some autonomous navigation.
+Once you have performed a successful take-off test, the system should be ready to perform some autonomous navigation. Spar provides two example scripts to test waypoint navigation.
 
----
-
-<details><summary>Preparing a Custom Flight Path</summary>
-
-The first step is to copy across the launch file for that will perform your guidance:
-
+To make copies of them for editing:
 ```sh
-cd ~/catkin_ws/launch
-
-roscp qutas_lab_450 takeoff_test.launch ./guidance.launch
+cd ~/catkin_ws
+roscp spar_node demo_wp ./
+roscp spar_node demo_wp_roi ./
 ```
 
-This will give you a new launch file in your catkin workspace launch directory that you can use to run missions. Running the following command will repeat the take-off test above:
+The first file is a simple 4-waypoint test. The second file is a 4-waypoint test with a _Region of Interest_ (ROI) interrupt (see comments for more details).
 
+Go through these files, understand them, and edit them as you wish. Note, these files will not perform a take-off as well. It is possible for you to integrate this functionallity (see the `spar` `takeoff` script).
+
+To run the files:
+```
+cd ~/catkin_ws
+./demo_wp
+```
+...or:
 ```sh
-roslaunch ~/catkin_ws/launch/guidance.launch
+cd ~/catkin_ws
+./demo_wp_roi
 ```
-
-To load a different path plan, change the line:
-```
-<rosparam command="load" file="$(find qutas_lab_450)/config/takeoff_test.yaml"/>
-```
-To:
-```
-<rosparam command="load" file="/PATH/TO/PLAN.yaml"/>
-```
-
-</details>
-
----
-
-## Tuning the Position Controller
-When using _mavel_ to perform position control...TODO!
-
-## Controlling Axillary PWM Channels with MAVROS
-Please find an example node for PWM overrides [here](https://github.com/qutas/egh450_robin_servo_control).
-
-## UAV Position Control with the PX4 Firmware
-_TODO_
-
-#### Temporary Resources
-* [External Position Estimation](https://dev.px4.io/en/ros/external_position_estimation.html)
-* [MAVROS Mocap Pose Plugin](http://wiki.ros.org/mavros_extras#mocap_pose_estimate)
-* [Offboard Control](https://dev.px4.io/en/ros/offboard_control.html)
-* [MAVROS Offboard Example](https://dev.px4.io/en/ros/mavros_offboard.html)
-* [QUTAS Sample Code for MAVROS Offboard](https://github.com/qutas/kinetic_sample_packages/tree/master/kinetic_sample_mavros_guider)
-
-#### Making Sure Indoor PX4-Based UAVs do not Fly into the Roof if Something Goes Wrong
-By default, the PX4 Firmware failsafes are set to "Return to Launch" in the case of most emergencies. With the default parameters, this also means that the UAV will attempt to fly up to 30m, and navigate back to [0,0,30] before attempting a landing procedure.
-
-The ideal is to have the failsafe in any condition to land immediately.
-[Failsafe Settings](https://docs.qgroundcontrol.com/en/SetupView/Safety.html)
-
-If you are performing any type of navigation, you should be able to use the custom mode "AUTO.LAND" to request an immediate landing.
-
----
-**Note:** Due to the constantly changing firmware, you should ensure you have some sort of plan in case of an emergency (i.e. manual override). There are many different parameters that control "AUTO" modes, so ensure you have set any that may relate to the modes you are trying to work with.
-
----
 
 </details>
 
 ---
 
 ## Path-Planning & Navigation
-[These guides will be released shortly]
+
+---
+
+<details><summary>Click here to see more</summary>
+
+#### Interfacing with Spar
+
+`[Details to be release shortly]`
+
+#### Interfacing with Breadcrumb
+Breadcrumb handles some of the background work required to perform navigation in a cluttered environment by offering a [ROS service](http://wiki.ros.org/Services) that will calculate an [A* flight plan](https://en.wikipedia.org/wiki/A*_search_algorithm).
+
+A minimum example is shown below. Before continuing, make sure you have [downloaded breadcrumb](https://github.com/qutas/breadcrumb#download--compile), and are [running it successfully](https://github.com/qutas/breadcrumb#running-breadcrumb) (you will have to also start the `uavusr_emulator`, or something similar, to provide an occupancy grid for breadcrumb to use).
+```sh
+#!/usr/bin/env python2
+
+import rospy
+
+from breadcrumb.srv import RequestPath
+from breadcrumb.srv import RequestPathRequest
+
+if __name__ == '__main__':
+	# Setup ROS and wait for contrail to connect
+	rospy.init_node('path_planner', anonymous=True)
+
+	# Wait to connect with Breadcrumb
+	# Code will error if you try to connect to a service
+	# that does not exist
+	rospy.wait_for_service('/breadcrumb/request_path')
+	srvc_bc = rospy.ServiceProxy('/breadcrumb/request_path', RequestPath)
+
+	# Set up a path request for breadcrumb
+	req = RequestPathRequest()
+	req.start.x = -1.5
+	req.start.y = -1.5
+	req.start.z = 1.0
+	req.end.x = 1.5
+	req.end.y = 1.5
+	req.end.z = 1.0
+
+	res = srvc_bc(req)
+
+	# Breadcrumb will return a vector of poses if a solution was found
+	# If no solution was found (i.e. no solution, or request bad
+	# start/end), then breadcrumb returns and empty vector
+	if len(res.path.poses) > 0:
+		# Loop through the solution returned from breadcrumb
+		for i in xrange(len(res.path.poses) - 1):
+			rospy.loginfo("    [%0.2f;%0.2f;%0.2f]",
+						  res.path.poses[i].position.x,
+						  res.path.poses[i].position.y,
+						  res.path.poses[i].position.z)
+	else:
+		rospy.logerr("solution not found")
+```
+
+A more in-depth example (for multiple waypoints) is as follows:
+```python
+#!/usr/bin/env python2
+
+import rospy
+
+from breadcrumb.srv import RequestPath
+from breadcrumb.srv import RequestPathRequest
+
+if __name__ == '__main__':
+	# Setup ROS and wait for contrail to connect
+	rospy.init_node('path_planner', anonymous=True)
+
+	# List of waypoints (XYZ-Yaw)
+	waypoints = [[-1.0,-1.0,0.0,0.0],
+				 [ 1.5,-1.0,0.0,0.0],
+				 [ 1.5, 1.5,0.0,0.0]]
+
+	# Wait to connect with Breadcrumb
+	# Code will error if you try to connect to a service
+	# that does not exist
+	rospy.wait_for_service('/breadcrumb/request_path')
+	srvc_bc = rospy.ServiceProxy('/breadcrumb/request_path', RequestPath)
+
+	# Loop through the list of waypoints
+	for i in xrange(len(waypoints)-1):
+		# Set up a path request for breadcrumb
+		req = RequestPathRequest()
+		req.start.x = waypoints[i][0]
+		req.start.y = waypoints[i][1]
+		req.start.z = waypoints[i][2]
+		req.end.x = waypoints[i+1][0]
+		req.end.y = waypoints[i+1][1]
+		req.end.z = waypoints[i+1][2]
+
+		res = srvc_bc(req)
+
+		# Breadcrumb will return a vector of poses if a solution was found
+		# If no solution was found (i.e. no solution, or request bad
+		# start/end), then breadcrumb returns and empty vector
+		# XXX: You could also use res.path_sparse (see breadcrumb docs)
+		if len(res.path.poses) > 0:
+			# Print the path to the screen
+			rospy.loginfo("Segment %i:", i+1)
+			rospy.loginfo("[%0.2f;%0.2f;%0.2f] => [%0.2f;%0.2f;%0.2f]",
+						  req.start.x,req.start.y,req.start.z,
+						  req.end.x,req.end.y,req.end.z)
+
+			# Loop through the solution returned from breadcrumb
+			for i in xrange(len(res.path.poses) - 1):
+				rospy.loginfo("    [%0.2f;%0.2f;%0.2f]",
+							  res.path.poses[i].position.x,
+							  res.path.poses[i].position.y,
+							  res.path.poses[i].position.z)
+		else:
+			rospy.logerr("solution not found")
+```
+
+See [this package](https://github.com/qutas/egh450_path_planning) for a more in-depth example of interfacing breadcrumb with contrail to generate a safe flight plan.
+
+#### Using TF2 for Frame transformations:
+This guide explains how to use the concepts of the transformation library [TF2](http://wiki.ros.org/tf2). The primary resources used are the [TF Broadcaster](http://wiki.ros.org/tf2/Tutorials/Writing%20a%20tf2%20broadcaster%20%28Python%29), and the [TF Listener](http://wiki.ros.org/tf2/Tutorials/Writing%20a%20tf2%20listener%20%28Python%29).
+
+First of, download the following 3 scripts to your computer:
+- [Frame Transformations](https://github.com/qutas/info/blob/master/Scripts/tf2_broadcaster_frames.py)
+- [Target Localization](https://github.com/qutas/info/blob/master/Scripts/tf2_listener.py)
+- [Target Broadcaster](https://github.com/qutas/info/blob/master/Scripts/tf2_broadcaster_target.py)
+
+Next, make you've started `roscore` and launch the UAVUSR emulator as usual.
+
+Run the _Frame Transformations_ script. You will get a message saying "tf2_broadcaster_frames running.". The purpose of this script is two-fold, firstly, it provides the TF system with a source transformation to use, namely the transformation from the world to the UAV, named "map" and "uav" respectively. The second purpose is to output a static transformation that represents the transform from the UAV to the camera, named "uav" and "camera" respectively. With this data, a transformation chain is set up, that is, we can determine the transform between any of the 3 previously defined frames. We can use TF to provide us with the location of, say, where the camera is specifically relative to the map.
+
+At this point, it may be good to open `rviz`, then add in the TF plugin. You should see all 3 frames displayed in the environment, looking something like:
+
+[[https://raw.github.com/qutas/info/master/Resources/rviz_tf_example.png|alt=rviz_tf_example]]
+
+
+Next, run the _Target Localization_ script. This script will do noting immediately, as it is simply waiting for a timestamp to be sent. It subscribes to the topic `/emulated_uav/target_found`, and is waiting for a timestamp that represents a time when a valid target transformation has been sent to TF.
+
+Finally, run the _Target Broadcaster_. This script does the following:
+1. Sets up the required systems, then runs `send_tf_target()`.
+2. A timestamp that represents when a target has been found. This is simulated by grabbing the current time.
+3. Estimates the target's location in the camera frame (target position relative to the camera). This is simulated by putting random values into the transformation.
+4. The transform is sent to TF.
+5. The timestamp is published to `/emulated_uav/target_found`.
+
+This is when the magic happens! Going backwards down the chain now:
+1. The timestamp is received by the _Target Localization_ script.
+2. _Target Localization_ runs the function `t = tfBuffer.lookup_transform("map", "target", msg_in.data, rospy.Duration(0.5))` which does the following:
+   1. From the current TF information (`tfBuffer`) ...
+   2. ... lookup the transform (`lookup_transform) ...
+   3. ... from the map (`"map"`) ...
+   4. ... to the target (`"target"`) ...
+   5. ... at a specific time (`msg_in.data`) ...
+   6. ... and allow this function to wait for up to 0.5 seconds for any data required to run this calculation (`rospy.Duration(0.5)`).
+   7. The output of this is `t`, which is data in the form of `geometry_msgs/TransformStamped`, which represents the current pose of the "target" in the "map" frame.
+3. From here, _Target Localization_ simply extracts the `[XYZ]` location of the target, and dumps it to the screen (but this could be further used to command the UAV to fly above the target).
+4. Lastly, `rviz` should briefly display the "target" transformation on the screen, although it will vanish as it was a once of measurement, which essentially can't be trusted to be correct after some amount of time.
+
+</details>
+
+---
 
 ## On-board Image Processing
-[These guides will be released shortly]
+
+---
+
+<details><summary>Click here to see more</summary>
+
+#### Connecting a Camera Interface
+If utilizing a low-cost on-board camera, will most likely be presented with either a standard USB camera, or a Raspberry Pi Camera. It is recommended that you use [video_stream_opencv](http://wiki.ros.org/video_stream_opencv) and [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node) respectively, however some alternative options are listed in the [Imagery & Cameras - Useful Applications](Imagery-&-Cameras#useful-applications) section.
+
+Regardless of the choice, the most convenient option going forward to preparing your subsystem will be to start by creating a launch file, as it will allow you to launch a camera interface, your image processing nodes, and also perform any interfacing between them, all in one step.
+
+Firstly, create a new file somewhere easily accessible:
+```sh
+mkdir -p ~/catkin_ws/launch
+nano ~/catkin_ws/launch/img_subsystem.launch
+```
+Now, copy in the appropriate launch file example ([video_stream_opencv](http://wiki.ros.org/video_stream_opencv#Usage) or [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node/blob/indigo/launch/camerav2_1280x960_10fps.launch)). Save and exit.
+
+You should now be able to open two terminals:
+1. Run: `roslaunch ~/catkin_ws/launch/img_subsystem.launch`
+2. Run `rqt`, add in an image view plugin, and select the image topic from your camera node.
+
+#### Camera Calibration
+Performing a camera calibration is a fairly critical task to ensure that any calculations that are performed using your imagery are as correct as they could possibly be. For a standard monocular camera, check the [Monocular Camera Calibration](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration) tutorial.
+
+---
+**Note:** If you are calibrating a Raspberry Pi camera that is running `raspicam_node`, you will need to use a slightly different process as the raw image stream is disabled by default. Refer to [these instructions on the node's README](https://github.com/UbiquityRobotics/raspicam_node#calibration) for further information.
+
+**Remember to set the board size and square size correctly when running the above instructions (specifically the `--size 8x6` and `--square 0.074` parts in the commands on their README)!**
+
+---
+
+Once the camera calibration has been completed, remember to "commit" the final results. This _should_ instruct your camera node to save them internally, such that they are automatically loaded when the camera node starts. Restarting your camera node should give a message that looks like:
+
+```
+[ INFO] [...]: Camera calibration file /home/piros/.ros/camera_info/camera_v2_460x380.yaml loaded!
+```
+
+#### Image Processing
+A simple image processing script for Python is provided below:
+```Python
+#!/usr/bin/env python
+
+import sys
+import rospy
+import cv2
+from std_msgs.msg import String
+from sensor_msgs.msg import CompressedImage
+from cv_bridge import CvBridge, CvBridgeError
+
+class ImageProcessor():
+	def __init__(self):
+		# Set up the CV Bridge
+		self.bridge = CvBridge()
+
+		# Set up the subscriber (input) and publisher (output)
+		self.sub_img = rospy.Subscriber('/raspicam_node/image/compressed', CompressedImage, self.callback_img)
+		self.pub_img = rospy.Publisher('~image_raw/compressed', CompressedImage, queue_size=1)
+
+		# Make sure we clean up all our code before exitting
+		rospy.on_shutdown(self.shutdown)
+
+	def shutdown(self):
+		# Unregister anything that needs it here
+		self.sub_img.unregister()
+
+	def callback_img(self, msg_in):
+		# Convert ROS image to CV image
+		try:
+			cv_image = self.bridge.compressed_imgmsg_to_cv2( msg_in, "bgr8" )
+		except CvBridgeError as e:
+			rospy.logerr(e)
+
+		# ===================
+		# Do processing here!
+		# ===================
+		gray = cv2.cvtColor(cv_image, cv2.COLOR_BGR2GRAY)
+
+		cv2.circle(gray, (200, 200), 20, (0,255,0), thickness=2)
+		# ===================
+
+		# Convert CV image to ROS image and publish
+		try:
+			self.pub_img.publish( self.bridge.cv2_to_compressed_imgmsg( gray ) )
+		except CvBridgeError as e:
+			rospy.logerr(e)
+
+if __name__ == '__main__':
+	# Initialize
+	rospy.init_node('egh450_image_processor', anonymous=True)
+
+	ip = ImageProcessor()
+	rospy.loginfo("[IMG] Processing images...")
+
+	# Loop here until quit
+	rospy.spin()
+```
+
+###### Extended Example (Full Node with Cascade Classifier)
+[Image processor example](https://github.com/qutas/egh450_image_processor).
+
+#### Target Estimation
+[Target pose estimation using SolvePnP](https://github.com/qutas/egh450_target_solvepnp).
+
+#### Skipping Images to Avoid Processing Lag
+If you are experiencing lag with your processed images, it is possible that you are experiencing a buffer backlog. To avoid processing older messages, make the following changes to the [image processor example](UAV-Setup-Guides-(Imagery)#image-processing) above:
+```Python
+
+class ImageProcessor():
+	def __init__(self):
+		self.time_finished_processing = rospy.Time(0)
+		# ...
+
+	def callback_img(self, msg_in):
+		if msg_in.header.stamp > self.time_finished_processing:
+			# Convert ROS image to CV image
+			try:
+				cv_image = self.bridge.compressed_imgmsg_to_cv2( msg_in, "bgr8" )
+			except CvBridgeError as e:
+				print(e)
+
+			# Rest of processing steps ...
+
+			# Place the following below last line of code of this function (before changes)
+			self.time_finished_processing = rospy.Time.now()
+```
+By adding this additional check on the timestamp of the image, the processor should discard images that were received during the processing steps. Thus, you should always end up processing the latest image (within some small margin).
+
+</details>
+
+---
 
 ## Payload & Deployment
-[These guides will be released shortly]
+
+---
+
+<details><summary>Click here to see more</summary>
+#### Test Node for Payload Actuation
+
+Payload actuation can be achieved in a number of ways, although it is typically convenient to utilise existing on-board computational devices if possible (e.g. the on-board computer or the flight controller) as this reduces the amount of additional components and unnecessary weight.
+
+Interfacing with a Raspberry Pi can be achieved by utilising the GPIO pins directly using a library like [RPi.GPIO](https://sourceforge.net/p/raspberry-gpio-python/wiki/Examples/). Once you have a working actuator, extending the functions of the GPIO so that it can be interfaced with other subsystems is then the more difficult part. However, ROS can be used to simplify this process.
+
+---
+
+**Note:** ROS does not work when run as a super user (e.g. using `sudo`). Running a ROS script with `sudo` may cause damage to your software setup! If your system is configured correctly, you should not need to use `sudo` to access the GPIO and run the following script. If you _must_ use `sudo`, then your system is not properly configured!
+
+---
+
+Interfacing with other subsystems can be achieved using a simple ROS node:
+```py
+#!/usr/bin/env python
+import rospy
+import RPi.GPIO as GPIO
+from std_msgs.msg import Bool
+
+sub_a = None
+chan_list = [11,12] # Set the channels you want to use (see RPi.GPIO docs!)
+
+def callback_a(msg_in):
+	# A bool message contains one field called "data" which can be true or false
+	# http://docs.ros.org/melodic/api/std_msgs/html/msg/Bool.html
+	# XXX: The following "GPIO.output" should be replaced to meet the needs of your actuators!
+	if msg_in.data:
+		rospy.loginfo("Setting output high!")
+		GPIO.output(chan_list, GPIO.HIGH)
+	else:
+		rospy.loginfo("Setting output low!")
+		GPIO.output(chan_list, GPIO.LOW)
+
+def shutdown():
+	# Clean up our ROS subscriber if they were set, avoids error messages in logs
+	if sub is not None:
+		sub_a.unregister()
+
+	# XXX: Could perform some failsafe actions here!
+
+	# Close down our GPIO
+	GPIO.cleanup()
+
+if __name__ == '__main__':
+	# Setup the ROS backend for this node
+	rospy.init_node('actuator_controller', anonymous=True)
+
+	# Setup the GPIO
+        GPIO.setup(chan_list, GPIO.OUT)
+
+	# Setup the publisher for a single actuator (use additional subscribers for extra actuators)
+	sub_a = rospy.Subscriber('/actuator_control/actuator_a', Bool, callback_a)
+
+	# Make sure we clean up all our code before exiting
+	rospy.on_shutdown(shutdown)
+
+	# Loop forever
+	rospy.spin()
+```
+
+Running that script will allow you to then send commands to the actuator:
+```
+rostopic pub /actuator_control/actuator_a std_msgs/Bool '{data: True}'
+```
+
+</details>
+
+---
 
 ## Operator Interfaces
-[These guides will be released shortly]
+
+---
+
+<details><summary>Click here to see more</summary>
+
+#### Audible Alerts from the GCS
+Many options exist for making audible noises, with a common option to use speech synthesizers like [espeak](http://espeak.sourceforge.net/) to read out text to the operator.
+
+---
+
+<details><summary>Click here to show code examples</summary>
+
+To install espeak (and the Python bindings):
+```sh
+sudo apt install espeak python-espeak
+```
+
+To test the synthesizer in the command line:
+```
+espeak "Hello World!"
+```
+
+---
+
+**Note:** If you experience errors with the above command, try running it with:
+```
+PA_ALSA_PLUGHW=1 espeak "Hello World!"
+```
+
+---
+
+To use the python bindings:
+```py
+from espeak import espeak
+
+espeak.synth("Hello World!")
+
+# This loop is only needed to stop the script exiting
+# This can be omitted if your program will not exit
+# immediately after the synth
+while espeak.is_playing():
+	pass
+```
+
+---
+
+**Note:** If you experience errors with the above command, try running it with (for example, if you saved the script as "speech.py"):
+```
+PA_ALSA_PLUGHW=1 python speech.py
+```
+
+---
+
+ROS Integration example:
+```py
+import rospy
+from std_msgs.msg import String
+
+from espeak import espeak
+
+def callback(msg_in):
+	text = "I heard %s" % msg_in.data
+	espeak.synth(text)
+	rospy.loginfo(text)
+
+if __name__ == "__main__":
+	rospy.init_node('synth')
+	pub = rospy.Subscriber("chatter", String, callback)
+
+	try:
+		rospy.spin()
+	except rospy.ROSInterrupyException:
+		pass
+```
+
+</details>
+
+---
+
+#### Displaying Custom Markers in RVIZ
+In `rviz`, the plugin `Marker` allows you to set a specific marker in the world display, and is useful for all sorts of feedback to the operator. The `Marker` plugin listens for a [visualization_msgs/Marker](http://docs.ros.org/api/visualization_msgs/html/msg/Marker.html) message, and will display it accordingly.
+
+---
+
+<details><summary>Click here to show a code example of placing a marker in the "map" frame of reference</summary>
+
+To publish a simple marker to rviz using Python:
+```py
+#!/usr/bin/env python
+
+import rospy
+from visualization_msgs.msg import Marker
+
+if __name__ == "__main__":
+	rospy.init_node('node_name')
+	pub = rospy.Publisher("tile_marker", Marker, queue_size=10, latch=True)
+
+	# Set up the message header
+	msg_out = Marker()
+	msg_out.header.frame_id = "map"
+	msg_out.header.stamp = rospy.Time.now()
+
+	# Namespace allows you to manage
+	# adding and modifying multiple markers
+	msg_out.ns = "my_marker"
+	# ID is the ID of this specific marker
+	msg_out.id = 0
+	# Type can be most primitive shapes
+	# and some custom ones (see rviz guide
+	# for more information)
+	msg_out.type = Marker.CUBE
+	# Action is to add / create a new marker
+	msg_out.action = Marker.ADD
+	# Lifetime set to Time(0) will make it
+	# last forever
+	msg_out.lifetime = rospy.Time(0)
+	# Frame Locked will ensure our marker
+	# moves around relative to the frame_id
+	# if this is applicable
+	msg_out.frame_locked = True
+
+	# Place the marker at [1.0,1.0,0.0]
+	# with no rotation
+	msg_out.pose.position.x = 1.0
+	msg_out.pose.position.y = 1.0
+	msg_out.pose.position.z = 0.0
+	msg_out.pose.orientation.w = 1.0
+	msg_out.pose.orientation.x = 0.0
+	msg_out.pose.orientation.y = 0.0
+	msg_out.pose.orientation.z = 0.0
+
+	# Make a square tile marker with
+	# size 0.1x0.1m square and 0.02m high
+	msg_out.scale.x = 0.1
+	msg_out.scale.y = 0.1
+	msg_out.scale.z = 0.02
+
+	# Make the tile a nice opaque blue
+	msg_out.color.r = 0.0
+	msg_out.color.g = 0.2
+	msg_out.color.b = 0.8
+	msg_out.color.a = 1.0
+
+	# Publish the marker
+	pub.publish(msg_out)
+
+	try:
+		rospy.spin()
+	except rospy.ROSInterrupyException:
+		pass
+```
+
+To view the marker, simply run the python node, then in rviz, set the marker topic to `/tile_marker`.
+
+</details>
+
+---
+
+<details><summary>Click here to show a code example of placing a marker using TF2</summary>
+
+Instead of placing a marker at a point on the map, you could pick a frame of reference in TF2 and have rviz render the marker as though it was "attached" to that frame.
+
+First, we will inject a "fake" target location into TF2 by adding a __static transformation__:
+```sh
+rosrun tf2_ros static_transform_publisher 1 1 0 0 0 0 map fake_target
+```
+The format for this command is "rosrun tf2_ros static_transform_publisher" to run the node, then "X Y Z Rx Ry Rz" where these are the location of the target and the roll, pitch, and yaw rotations, and finally "map" and "fake_target" are the __frame IDs__ to put into TF2. So, this command would place a frame of reference called "fake_target" at the location (1,1,0) with 0 rotation relative to the "map" frame.
+
+At this point you could check the location of the fake target in rviz using the "TF Plugin" to see how this marker is placed, and to try moving it around by changing the input variables. For a real mission, a real estimate of the target would be used instead of creating a fake target frame of reference (i.e. it would be added to TF by the image processing system).
+
+The second step is to place a marker that is attached to this frame of reference. Run the following Python code as a ROS node:
+```py
+
+import rospy
+from visualization_msgs.msg import Marker
+
+if __name__ == "__main__":
+	rospy.init_node('node_name')
+	pub = rospy.Publisher("tile_marker", Marker, queue_size=10, latch=True)
+
+	# Set up the message header
+	msg_out = Marker()
+	msg_out.header.frame_id = "fake_target"
+	msg_out.header.stamp = rospy.Time.now()
+	msg_out.ns = "my_marker"
+	msg_out.id = 0
+	msg_out.type = Marker.CUBE
+	msg_out.action = Marker.ADD
+	msg_out.lifetime = rospy.Time(0)
+	msg_out.frame_locked = True
+
+	# Place the at the center of the frame of reference with no rotation
+	msg_out.pose.position.x = 0.0
+	msg_out.pose.position.y = 0.0
+	msg_out.pose.position.z = 0.0
+	msg_out.pose.orientation.w = 1.0
+	msg_out.pose.orientation.x = 0.0
+	msg_out.pose.orientation.y = 0.0
+	msg_out.pose.orientation.z = 0.0
+
+	msg_out.scale.x = 0.1
+	msg_out.scale.y = 0.1
+	msg_out.scale.z = 0.02
+	msg_out.color.r = 0.0
+	msg_out.color.g = 0.2
+	msg_out.color.b = 0.8
+	msg_out.color.a = 1.0
+
+	# Publish the marker
+	pub.publish(msg_out)
+
+	try:
+		rospy.spin()
+	except rospy.ROSInterrupyException:
+		pass
+```
+
+Viewing the marker in rviz is then the same as the previous example. Changing the variables in the first command (i.e. moving the frame of reference) will cause the marker to also move without needing to restart the node.
+
+</details>
+
+---
+
+</details>
+
+---
