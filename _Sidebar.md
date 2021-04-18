@@ -10,6 +10,7 @@
   * [Remote Access](General-Computing#remote-access)
   * [Time](General-Computing#time)
   * [Changing Software Priority](General-Computing#changing-software-priority)
+  * [Memory & Swap](General-Computing#memory--swap)
   * [Accessing USB Devices](General-Computing#accessing-usb-devices)
 * [**On-Board Computers**](On-Board-Computers)
   * [Comparison of On-Board Computers](On-Board-Computers#comparison-of-common-on-board-computers)
