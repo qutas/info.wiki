@@ -138,11 +138,7 @@ Before continuing, make sure you have done the following steps:
 sudo apt-get install python-wstool
 ```
 - Installed the QFS supporting packages:
-
----
-
-<details><summary>ROS Noetic</summary>
-
+  - ROS Noetic:
 ```
 sudo apt install ros-noetic-robot ros-noetic-geometry2 ros-noetic-video-stream-opencv ros-noetic-image-transport-plugins ros-noetic-mavros-msgs ros-noetic-joy python-matplotlib
 ```
