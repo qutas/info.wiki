@@ -94,7 +94,7 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 
 ---
 
-## The QUTAS Flight Stack
+## The QUT Flight Stack
 
 ---
 
