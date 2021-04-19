@@ -94,14 +94,13 @@ With this "typical" type of setup, there can be many choices for hardware, but i
 
 ---
 
-## The Software Guides
+## The QUTAS Flight Stack
 
 ---
 
 <details><summary>Click here to see more</summary>
 
-#### The QUTAS Flight Stack
-
+#### QFS Packages
 
 The QUTAS Flight Stack (QFS) is comprised of the following software:
 
