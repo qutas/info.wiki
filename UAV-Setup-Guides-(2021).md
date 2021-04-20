@@ -584,7 +584,7 @@ This is when the magic happens! Going backwards down the chain now:
 <details><summary>Click here to see more</summary>
 
 #### Connecting a Camera Interface
-If utilizing a low-cost on-board camera, will most likely be presented with either a standard USB camera, or a Raspberry Pi Camera. It is recommended that you use [video_stream_opencv](http://wiki.ros.org/video_stream_opencv) and [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node) respectively, however some alternative options are listed in the [Imagery & Cameras - Useful Applications](Imagery-&-Cameras#useful-applications) section.
+If utilizing a low-cost on-board camera, will most likely be presented with either a standard USB camera, or a Raspberry Pi Camera. It is recommended that you use [video_stream_opencv](http://wiki.ros.org/video_stream_opencv) and [raspicam_node](https://github.com/fervanegas/raspicam_node) respectively, however some alternative options are listed in the [Imagery & Cameras - Useful Applications](Imagery-&-Cameras#useful-applications) section.
 
 Regardless of the choice, the most convenient option going forward to preparing your subsystem will be to start by creating a launch file, as it will allow you to launch a camera interface, your image processing nodes, and also perform any interfacing between them, all in one step.
 
@@ -593,7 +593,7 @@ Firstly, create a new file somewhere easily accessible:
 mkdir -p ~/catkin_ws/launch
 nano ~/catkin_ws/launch/img_subsystem.launch
 ```
-Now, copy in the appropriate launch file example ([video_stream_opencv](http://wiki.ros.org/video_stream_opencv#Usage) or [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node/blob/indigo/launch/camerav2_1280x960_10fps.launch)). Save and exit.
+Now, copy in the appropriate launch file example from ([video_stream_opencv](http://wiki.ros.org/video_stream_opencv#Usage) or [raspicam_node](https://github.com/fervanegas/raspicam_node/blob/indigo/launch/camerav2_1280x960_10fps.launch)). Save and exit.
 
 You should now be able to open two terminals:
 1. Run: `roslaunch ~/catkin_ws/launch/img_subsystem.launch`
@@ -603,7 +603,7 @@ You should now be able to open two terminals:
 Performing a camera calibration is a fairly critical task to ensure that any calculations that are performed using your imagery are as correct as they could possibly be. For a standard monocular camera, check the [Monocular Camera Calibration](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration) tutorial.
 
 ---
-**Note:** If you are calibrating a Raspberry Pi camera that is running `raspicam_node`, you will need to use a slightly different process as the raw image stream is disabled by default. Refer to [these instructions on the node's README](https://github.com/UbiquityRobotics/raspicam_node#calibration) for further information.
+**Note:** If you are calibrating a Raspberry Pi camera that is running `raspicam_node`, you will need to use a slightly different process as the raw image stream is disabled by default. Refer to [these instructions on the node's README](https://github.com/fervanegas/raspicam_node#calibration) for further information.
 
 **Remember to set the board size and square size correctly when running the above instructions (specifically the `--size 8x6` and `--square 0.074` parts in the commands on their README)!**
 
