@@ -134,18 +134,17 @@ Before continuing, make sure you have done the following steps:
 - Correctly set up and initialized your [catkin workspace](ROS#the-catkin-workspace).
 - Installed `wstool`:
 ```
-sudo apt-get install python-wstool
+sudo apt-get install python3-wstool
 ```
 - Installed the QFS supporting packages:
   - ROS Noetic:
 ```
-sudo apt install ros-noetic-robot ros-noetic-geometry2 ros-noetic-video-stream-opencv ros-noetic-image-transport-plugins ros-noetic-mavros-msgs ros-noetic-joy python-matplotlib
+sudo apt install ros-noetic-robot ros-noetic-geometry2 ros-noetic-video-stream-opencv ros-noetic-image-transport-plugins ros-noetic-mavros-msgs ros-noetic-joy python3-matplotlib
 ```
 
 #### Setup
 First we need to prepare the workspace:
 ```sh
-mkdir -p ~/catkin_ws
 cd ~/catkin_ws
 
 wstool init src
