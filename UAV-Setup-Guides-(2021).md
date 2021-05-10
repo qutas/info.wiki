@@ -164,6 +164,7 @@ Once you are happy with the added packages, we update and rebuild the workspace:
 cd ~/catkin_ws/
 wstool update -t src
 catkin_make
+source ~/catkin_ws/devel/setup.bash
 ```
 
 Finally, if you have added any `rqt` packages that do not show up in the plugin list, you may need start `rqt` _once_ with this command instead:
