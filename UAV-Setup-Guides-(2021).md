@@ -139,7 +139,7 @@ sudo apt-get install python3-wstool
 - Installed the QFS supporting packages:
   - ROS Noetic:
 ```
-sudo apt install ros-noetic-robot ros-noetic-geometry2 ros-noetic-video-stream-opencv ros-noetic-image-transport-plugins ros-noetic-mavros-msgs ros-noetic-joy python3-matplotlib
+sudo apt install ros-noetic-robot ros-noetic-geometry2 ros-noetic-video-stream-opencv ros-noetic-image-transport-plugins ros-noetic-mavros-msgs ros-noetic-mavros ros-noetic-joy python3-matplotlib
 ```
 
 #### Setup
