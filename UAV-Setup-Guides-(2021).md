@@ -262,35 +262,39 @@ roscat mavros install_geographiclib_datasets.sh | sudo bash
 
 ---
 
-Make sure to follow the instructions on [accessing serial adpaters in linux](General-Computing#serial-adapters).
+Make sure to follow the instructions on [accessing serial adpaters in linux](General-Computing#serial-adapters). Now, with the telemetry connection established, and find out the device name on the computer that it is plugged into (it will most likely be something like: `/dev/ttyUSB0`). Note this down, as it will be used in the next step!
 
-
-###### Software Configuration
 Before continuing, it is recommended that you look at the [MAVROS page on the ROS Wiki](http://wiki.ros.org/mavros) to learn about each of the different plugins that are available.
 
-To get MAVROS up and running, we first establish a connecting between the flight controller the computer running MAVROS:
-- If using wireless telemetry, simply plug the telemetry devices into the flight controller and GCS (assuming that they are configured with the correct baud rate).
-- If using doing a pass-through using an on-board computer:
-  - If using a PX4-based autopiliot, you must [enable the companion computer interface](https://dev.px4.io/en/ros/offboard_control.html) on your autopilot.
+#### Position Control with the QUTAS Flight Stack and MAVROS
+Due to the intricacies of using GPS enabled autopilots indoors, better results may be achieved using a ROS-based control stack to perform indoor position control of an autopilot.
 
-Now, with the telemetry connection established, and find out the device name on the computer that it is plugged into (it will most likely be something like: `/dev/ttyUSB0`).
+The `qutas_lab_450`, `spar`, and `mavros` packages come with a selection of launch files that you can use to connect straight to the UAV. It is recommended you copy these to a local directory so you can edit them freely without having to worry about your setup getting erased when you perform an update. The following commands will create an area to keep your personal launch files, and copy in the template ones.
 
-MAVROS comes with a selection of launch files that you can use to connect straight to the UAV. It is recommended you copy these to a local directory so you can edit them freely without having to worry about your setup getting erased when you perform an update. The following commands will create an area to keep your personal launch files, and copy in the template MAVROS ones.
+To get the base position control software ready for configuration, run:
 ```sh
 mkdir -p ~/catkin_ws/launch
-cd ~/catkin_ws/launch
 
-roscp mavros px4.launch ./
+roscp qutas_lab_450 px4_flight_control.launch ~/catkin_ws/launch/control.launch
 roscp mavros px4_pluginlists.yaml ./
 roscp mavros px4_config.yaml ./
 ```
 
 The three files that have been copied into your launch directory do the following:
-* px4.launch: is the generic launch file
-* px4_pluginlists.yaml: a whitelist or blacklist of plugins for MAVROS to load ([check here](https://gist.github.com/pryre/109f13a93b9ea2ba9f17b20ad6b259ef) for a good whitelist for most systems)
+* control.launch: is the generic launch file that loads `spar` and `mavros` (and some other useful ones!)
+* px4_pluginlists.yaml: a whitelist or blacklist of plugins for MAVROS to load (see the [list of plugins](http://wiki.ros.org/mavros/Plugins) for more information)
 * px4_config.yaml: a configuration file for all plugins
 
-You will need to change a few things before you can actually launch MAVROS. First off, you have to tell the launch file where to look to find the `pluginlists` and `config` files. Open the launch file, and look for the lines:
+
+From here, you will need to edit the stock `control.launch` file to specify your UAV:
+```sh
+nano ~/catkin_ws/launch/control.launch
+```
+Then change the following lines to the appropriate values for "uav_name" and the home file directory ("uavusrgX"):
+```xml
+<arg name="uav_name" default="uav" />
+```
+Next, you must tell the launch file where to look to find the `pluginlists` and `config` files. Open the launch file, and look for the lines:
 ```xml
 <arg name="pluginlists_yaml" value="$(find mavros)/launch/px4_pluginlists.yaml" />
 <arg name="config_yaml" value="$(find mavros)/launch/px4_config.yaml" />
@@ -314,41 +318,18 @@ Or:
 <arg name="fcu_url" default="/dev/ttyUSB0:921600" />
 ```
 
-With the launch files configured, you can run MAVROS with the following command:
+With the launch files configured, you can run the control programs with the following command:
 ```sh
-roslaunch ~/catkin_ws/launch/px4.launch
+roslaunch ~/catkin_ws/launch/control.launch
 ```
+
 As MAVROS starts, it will spit out a lot of messages. The last message that will be displayed before the autopilot is connected will say something along the lines of:
 ```
 MAVROS started. MY ID 1.240, TARGET ID 1.1
 ```
 If you get more messages after that, then your configuration worked! If not, the you may have got your serial port or baud rate incorrect.
 
-#### UAV Position Control with the QUTAS Flight Stack
-Due to the intricacies of using GPS enabled autopilots indoors, better results may be achieved using a ROS-based control stack to perform indoor position control of an autopilot.
-
-An example of the launch file is provided in the `qutas_lab_450` package. To get the example running:
-```sh
-mkdir -p ~/catkin_ws/launch
-
-roscp qutas_lab_450 px4_flight_control.launch ~/catkin_ws/launch/control.launch
-```
-
-From here, you will need to edit the newly created `control.launch` file to specify your UAV:
-```sh
-nano ~/catkin_ws/launch/control.launch
-```
-Then change the following lines to the appropriate values for "uav_name" and the home file directory ("uavusrgX"):
-```xml
-<arg name="uav_name" default="uav" />
-```
-
-This file will start the position control node (`spar`) as well as `mavros` and some other useful nodes.
-
-To launch the system, run:
-```sh
-roslaunch ~/catkin_ws/launch/control.launch
-```
+Spar will also output some messages to tell you that it is connected and ready to fly (they have a preceeding `[Spar]` label on them),
 
 #### First Automated Flight
 It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from the flight controller (`/mavros/local_position/pose`) in _rviz_ to ensure the UAV thinks it is in the correct location. It may also be good to visualise feedback from `spar` as well!
