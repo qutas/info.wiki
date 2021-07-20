@@ -294,7 +294,30 @@ With most distributed OS images, SSH will be enabled by default, all that is nee
 ```sh
 ssh user@remote-ip
 ```
-For more powerful systems, it is also possible to achieve a Virtual Remote Connection (VNC), which will allow access to a desktop GUI on the remote system. As a good starting point, look into "TigerVNC" for more information.
+
+If you are having trouble connecting, double check the SSH server is running on the remote system:
+```
+systemctl enable ssh --now
+```
+or (some systems use a different name):
+```
+systemctl enable sshd --now
+```
+
+If that still doesn't work, make sure a SSH server is installed on your system.
+
+To check that it is running correctly (use `sshd` if required as above):
+```
+systemctl status ssh
+```
+Which should return:
+```
+ssh.service - OpenSSH Daemon
+    Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled; vendor preset: disabled)
+    Active: active (running) since Tue 2021-07-20 20:38:33 AEST; 1min ago
+```
+
+For more powerful systems, it is also possible to achieve a Virtual Remote Connection (VNC), which will allow access to a desktop GUI on the remote system. As a good starting point, look into [TigerVNC](https://tigervnc.org/) for more information.
 
 ## Time
 Working on a distributed network can bring some unforeseen consequences to how you have to plan out data processing and handling. The main 2 issues that will affect a network are latency (the time it takes for data to be sent) and time syncing (having 2 independent computers tracking "current time" separately).
@@ -520,12 +543,12 @@ sudo swapon --show
 ## Accessing USB Devices
 In Linux, there is some devices that may not be accessible without the correct permissions.
 
+#### USB Flash Drives
+Unlike a normal desktop computer set up to be used in a GUI, Linux won't automatically mount a USB flash drive so it can be accessed by a user.
+
 ---
 
 <details><summary>Click for further details.</summary>
-
-#### USB Flash Drives
-Unlike a normal desktop computer set up to be used in a GUI, Linux won't automatically mount a USB flash drive so it can be accessed by a user.
 
 First we must create a mount point (a path that will allow us to access the device). Then we have to give the correct permissions so a user can read and write to the device (in this case, we give read/write for all users).
 ```sh
@@ -541,6 +564,10 @@ Lastly, remember to un-mount the device before you remove it from the system (we
 sync
 sudo umount /media/usb 
 ```
+
+</details>
+
+---
 
 #### Serial Adapters
 Before we can use a serial device such as a USB-Serial Converter, we must add our user to the "dialout" group. This will allow us to use any "/dev/ttyX" device.
@@ -560,7 +587,3 @@ Before we can use a video device such as a webcam, we must add our user to the "
 sudo usermod -aG video $USER
 ```
 Remember to log out and back in to make sure the group permissions are updated.
-
-</details>
-
----

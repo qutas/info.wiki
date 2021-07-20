@@ -132,15 +132,13 @@ The QUTAS Flight Stack (QFS) is comprised of the following software:
 Before continuing, make sure you have done the following steps:
 - Installed ROS correctly and are able to run `roscore` successfully (refer [here](http://wiki.ros.org/ROS/Installation)).
 - Correctly set up and initialized your [catkin workspace](ROS#the-catkin-workspace).
-- Installed `wstool`:
+- Installed and configured `wstool` and `rosdep`:
 ```
-sudo apt-get install python3-wstool
+sudo apt-get install python3-wstool rosdep
+sudo rosdep init
+rosdep update
 ```
-- Installed the QFS supporting packages:
-  - ROS Noetic:
-```
-sudo apt install ros-noetic-robot ros-noetic-geometry2 ros-noetic-video-stream-opencv ros-noetic-image-transport-plugins ros-noetic-mavros-msgs ros-noetic-mavros ros-noetic-joy python3-matplotlib
-```
+- Setup any additional access programs (i.e. SSH) if [remote access](General-Computing#Remote-Access) is needed.
 
 #### Setup
 First we need to prepare the workspace:
@@ -163,6 +161,15 @@ Once you are happy with the added packages, we update and rebuild the workspace:
 ```sh
 cd ~/catkin_ws/
 wstool update -t src
+```
+
+Next, make sure you have all the prerequisite packages installed:
+```sh
+rosdep install --from-paths src --ignore-src -r -y
+```
+
+Next, compile your workspace:
+```
 catkin_make
 source ~/catkin_ws/devel/setup.bash
 ```
@@ -205,7 +212,7 @@ Information on configuring PX4 autopilots can be [found here](http://docs.px4.io
 
 Install QGroundControl in your local machine using [these instructions](https://docs.qgroundcontrol.com/master/en/getting_started/download_and_install.html#download-and-install).
 
-Open QGroundControl, connect your FCU using a USB cable and flash the supported [firmware v1.9.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.9.2) following [these instructions](https://docs.px4.io/master/en/config/firmware.html#installing-px4-master-beta-or-custom-firmware).
+Open QGroundControl, connect your FCU using a USB cable and flash the latest stable firmware.
 
 Recalibrate your vehicle sensors using QGroundControl.
 
@@ -213,29 +220,36 @@ Once you have flashed the new firmware you will need to run through the necessar
 
 Then a number of flight controller parameters need to be edited within the QGroundControl software in order to enable VICON based localisation:
 ```
-EKF2_EV_DELAY = 50 // Default 175
-EKF2_AID_MASK = 24 // Enable Bits 3 and 4 (Vision Position and Vision Yaw Fusion) and Disable GPS Fusion
-EKF2_HGT_MODE = 3 // Disable Barometric Height and Enable Vision Height
-RTL_RETURN_ALT = 2 //These edit the failsafe mode to prevent crashing into the ceiling
+EKF2_EV_DELAY = 50  // Default 175
+EKF2_AID_MASK = 24  // Enable Bits 3 and 4 (Vision Position and Vision Yaw Fusion) and Disable GPS Fusion
+EKF2_HGT_MODE = 3   // Disable Barometric Height and Enable Vision Height
+RTL_RETURN_ALT = 2  // These edit the failsafe mode to prevent crashing into the ceiling
 RTL_DESCEND_ALT = 2
 ```
+
+Finally, configure the flight controller to accept input from the on-board computer using the `TELEM2` port ([further details](https://docs.px4.io/master/en/companion_computer/pixhawk_companion.html)):
+```
+MAV_1_CONFIG = TELEM 2 // MAV_1_CONFIG is often used to map the TELEM 2 port to the correct settings
+MAV_1_MODE = Onboard   // Sets the expected input type to be from an "onboard" system
+SER_TEL2_BAUD = 921600 // A baudrate 921600 or higher recommended for on-board applications 
+```
+Remember to connect your on-board computer to the flight controller using a [USB to UART Adaptor](https://docs.px4.io/master/en/companion_computer/pixhawk_companion.html#hardware-setup)! 
 
 #### MAVROS First Steps
 It is assumed that you have configured your autopilot, installed ROS, and set up a catkin workspace (located at ~/catkin_ws).
 
 Interfacing the autopilot with ROS is the next big step. To do this, the MAVROS software is highly recommended.
-###### Installation
 
-Only follow these steps if MAVROS is not already installed and configured on your device (or you are getting errors regarding "geographiclib datasets").
+###### Installation
 
 ---
 
 <details><summary>Installation Steps</summary>
 
-On Ubuntu, MAVROS is supported and available through the official ROS repositories. There are 2 main packages, "mavros" and "mavros-extras". It is recommended that both are installed. As a reference, the follow instructions are taken from the [Binary Installation](https://github.com/mavlink/mavros/blob/master/mavros/README.md#binary-installation-deb), run:
+On Ubuntu, MAVROS is supported and available through the official ROS repositories. There are 2 main packages, "mavros" and "mavros-extras". It is recommended that both are installed. Run the following commands ([reference material](https://github.com/mavlink/mavros/blob/master/mavros/README.md#binary-installation-deb)):
 
 ```
-sudo apt ros-noetic-mavros ros-noetic-mavros-extras
+sudo apt install ros-noetic-mavros ros-noetic-mavros-extras
 ```
 
 To finish the installation, a set of geographic datasets may need to be installed (this may cause MAVROS will not start):
@@ -248,7 +262,7 @@ roscat mavros install_geographiclib_datasets.sh | sudo bash
 
 ---
 
-Make sure to follow the instrucitons on [accessing serial adpaters in linux](https://github.com/qutas/info/wiki/General-Computing#serial-adapters).
+Make sure to follow the instructions on [accessing serial adpaters in linux](General-Computing#serial-adapters).
 
 
 ###### Software Configuration
@@ -337,30 +351,17 @@ roslaunch ~/catkin_ws/launch/control.launch
 ```
 
 #### First Automated Flight
-It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from mavel/contrail in _rviz_ to ensure the UAV is being guided to the correct location, then move the UAV to that location and ensure that the waypoint, etc., is registered as being reached by `spar`.
+It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from the flight controller (`/mavros/local_position/pose`) in _rviz_ to ensure the UAV thinks it is in the correct location. It may also be good to visualise feedback from `spar` as well!
 
----
-**Note:** Before continuing, the takeoff test waypoints in the `qutas_lab_450` are OK for your flight area:
-- Takeoff: a single waypoint at location `[0.0,0.0,1.0]` with heading `[0.0]`.
-- Landing: a single waypoint at location `[0.0,0.0,-0.2]` with heading `[0.0]` (the negative Z value is to ensure a nice landing).
-
----
-
-To get the environment running, in separate terminals, run the following commands...
-
-...On the GCS:
-```sh
-roscore
-```
-```sh
-roslaunch qutas_lab_450 environment.launch
-```
+To get the environment running, in separate terminals, run the following commands (remember to configure [Distributed ROS](ROS#Distributed-ROS) first)...
 
 ...On the on-board computer:
 ```sh
+roslaunch qutas_lab_450 environment.launch
+```
+```sh
 roslaunch ~/catkin_ws/launch/control.launch
 ```
-
 You should have feedback of the system connecting
 
 ...On the GCS:
@@ -673,6 +674,25 @@ if __name__ == '__main__':
 
 	# Loop here until quit
 	rospy.spin()
+```
+
+Once you have this running, you may want to look into the following tutorials for further information:
+- Cascade Classifiers:
+  - [Understanding Cascade Classifiers](https://docs.opencv.org/3.4/db/d28/tutorial_cascade_classifier.html)
+  - [Training Cascade Classifiers](https://docs.opencv.org/3.4/dc/d88/tutorial_traincascade.html)
+  - Code Snippet:
+```
+classifier = cv2.CascadeClassifier("~/cascade.xml")
+
+def process_cascade(classifier, image):
+    # "objects" is a list of tupples in the form: (x,y,w,h), e.g.:
+    #     objects = process_cascade(classifier, image)
+    #     for (x,y,w,h) in sign:
+    #         image = cv2.rectangle(image,(x,y),(x+w,y+h),(255,0,0),2)
+
+    gray = cv2.cvtColor(cv_image, cv2.COLOR_BGR2GRAY)
+    objects = classifier.detectMultiScale(gray, 1.01, 1, minSize=(100,100))
+    return objects
 ```
 
 ###### Extended Example (Full Node with Cascade Classifier)
