@@ -10,17 +10,17 @@ As of time of writing, a basic configuration for an UAV with an on-board compute
 
 With this "typical" type of setup, there can be many choices for hardware, but it usually looks something like the following:
 * Airframe - any type of autopilot-supported configuration
-* Autopilot - PixHawk (or MavLink compatible, such as the Naze32 running the [robin](https://www.github.com/qutas/robin) firmware)
+* Autopilot - PixHawk (running the [PX4](https://px4.io) firmware)
 * Computer - a SoC-type device (capable of running Ubuntu)
 
 ## First Steps
-#### Understand ROS:
-1. [What is ROS](ROS#what-is-ros)?
-2. [Why use ROS](ROS#why-use-ros)?
-3. [Useful Resources](ROS#useful-resources).
-4. [ROS Wiki Tutorials](http://wiki.ros.org/ROS/Tutorials).
+#### Understand the Tools (and Using ROS)
+1. Understand [what is ROS](ROS#what-is-ros).
+2. Understand [why we use ROS](ROS#why-use-ros).
+3. Take note of what [useful resources](ROS#useful-resources) are available.
+4. Take note of the general [ROS wiki tutorials](http://wiki.ros.org/ROS/Tutorials).
 
-#### Prepare Your Environment
+#### A Flying Prototype
 
 ---
 
@@ -36,17 +36,20 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    3. [Add your new package to the repository](https://help.github.com/articles/adding-an-existing-project-to-github-using-the-command-line/).
    4. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/).
    5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/).
-6. Install any additional software:
-   1. Autopilot, GCS, & Navigation:
-      - `mavros` and `mavros_extras`: Follow the steps listed in the [QUTAS Flight Environment guide](UAV-Setup-Guides-(Autopilot)#installation).
-   2. Imagery Processing: See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page.
-   3. Microcontrollers: See the [ROS Wiki - rosserial](http://wiki.ros.org/rosserial) page.
+6. Install and plan out development for any additional software:
+   1. Common Setup: Follow the steps listed in the [QUTAS Flight Stack](UAV-Setup-Guides-(2021)#the-qutas-flight-stack) guide below.
+   2. Autopilot & Navigation: Follow the steps listed in the [Autopilot & Flight Control](UAV-Setup-Guides-(2021)#autopilot--flight-control) guide below.
+   3. Imagery Processing:
+     - See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page for information on configuring your camera and loggind data.
+	 - Follow the steps listed in the [On-Board Image Processing](UAV-Setup-Guides-(2021)#on-board-image-processing) guide below.
+   4. Payload & Deployment: Follow the steps listed in the [Payload & Deployment](UAV-Setup-Guides-(2021)#payload--deployment) guide below.
+   5. Operator Interfaces: Follow the steps listed in the [Operator Interfaces](UAV-Setup-Guides-(2021)#operator-interfaces) guide below.
 
 </details>
 
 ---
 
-#### Working with ROS & Automating Your Environment
+#### Moving Past a Prototype (to Automate the System)
 
 ---
 
@@ -67,8 +70,8 @@ With this "typical" type of setup, there can be many choices for hardware, but i
     - By private topics, it ensures that unrelated topics won't conflict. For example, two different nodes can have the topic name `~feedback`, which will be resolved as the separate topics: `/node_1/feedback` and `/node_2/feedback`.
 3. Understand how to use [roslaunch](http://wiki.ros.org/roslaunch), mainly how to:
    - Create a launch file and run it.
-     - Example in the [uavusr_emulator package example](https://github.com/qutas/uavusr_emulator/blob/master/launch/emulator.launch)).
-     - Run it with: `roslaunch uavusr_emulator emulator.launch`.
+     - Example in the [uavasr_emulator package example](https://github.com/qutas/uavasr_emulator/blob/master/launch/emulator.launch)).
+     - Run it with: `roslaunch uavasr_emulator emulator.launch`.
    - Use use the [remap tag](http://wiki.ros.org/roslaunch/XML/remap) to change topic names and link nodes together without editing node source code.
    - Use a single Launch file to start multiple ROS Nodes.
 4. Understand how ROS [Parameters](http://wiki.ros.org/Parameter%20Server) work:
@@ -208,15 +211,11 @@ Provided that the VICON server is running, and that objects are loaded into the 
 Some initial steps are required before continuing with the rest of this guide. It is recommended that you take the time to understand the flight controller and how to configure it.
 
 ###### PX4
-Information on configuring PX4 autopilots can be [found here](http://docs.px4.io/en/config/).
+The PX4 firmware is used to perform a majority of the on-board flight control tasks. This guide has been written and tested with [Version 1.11.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.11.2). Information on configuring PX4 autopilots can be [found here](http://docs.px4.io/en/config/).
 
-Install QGroundControl in your local machine using [these instructions](https://docs.qgroundcontrol.com/master/en/getting_started/download_and_install.html#download-and-install).
+Install QGroundControl in your local machine using [these instructions](https://docs.qgroundcontrol.com/master/en/getting_started/download_and_install.html#download-and-install). This guide has been written and tested with [Version 4.1.3](https://github.com/mavlink/qgroundcontrol/releases/tag/v4.1.3). 
 
-Open QGroundControl, connect your FCU using a USB cable and flash the latest stable firmware.
-
-Recalibrate your vehicle sensors using QGroundControl.
-
-Once you have flashed the new firmware you will need to run through the necessary calibration steps for your UAV and the px4 firmware. Connect the UAV to QGroundControl to perform the following calibration steps.
+General process to setup PX4 for the flight envirionment is as follows. Open QGroundControl, connect your FCU using a USB cable and flash the latest stable firmware. Calibrate (or recalibrate) your vehicle sensors using QGroundControl. Once you have flashed the new firmware you will need to run through the necessary calibration steps for your UAV and the px4 firmware. Connect the UAV to QGroundControl to perform the following calibration steps.
 
 Then a number of flight controller parameters need to be edited within the QGroundControl software in order to enable VICON based localisation:
 ```
@@ -233,6 +232,7 @@ MAV_1_CONFIG = TELEM 2 // MAV_1_CONFIG is often used to map the TELEM 2 port to 
 MAV_1_MODE = Onboard   // Sets the expected input type to be from an "onboard" system
 SER_TEL2_BAUD = 921600 // A baudrate 921600 or higher recommended for on-board applications 
 ```
+
 Remember to connect your on-board computer to the flight controller using a [USB to UART Adaptor](https://docs.px4.io/master/en/companion_computer/pixhawk_companion.html#hardware-setup)! 
 
 #### MAVROS First Steps
