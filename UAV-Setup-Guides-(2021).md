@@ -382,7 +382,7 @@ roscp spar_node demo_wp_roi ./
 
 The first file is a simple 4-waypoint test. The second file is a 4-waypoint test with a _Region of Interest_ (ROI) interrupt (see comments for more details).
 
-Go through these files, understand them, and edit them as you wish. Note, these files will not perform a take-off as well. It is possible for you to integrate this functionallity (see the `spar` `takeoff` script).
+Go through these files, understand them, and edit them as you wish. Note, these files will not perform a take-off as well. It is possible for you to integrate this functionality (see the `spar` `takeoff` script).
 
 To run the files:
 ```
@@ -407,7 +407,115 @@ cd ~/catkin_ws
 
 #### Interfacing with Spar
 
-`[Details to be release shortly]`
+Spar acts as a a sort of [daemon](https://en.wikipedia.org/wiki/Daemon_(computing)) to handle the path-planning and navigation integration with the flight controller. It presents a [ROS action](http://wiki.ros.org/actionlib) that allows high-level control of the mission planning routines (_e.g._ "take-off", "go to", "stop", and "land").
+
+There are multiple tools provided as part of the `spar_node` package for command-line use (see the `spar_node` [readme](https://github.com/qutas/spar/blob/main/spar_node/README.md#usage). You can test the opreation of these tools in simulation using the [UAVASR Emulator](https://github.com/qutas/uavasr_emulator), and some of the pre-configured examples in the `spar` package (this assumes you are already familiar with running ROS nodes):
+- Terminal #1 (start ROS):
+```sh
+roscore
+```
+- Terminal #2 (start simulation -- close and reopen this node to reset the simulation):
+```sh
+roslaunch spar_node spar_uavasr.launch
+```
+- Terminal #3 (vizualisation -- optional):
+```sh
+rviz
+```
+Note: make sure you add a [Pose plugin](http://wiki.ros.org/rviz/DisplayTypes/Pose) to view the current pose of UAV. You should set the pose topic to be `/uavasr/pose`.
+
+You can then run the following in a new terminal to command a take-off:
+- Terminal #4:
+```
+rosrun spar_node takeoff
+```
+After take-off, the drone will be commanded to maintain a position hold at the take-off location. You can get it to move around the room by using the `goto` command:
+- Terminal #4:
+```
+rosrun spar_node goto 3 2 1
+```
+You should now see the drone move to the location: `[x=3,y=2,z=1]`. You can use the command `rosrun spar_node goto --help` to see more options for this command. Also, check the `spar_node` [readme](https://github.com/qutas/spar/blob/main/spar_node/README.md#usage) for information on the other commands you can run.
+
+You test your own navigation script with the following minimal example:
+```Python
+#!/usr/bin/env python
+
+import sys
+
+import rospy
+import actionlib
+from actionlib_msgs.msg import GoalStatus
+from spar_msgs.msg import FlightMotionAction, FlightMotionGoal
+
+def send_wp(spar_client, x, y, z, yaw):
+	goal = FlightMotionGoal()
+	goal.motion = FlightMotionGoal.MOTION_GOTO
+	goal.position.x = x
+	goal.position.y = y
+	goal.position.z = z
+	goal.yaw = yaw
+	goal.velocity_vertical = 1.0
+	goal.velocity_horizontal = 1.0
+	goal.yawrate = 1.0
+	goal.wait_for_convergence = True	# Wait for our takeoff "waypoint" to be reached
+	goal.position_radius = 0.2
+	goal.yaw_range = 0.2
+
+	spar_client.send_goal(goal)
+	 # If shutdown is issued, cancel current mission before rospy is shutdown
+	rospy.on_shutdown(lambda : spar_client.cancel_goal())
+	# Wait for the result of the goal
+	spar_client.wait_for_result()
+
+	# Output some feedback for our motion
+	return spar_client.get_state() == GoalStatus.SUCCEEDED
+
+def main():
+	# Initialise ROS
+	rospy.init_node('nav_test', anonymous=True)
+	# Get our action namespace (where to send flight commands to)
+	action_ns = rospy.get_param("~action_topic", 'spar/flight')
+
+	# Create our action client
+	spar_client = actionlib.SimpleActionClient(action_ns, FlightMotionAction)
+	rospy.loginfo("Waiting for spar...")
+	spar_client.wait_for_server()
+
+	# This will lock the thread until it is "done"
+	# Make sure "ros is ok" in case we hit CTRL-C while waiting above
+	if not rospy.is_shutdown():
+		# Send the flight command
+		rospy.loginfo("Sending preset waypoint...")
+		success = send_wp(spar_client, -1.0, -1.0, 1.0, 0.0)
+
+		# If we had an error, print and stop sending
+		if success:
+			rospy.loginfo("Waypoint reached!")
+		else:
+			rospy.logerr("Waypoint failed!")
+
+if __name__ == '__main__':
+	try:
+		main()
+	except rospy.ROSInterruptException:
+		pass
+```
+
+Spar is bundled with two 'starting point' examples for creating your own flight guidance system. It is recommended that after testing and understanding the example above, you read through and test these examples:
+- [demo_wp](https://github.com/qutas/spar/blob/main/spar_node/scripts/demo_wp):
+  - Performs a preset '4-waypoint' task from with a range of configurable settings (waypoint radius, movement speed, etc.)
+  - Terminal #4:
+```
+rosrun spar_node demo_wp
+```
+- [demo_wp_roi](https://github.com/qutas/spar/blob/main/spar_node/scripts/demo_wp_roi):
+  - Performs a preset '4-waypoint' task, with additional code to perform a diversion and continuation if a geometry_msgs/PoseStamped message is recieved.
+  - Terminal #4:
+```
+rosrun spar_node demo_wp_roi
+```
+
+If you have followed the previous steps in "Custom Flight Paths" section of [Autopilot & Flight Control](https://github.com/qutas/info/wiki/UAV-Setup-Guides-(2021)#autopilot--flight-control), you will be able to start modifying these examples imidiately. Either one should provide a suitable starting point for more advanced mission planning. However, be aware that is slightly complex to monitor an action while also monitoring another input stream (_e.g._ for a notification to stop at the current location). The second example, `demo_wp_roi`, implements the additional steps required to do this, and is suitable for more complex tasks such as stopping and resuming a mission.
 
 #### Interfacing with Breadcrumb
 Breadcrumb handles some of the background work required to perform navigation in a cluttered environment by offering a [ROS service](http://wiki.ros.org/Services) that will calculate an [A* flight plan](https://en.wikipedia.org/wiki/A*_search_algorithm).
