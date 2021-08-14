@@ -522,7 +522,7 @@ Breadcrumb handles some of the background work required to perform navigation in
 
 A minimum example is shown below. Before continuing, make sure you have [downloaded breadcrumb](https://github.com/qutas/breadcrumb#download--compile), and are [running it successfully](https://github.com/qutas/breadcrumb#running-breadcrumb) (you will have to also start the `uavusr_emulator`, or something similar, to provide an occupancy grid for breadcrumb to use).
 ```sh
-#!/usr/bin/env python2
+#!/usr/bin/env python
 
 import rospy
 
@@ -566,7 +566,7 @@ if __name__ == '__main__':
 
 A more in-depth example (for multiple waypoints) is as follows:
 ```python
-#!/usr/bin/env python2
+#!/usr/bin/env python
 
 import rospy
 
