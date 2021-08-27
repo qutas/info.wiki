@@ -420,3 +420,43 @@ disros() {
 ```
 
 </details>
+
+</details>
+
+## ROS Tools
+ROS offers various tools that allow you to probe different statistics within the system.
+
+### Mapping Nodes and Topics
+Understanding the architecture of the ROS network is critical to ensuring things are running smoothly or to know where to look when something needs to be debugged.
+
+The simplest way to map specific topics is to use the `rostopic` tool:
+- Listing available topics: `rostopic list`
+- Seeing connected nodes: `rostopic info /topic` 
+
+The tool `rqt` provides a visualisation plugin called `rqt_graph`. This can be used to visually see all of the nodes and topics running in your system, as well how they are all interconnected. The `rqt_graph` tool can be accessed via:
+- The plugin menu: `Plugins > Visualisation > Graph`
+- From the command line: `rosrun rqt_graph rqt_graph`
+
+### Measuring Latency
+Measuring and tuning the latency in the system is critical to ensuring processes will operate as you have designed them. A key example of a process where this would be possible is the image processing pipeline, as it is often critical that the image processing process is completed in a minimal, or at least known, amount of time.
+
+#### Message Rate and Bandwidth
+Measuring the throughput of messages be done with two key tools:
+- Message Rate (messages per second): `rostopic hz /topic`
+- Topic Bandwidth (data transfer rate required): `rostopic bw /topic`
+
+#### Message Latency
+Measuring the latency of a message is critical for understanding how long a process or pipeline will take. This can be done with any "stamped" message (_e.g._ [geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html), [sensor_msgs/CompressedImage](https://docs.ros.org/en/api/sensor_msgs/html/msg/CompressedImage.html) , _etc._).
+
+Note that it is common practice to "carry-on" the same timestamp throughout an entire pipeline, as this allows a message later on to be traced back to data collected at a specific moment in time. For example, if target detection is occurring, then it is often useful to know when image was taken, and have that timestamp carried through to the detected target pose. This way the real-world position can be interpolated from previous positioning data). If you are not doing this, then your results from the following methods may not be accurate.
+
+Measuring latency can be done with the command:
+```
+rostopic delay /topic
+```
+
+It is important to note that the place where you are monitoring the latency will have an impact on the measurement. The key point is that you should perform the measurement at the "end-point" where you actually concerned about.
+
+For example, if you are concerned about the latency of messages running on a single computer (_e.g._ you want to measure your image processing pipeline that runs on a dedicated on-board computer), you should **run the above command from a terminal on that computer**. Performing this type of measurement would tell you how long between, for example, image capture and the output signal from the processing pipeline. Conversely, if you are interested in an average latency between, say, images being captured and when they are finally processed on a monitoring computer or ground station, then you would run the above command from a terminal on the monitoring computer.
+
+One way to approach this problem is to map out the node graph (see: [Mapping Nodes and Topics](ROS#mapping-nodes-and-topics)) with the full system running. Firstly, mark the topics you wish to assess. Next, circle the node that you would be interested in knowing the 'received latency' of (that is, delayed the message is when it reaches that node). Lastly, run the above command on the same computer where that node is running.
