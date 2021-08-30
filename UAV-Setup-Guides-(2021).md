@@ -438,7 +438,7 @@ You should now see the drone move to the location: `[x=3,y=2,z=1]`. You can use 
 
 You test your own navigation script with the following minimal example:
 ```Python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import sys
 
@@ -522,7 +522,7 @@ Breadcrumb handles some of the background work required to perform navigation in
 
 A minimum example is shown below. Before continuing, make sure you have [downloaded breadcrumb](https://github.com/qutas/breadcrumb#download--compile), and are [running it successfully](https://github.com/qutas/breadcrumb#running-breadcrumb) (you will have to also start the `uavusr_emulator`, or something similar, to provide an occupancy grid for breadcrumb to use).
 ```sh
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import rospy
 
@@ -566,7 +566,7 @@ if __name__ == '__main__':
 
 A more in-depth example (for multiple waypoints) is as follows:
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import rospy
 
@@ -708,7 +708,7 @@ Once the camera calibration has been completed, remember to "commit" the final r
 #### Image Processing
 A simple image processing script for Python is provided below:
 ```Python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import sys
 import rospy
@@ -838,7 +838,7 @@ Interfacing with a Raspberry Pi can be achieved by utilising the GPIO pins direc
 
 Interfacing with other subsystems can be achieved using a simple ROS node:
 ```py
-#!/usr/bin/env python
+#!/usr/bin/env python3
 import rospy
 import RPi.GPIO as GPIO
 from std_msgs.msg import Bool
@@ -982,7 +982,7 @@ In `rviz`, the plugin `Marker` allows you to set a specific marker in the world 
 
 To publish a simple marker to rviz using Python:
 ```py
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import rospy
 from visualization_msgs.msg import Marker
