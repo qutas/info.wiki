@@ -317,6 +317,19 @@ ssh.service - OpenSSH Daemon
     Active: active (running) since Tue 2021-07-20 20:38:33 AEST; 1min ago
 ```
 
+#### Further Notes
+Starting an SSH session will allow you to access a command line remotely, but it will still only be one session. One note is that you can have multiple sessions active at a single time (simply open a new terminal and run the SSH command again!).
+
+A significant downside of connecting to a remote computer is that the session will only exist for as long as the connection is active. If you are running over WiFi and the connection stops (_e.g._ the WiFi disconnects), the session will be dropped and any running programs will be terminated. To prevent this termination, a program called `tmux` can be used for better session management. After getting access to the command line, simply run the command:
+```
+tmux
+```
+You will be placed in another terminal, however if the connection is stopped (try closing your desktop terminal), then the session will remain running. You can then "reattach" to the tmux session by SSH-ing back into the machine, then running the command:
+```
+tmux attach
+```
+Another very useful feature of tmux is that you can open multiple terminal "windows" from within a single session. This allows you to run multiple commands all at once through a single SSH session. You can read further about tmux in [its Wiki](https://github.com/tmux/tmux/wiki/Getting-Started), or [here for a more "walkthrough" tone](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/).
+
 For more powerful systems, it is also possible to achieve a Virtual Remote Connection (VNC), which will allow access to a desktop GUI on the remote system. As a good starting point, look into [TigerVNC](https://tigervnc.org/) for more information.
 
 ## Time
