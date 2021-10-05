@@ -79,7 +79,6 @@ def quaternion_to_rpy(q):
     elif(t2 < -1.0):
         t2 = -1.0
 
-    e = Vector3()
     roll = atan2(t3, t4)
     pitch = asin(t2)
     yaw = atan2(t1, t0)
