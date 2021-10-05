@@ -58,26 +58,31 @@ This assumes the use of the typical ZYX format used in aerospace and standard RO
 
 For Python:
 ```python
+#!/usr/bin/env python
+
+from math import *
+from geometry_msgs.msg import Quaternion, Vector3
+
 def quaternion_to_rpy(q):
-	if not isinstance(q, Quaternion):
-		raise TypeError('Input should be a geometry_msgs/Quaternion')
+    if not isinstance(q, Quaternion):
+        raise TypeError('Input should be a geometry_msgs/Quaternion')
 
-	q2sqr = q.y * q.y;
-	t0 = -2.0 * (q2sqr + q.z * q.z) + 1.0
-	t1 = 2.0 * (q.x * q.y + q.w * q.z)
-	t2 = -2.0 * (q.x * q.z - q.w * q.y)
-	t3 = 2.0 * (q.y * q.z + q.w * q.x)
-	t4 = -2.0 * (q.x * q.x + q2sqr) + 1.0
+    q2sqr = q.y * q.y
+    t0 = -2.0 * (q2sqr + q.z * q.z) + 1.0
+    t1 = 2.0 * (q.x * q.y + q.w * q.z)
+    t2 = -2.0 * (q.x * q.z - q.w * q.y)
+    t3 = 2.0 * (q.y * q.z + q.w * q.x)
+    t4 = -2.0 * (q.x * q.x + q2sqr) + 1.0
 
-	if(t2 > 1.0):
-		t2 = 1.0
-	elif(t2 < -1.0):
-		t2 = -1.0
+    if(t2 > 1.0):
+        t2 = 1.0
+    elif(t2 < -1.0):
+        t2 = -1.0
 
-	e = Vector3()
-    roll = atan2(t3, t4);
-    pitch = asin(t2);
-    yaw = atan2(t1, t0);
+    e = Vector3()
+    roll = atan2(t3, t4)
+    pitch = asin(t2)
+    yaw = atan2(t1, t0)
 
     return (roll,pitch,yaw)
 
