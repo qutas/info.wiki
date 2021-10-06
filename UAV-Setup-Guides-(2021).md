@@ -555,7 +555,7 @@ if __name__ == '__main__':
 	# start/end), then breadcrumb returns and empty vector
 	if len(res.path.poses) > 0:
 		# Loop through the solution returned from breadcrumb
-		for i in xrange(len(res.path.poses) - 1):
+		for i in range(len(res.path.poses) - 1):
 			rospy.loginfo("    [%0.2f;%0.2f;%0.2f]",
 						  res.path.poses[i].position.x,
 						  res.path.poses[i].position.y,
@@ -589,7 +589,7 @@ if __name__ == '__main__':
 	srvc_bc = rospy.ServiceProxy('/breadcrumb/request_path', RequestPath)
 
 	# Loop through the list of waypoints
-	for i in xrange(len(waypoints)-1):
+	for i in range(len(waypoints)-1):
 		# Set up a path request for breadcrumb
 		req = RequestPathRequest()
 		req.start.x = waypoints[i][0]
@@ -613,7 +613,7 @@ if __name__ == '__main__':
 						  req.end.x,req.end.y,req.end.z)
 
 			# Loop through the solution returned from breadcrumb
-			for i in xrange(len(res.path.poses) - 1):
+			for i in range(len(res.path.poses) - 1):
 				rospy.loginfo("    [%0.2f;%0.2f;%0.2f]",
 							  res.path.poses[i].position.x,
 							  res.path.poses[i].position.y,
