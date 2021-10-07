@@ -530,7 +530,7 @@ from breadcrumb.srv import RequestPath
 from breadcrumb.srv import RequestPathRequest
 
 if __name__ == '__main__':
-	# Setup ROS and wait for contrail to connect
+	# Setup ROS
 	rospy.init_node('path_planner', anonymous=True)
 
 	# Wait to connect with Breadcrumb
@@ -574,7 +574,7 @@ from breadcrumb.srv import RequestPath
 from breadcrumb.srv import RequestPathRequest
 
 if __name__ == '__main__':
-	# Setup ROS and wait for contrail to connect
+	# Setup ROS
 	rospy.init_node('path_planner', anonymous=True)
 
 	# List of waypoints (XYZ-Yaw)
@@ -622,7 +622,7 @@ if __name__ == '__main__':
 			rospy.logerr("solution not found")
 ```
 
-See [this package](https://github.com/qutas/egh450_path_planning) for a more in-depth example of interfacing breadcrumb with contrail to generate a safe flight plan.
+Typical implementations of breadcrumb are as an "off-line path-planner", meaning that the system is to be run prior to starting the flight component of a mission (rather than "on-line", which would provide planning live during the mission). While either method is possible, it is typically much easier to do as much planning in advance as possible. A common approach is to defile a "high-level waypoint list", as in the example above, then use breadcrumb to refine these into a longer "low-level waypoint list". This lower-level list can then be used in the guidance examples above to command the system during flight.
 
 #### Using TF2 for Frame transformations:
 This guide explains how to use the concepts of the transformation library [TF2](http://wiki.ros.org/tf2). The primary resources used are the [TF Broadcaster](http://wiki.ros.org/tf2/Tutorials/Writing%20a%20tf2%20broadcaster%20%28Python%29), and the [TF Listener](http://wiki.ros.org/tf2/Tutorials/Writing%20a%20tf2%20listener%20%28Python%29).
