@@ -49,6 +49,11 @@ wget https://gist.githubusercontent.com/pryre/8d6f44e18d52efb616f64403de0838ef/r
 ```
 3. Figure out the framerate your video was running at (use `rostopic hz /webcam/image_raw`, but for your camera/image topic).
 
+Note that you can see more information on the tool by running the command:
+```sh
+python topic2video.py --help
+```
+
 #### Exporting a Live Video
 Run the following command and press 'CTRL+C' when you want to end the recording:
 ```sh
