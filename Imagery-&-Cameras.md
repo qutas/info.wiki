@@ -38,7 +38,7 @@ TODO: Put this in a comparison table
 - [video_stream_opencv](http://wiki.ros.org/video_stream_opencv) - **This is the best general purpose one to date**
 - [raspicam_node](https://github.com/fervanegas/raspicam_node) - **This is the only option for interfacing with the Raspberry Pi Camera**
 
-## Exporting ROS Image stream to video
+## Exporting ROS Image Stream to Video
 
 #### Setup
 To export images to a video file, there are a few things that you will need to do first:
@@ -49,13 +49,15 @@ wget https://gist.githubusercontent.com/pryre/8d6f44e18d52efb616f64403de0838ef/r
 ```
 3. Figure out the framerate your video was running at (use `rostopic hz /webcam/image_raw`, but for your camera/image topic).
 
-#### Exporting live video
+#### Exporting a Live Video
+Run the following command and press 'CTRL+C' when you want to end the recording:
 ```sh
 python topic2video.py /webcam/image_raw -r 30 
 ```
 Where `30` is the framerate of your camera (used to encode the exported video at the correct rate).
 
 #### Exporting from rosbag
+Run the following command and wait for it to finish:
 ```sh
 python topic2video.py /webcam/image_raw -r 30 -b recording.bag
 ```
