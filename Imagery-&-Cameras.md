@@ -47,13 +47,13 @@ To export images to a video file, there are a few things that you will need to d
 ```sh
 wget https://gist.githubusercontent.com/pryre/8d6f44e18d52efb616f64403de0838ef/raw/ed6b8851e5ebb4e6e7bfa7289f53a61733733211/topic2video.py
 ```
-3. Figure out the framerate your video was running at (use `rostopic hz /webcam/image_raw`, but for your camera/image topic)
+3. Figure out the framerate your video was running at (use `rostopic hz /webcam/image_raw`, but for your camera/image topic).
 
 #### Exporting live video
 ```sh
 python topic2video.py /webcam/image_raw -r 30 
 ```
-Where `30` is the framerate of your camera (used to encode the exported video at the correct rate)
+Where `30` is the framerate of your camera (used to encode the exported video at the correct rate).
 
 #### Exporting from rosbag
 ```sh
