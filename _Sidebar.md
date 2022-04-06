@@ -1,6 +1,5 @@
 * [**Home**](Home)
 * [**Common Terminology**](Common-Terminology)
-%* [**Systems Engineering**](Systems-Engineering)
 * [**UAV Setup Guides (2022)**](UAV-Setup-Guides-(2022))
 * [**UAV Setup Guides (2021)**](UAV-Setup-Guides-(2021))
 * [**UAV Setup Guides (--2020)**](UAV-Setup-Guides-(2020))
