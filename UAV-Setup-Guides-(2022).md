@@ -1,17 +1,17 @@
 **Build a drone in a day!** (_Disclaimer: may take more than a day_)
 
 ## Basic configuration
-As of time of writing, a basic configuration for an UAV with an on-board computer would use the following pieces of software to operate:
-* Operating System (Linux) - ideally some version of Ubuntu for best support with ROS
+As of time of writing, a basic configuration for a UAV with an on-board computer would use the following pieces of software to operate:
+* Operating System (Linux) - ideally some version of Ubuntu to enable ROS
 * Robotic Operating System (ROS) - to allow modular and expandable software development
-* An flight controller / autopilot bridge - to allow communication with some form of a low-level controller
+* An flight controller/autopilot bridge - to allow communication with some form of a low-level controller
 * Navigation software - to command the flight controller on what to do
-* Data collection / processing - whatever else is required for the UAV to complete it's task
+* Data collection/processing - whatever else is required for the UAV to complete it's task
 
-With this "typical" type of setup, there can be many choices for hardware, but it usually looks something like the following:
-* Airframe - any type of autopilot-supported configuration
-* Autopilot - PixHawk (running the [PX4](https://px4.io) firmware)
-* Computer - a SoC-type device (capable of running Ubuntu)
+With this "typical" setup, there can be many choices for hardware, For EGB look like the following:
+* Airframe - S300 Frame with a Standart Quad autopilot-supported configuration
+* Autopilot - PixRacer (running the [PX4](https://px4.io) firmware FMUv4, V 1.13)
+* Computer - A Raspberry Pi device (running Ubuntu Mate Focal 20.04)
 
 ## First Steps
 #### Understand the Tools (and Using ROS)
@@ -37,13 +37,13 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    4. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/).
    5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/).
 6. Install and plan out development for any additional software:
-   1. Common Setup: Follow the steps listed in the [QUTAS Flight Stack](UAV-Setup-Guides-(2021)#the-qutas-flight-stack) guide below.
-   2. Autopilot & Navigation: Follow the steps listed in the [Autopilot & Flight Control](UAV-Setup-Guides-(2021)#autopilot--flight-control) guide below.
+   1. Common Setup: Follow the steps listed in the [QUTAS Flight Stack](UAV-Setup-Guides-(2022)#the-qutas-flight-stack) guide below.
+   2. Autopilot & Navigation: Follow the steps listed in the [Autopilot & Flight Control](UAV-Setup-Guides-(2022)#autopilot--flight-control) guide below.
    3. Imagery Processing:
-     - See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page for information on configuring your camera and loggind data.
-	 - Follow the steps listed in the [On-Board Image Processing](UAV-Setup-Guides-(2021)#on-board-image-processing) guide below.
-   4. Payload & Deployment: Follow the steps listed in the [Payload & Deployment](UAV-Setup-Guides-(2021)#payload--deployment) guide below.
-   5. Operator Interfaces: Follow the steps listed in the [Operator Interfaces](UAV-Setup-Guides-(2021)#operator-interfaces) guide below.
+     - See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page for information on configuring your camera and logging data.
+	 - Follow the steps listed in the [On-Board Image Processing](UAV-Setup-Guides-(2022)#on-board-image-processing) guide below.
+   4. Payload & Deployment: Follow the steps listed in the [Payload & Deployment](UAV-Setup-Guides-(2022)#payload--deployment) guide below.
+   5. Operator Interfaces: Follow the steps listed in the [Operator Interfaces](UAV-Setup-Guides-(2022)#operator-interfaces) guide below.
 
 </details>
 
@@ -63,11 +63,11 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    - A Topic is like a shared mailbox for ROS Node to send messages to (Publish messages) and receive messages from (Subscribe to messages).
    - A Service is like a private mailbox where you can send out a letter (a Service Request), have something happen, then get a return letter with a result (a Service Response).
 2. Read up about [ROS Names](http://wiki.ros.org/Names):
-   - If a node's name is `test_node`, and it's namespace is `/robot`:
+   - If a node's name is `test_node`, and its namespace is `/robot`:
      - Publishing the global topic `/foo/bar` will create the topic: `/foo/bar`
      - Publishing the relative topic `foo/bar` will create the topic: `/robot/foo/bar`
      - Publishing the private topic `~foo/bar` will create the topic: `/robot/test_node/foo/bar`
-    - By private topics, it ensures that unrelated topics won't conflict. For example, two different nodes can have the topic name `~feedback`, which will be resolved as the separate topics: `/node_1/feedback` and `/node_2/feedback`.
+    - By private topics, ensures that unrelated topics won't conflict. For example, two different nodes can have the topic name `~feedback`, which will be resolved as separate topics: `/node_1/feedback` and `/node_2/feedback`.
 3. Understand how to use [roslaunch](http://wiki.ros.org/roslaunch), mainly how to:
    - Create a launch file and run it.
      - Example in the [uavasr_emulator package example](https://github.com/qutas/uavasr_emulator/blob/master/launch/emulator.launch)).
@@ -78,7 +78,7 @@ With this "typical" type of setup, there can be many choices for hardware, but i
    - Parameter client examples for [Python](http://wiki.ros.org/rospy/Overview/Parameter%20Server) and [C++](http://wiki.ros.org/roscpp/Overview/Parameter%20Server).
    - Use [Parameters](http://wiki.ros.org/roslaunch/XML/rosparam) in a ROS Launch file.
    - Further reading on [Dynamic Reconfigure](http://wiki.ros.org/dynamic_reconfigure).
-5. Read up on [rosbag](http://wiki.ros.org/rosbag/Commandline) and recording data in ROS:
+5. Read up on [rosbag](http://wiki.ros.org/rosbag/Commandline) and record data in ROS:
    - Record data with `rosbag record /topic/example`, with useful flags:
      - `-a`: record all topics (use care if there is raw images being captured)
      - `-d`: record for a specific duration
@@ -89,8 +89,8 @@ With this "typical" type of setup, there can be many choices for hardware, but i
      - `-l`: loop the replay after it's finished (can be used with `-s` and `-d` to replay a recording segment on loop)
      - `--clock`: output clock data (use with the `use_sim_time` parameter to use the timestamps captured in the bag file)
 6. Visualization and Feedback of data in ROS:
-   - [rostopic](http://wiki.ros.org/rostopic) - Allows you to list available topics, display message data, and perform various diagnostic tasks through the command line.
-   - [rqt](http://wiki.ros.org/rqt) - A plugin-based panel display for interfacing and with nodes and message data.
+   - [rostopic](http://wiki.ros.org/rostopic) - This allows you to list available topics, display message data, and perform various diagnostic tasks through the command line.
+   - [rqt](http://wiki.ros.org/rqt) - A plugin-based panel display for interfacing with nodes and message data.
    - [rviz](http://wiki.ros.org/rviz) - A utility to perform 3D visualization of geometric data.
 
 </details>
@@ -200,22 +200,22 @@ With the flight stack set up, you should check out some of the links in the pack
 <details><summary>Click here to see more</summary>
 
 #### QUTAS Lab Backend
-To perform the most of the back-end setup and ROS integration, the [QUTAS Lab 450](https://github.com/qutas/qutas_lab_450) is used. The main component is launched with the following command:
+To perform most of the back-end setup and ROS integration, the [QUTAS Lab 450](https://github.com/qutas/qutas_lab_450) is used. The main component is launched with the following command:
 ```sh
 roslaunch qutas_lab_450 environment.launch
 ```
 
-Provided that the VICON server is running, and that objects are loaded into the VICON Tracker, the tracking information should automatically be added into ROS.
+Provided that the VICON server is running and that objects are loaded into the VICON Tracker, the tracking information should automatically be added to ROS.
 
 #### Preparing the Flight Controller
 Some initial steps are required before continuing with the rest of this guide. It is recommended that you take the time to understand the flight controller and how to configure it.
 
 ###### PX4
-The PX4 firmware is used to perform a majority of the on-board flight control tasks. This guide has been written and tested with [Version 1.11.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.11.2). Information on configuring PX4 autopilots can be [found here](http://docs.px4.io/en/config/).
+The PX4 firmware is used to perform a majority of the onboard flight control tasks. This guide has been written and tested with [Version 1.11.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.11.2). Information on configuring PX4 autopilots can be [found here](http://docs.px4.io/en/config/).
 
 Install QGroundControl in your local machine using [these instructions](https://docs.qgroundcontrol.com/master/en/getting_started/download_and_install.html#download-and-install). This guide has been written and tested with [Version 4.1.3](https://github.com/mavlink/qgroundcontrol/releases/tag/v4.1.3). 
 
-General process to setup PX4 for the flight envirionment is as follows. Open QGroundControl, connect your FCU using a USB cable and flash the latest stable firmware. Calibrate (or recalibrate) your vehicle sensors using QGroundControl. Once you have flashed the new firmware you will need to run through the necessary calibration steps for your UAV and the px4 firmware. Connect the UAV to QGroundControl to perform the following calibration steps.
+The general process to setup PX4 for the flight environment is as follows. Open QGroundControl, connect your FCU using a USB cable, and flash the latest stable firmware. Calibrate (or recalibrate) your vehicle sensors using QGroundControl. Once you have flashed the new firmware you will need to run through the necessary calibration steps for your UAV and the px4 firmware. Connect the UAV to QGroundControl to perform the following calibration steps.
 
 Then a number of flight controller parameters need to be edited within the QGroundControl software in order to enable VICON based localisation:
 ```
@@ -515,7 +515,7 @@ rosrun spar_node demo_wp
 rosrun spar_node demo_wp_roi
 ```
 
-If you have followed the previous steps in "Custom Flight Paths" section of [Autopilot & Flight Control](https://github.com/qutas/info/wiki/UAV-Setup-Guides-(2021)#autopilot--flight-control), you will be able to start modifying these examples imidiately. Either one should provide a suitable starting point for more advanced mission planning. However, be aware that is slightly complex to monitor an action while also monitoring another input stream (_e.g._ for a notification to stop at the current location). The second example, `demo_wp_roi`, implements the additional steps required to do this, and is suitable for more complex tasks such as stopping and resuming a mission.
+If you have followed the previous steps in "Custom Flight Paths" section of [Autopilot & Flight Control](https://github.com/qutas/info/wiki/UAV-Setup-Guides-(2022)#autopilot--flight-control), you will be able to start modifying these examples imidiately. Either one should provide a suitable starting point for more advanced mission planning. However, be aware that is slightly complex to monitor an action while also monitoring another input stream (_e.g._ for a notification to stop at the current location). The second example, `demo_wp_roi`, implements the additional steps required to do this, and is suitable for more complex tasks such as stopping and resuming a mission.
 
 #### Interfacing with Breadcrumb
 Breadcrumb handles some of the background work required to perform navigation in a cluttered environment by offering a [ROS service](http://wiki.ros.org/Services) that will calculate an [A* flight plan](https://en.wikipedia.org/wiki/A*_search_algorithm).
@@ -674,118 +674,18 @@ This is when the magic happens! Going backwards down the chain now:
 <details><summary>Click here to see more</summary>
 
 #### Connecting a Camera Interface
-If utilizing a low-cost on-board camera, will most likely be presented with either a standard USB camera, or a Raspberry Pi Camera. It is recommended that you use [video_stream_opencv](http://wiki.ros.org/video_stream_opencv) and [raspicam_node](https://github.com/fervanegas/raspicam_node) respectively, however some alternative options are listed in the [Imagery & Cameras - Useful Applications](Imagery-&-Cameras#useful-applications) section.
-
-Regardless of the choice, the most convenient option going forward to preparing your subsystem will be to start by creating a launch file, as it will allow you to launch a camera interface, your image processing nodes, and also perform any interfacing between them, all in one step.
-
-Firstly, create a new file somewhere easily accessible:
-```sh
-mkdir -p ~/catkin_ws/launch
-nano ~/catkin_ws/launch/img_subsystem.launch
-```
-Now, copy in the appropriate launch file example from ([video_stream_opencv](http://wiki.ros.org/video_stream_opencv#Usage) or [raspicam_node](https://github.com/fervanegas/raspicam_node/blob/indigo/launch/camerav2_1280x960_10fps.launch)). Save and exit.
-
-You should now be able to open two terminals:
-1. Run: `roslaunch ~/catkin_ws/launch/img_subsystem.launch`
-2. Run `rqt`, add in an image view plugin, and select the image topic from your camera node.
+The OAK-D lite Fixed Focus camera use standard USB-C 2.0 or 3.0. It is recommended the installation process provide by the manufacturer [depthai-ros](https://github.com/luxonis/depthai-ros). Alternative tools to manipulate videos and images are listed in the [Imagery & Cameras - Useful Applications](Imagery-&-Cameras#useful-applications) section, watch out, some of those tools might be outdated (kinetic -> noetic).
 
 #### Camera Calibration
 Performing a camera calibration is a fairly critical task to ensure that any calculations that are performed using your imagery are as correct as they could possibly be. For a standard monocular camera, check the [Monocular Camera Calibration](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration) tutorial.
-
----
-**Note:** If you are calibrating a Raspberry Pi camera that is running `raspicam_node`, you will need to use a slightly different process as the raw image stream is disabled by default. Refer to [these instructions on the node's README](https://github.com/fervanegas/raspicam_node#calibration) for further information.
-
-**Remember to set the board size and square size correctly when running the above instructions (specifically the `--size 8x6` and `--square 0.074` parts in the commands on their README)!**
-
----
-
-Once the camera calibration has been completed, remember to "commit" the final results. This _should_ instruct your camera node to save them internally, such that they are automatically loaded when the camera node starts. Restarting your camera node should give a message that looks like:
-
-```
-[ INFO] [...]: Camera calibration file /home/piros/.ros/camera_info/camera_v2_460x380.yaml loaded!
-```
+[In Progress]
 
 #### Image Processing
 A simple image processing script for Python is provided below:
-```Python
-#!/usr/bin/env python3
+[In Progress]
 
-import sys
-import rospy
-import cv2
-from std_msgs.msg import String
-from sensor_msgs.msg import CompressedImage
-from cv_bridge import CvBridge, CvBridgeError
-
-class ImageProcessor():
-	def __init__(self):
-		# Set up the CV Bridge
-		self.bridge = CvBridge()
-
-		# Set up the subscriber (input) and publisher (output)
-		self.sub_img = rospy.Subscriber('/raspicam_node/image/compressed', CompressedImage, self.callback_img)
-		self.pub_img = rospy.Publisher('~image_raw/compressed', CompressedImage, queue_size=1)
-
-		# Make sure we clean up all our code before exitting
-		rospy.on_shutdown(self.shutdown)
-
-	def shutdown(self):
-		# Unregister anything that needs it here
-		self.sub_img.unregister()
-
-	def callback_img(self, msg_in):
-		# Convert ROS image to CV image
-		try:
-			cv_image = self.bridge.compressed_imgmsg_to_cv2( msg_in, "bgr8" )
-		except CvBridgeError as e:
-			rospy.logerr(e)
-
-		# ===================
-		# Do processing here!
-		# ===================
-		gray = cv2.cvtColor(cv_image, cv2.COLOR_BGR2GRAY)
-
-		cv2.circle(gray, (200, 200), 20, (0,255,0), thickness=2)
-		# ===================
-
-		# Convert CV image to ROS image and publish
-		try:
-			self.pub_img.publish( self.bridge.cv2_to_compressed_imgmsg( gray ) )
-		except CvBridgeError as e:
-			rospy.logerr(e)
-
-if __name__ == '__main__':
-	# Initialize
-	rospy.init_node('egh450_image_processor', anonymous=True)
-
-	ip = ImageProcessor()
-	rospy.loginfo("[IMG] Processing images...")
-
-	# Loop here until quit
-	rospy.spin()
-```
-
-Once you have this running, you may want to look into the following tutorials for further information:
-- Cascade Classifiers:
-  - [Understanding Cascade Classifiers](https://docs.opencv.org/3.4/db/d28/tutorial_cascade_classifier.html)
-  - [Training Cascade Classifiers](https://docs.opencv.org/3.4/dc/d88/tutorial_traincascade.html)
-  - Code Snippet:
-```
-classifier = cv2.CascadeClassifier("~/cascade.xml")
-
-def process_cascade(classifier, image):
-    # "objects" is a list of tupples in the form: (x,y,w,h), e.g.:
-    #     objects = process_cascade(classifier, image)
-    #     for (x,y,w,h) in sign:
-    #         image = cv2.rectangle(image,(x,y),(x+w,y+h),(255,0,0),2)
-
-    gray = cv2.cvtColor(cv_image, cv2.COLOR_BGR2GRAY)
-    objects = classifier.detectMultiScale(gray, 1.01, 1, minSize=(100,100))
-    return objects
-```
-
-###### Extended Example (Full Node with Cascade Classifier)
-[Image processor example](https://github.com/qutas/egh450_image_processor).
+###### Extended Example (Full Node with simple Detector)
+[In Progress]
 
 #### Target Estimation
 [Target pose estimation using SolvePnP](https://github.com/qutas/egh450_target_solvepnp).
