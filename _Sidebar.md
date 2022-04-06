@@ -81,3 +81,4 @@
   * [PX4 Simulations](Simulation#px4-simulations)
 * [**UAV Setup Guides (--2020)**](UAV-Setup-Guides-(2020))
 * [**UAV Setup Guides (2021--)**](UAV-Setup-Guides-(2021))
+* [**UAV Setup Guides (2021--)**](UAV-Setup-Guides-(2022))
