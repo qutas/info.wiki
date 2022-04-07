@@ -137,7 +137,7 @@ Before continuing, make sure you have done the following steps:
 - Correctly set up and initialized your [catkin workspace](ROS#the-catkin-workspace).
 - Installed and configured `wstool` and `rosdep`:
 ```
-sudo apt-get install python3-wstool rosdep
+sudo apt-get install python3-wstool python3-rosdep
 sudo rosdep init
 rosdep update
 ```
