@@ -1,5 +1,6 @@
 **Build a drone in a day!** (_Disclaimer: may take more than a day_)
-**Warning! ** Be careful manipulating the raspberry pi, avoid placing it over metallic/conductive surfaces, it will short circuit immediately. Also, be careful with the GPIO ports, any misuse can short circuit them and you will have to provide a replacement. Wait for instructions if not feel confident to use it safely. 
+
+**Warning!** Be careful manipulating the raspberry pi, avoid placing it over metallic/conductive surfaces, it will short circuit immediately. Also, be careful with the GPIO ports, any misuse can short circuit them and you will have to provide a replacement. Wait for instructions if not feel confident to use it safely. 
 
 ## Basic configuration
 As of time of writing, a basic configuration for a UAV with an on-board computer would use the following pieces of software to operate:
