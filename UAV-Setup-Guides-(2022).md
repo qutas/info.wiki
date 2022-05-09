@@ -730,7 +730,9 @@ By adding this additional check on the timestamp of the image, the processor sho
 
 Payload actuation can be achieved in a number of ways, although it is typically convenient to utilise existing on-board computational devices if possible (e.g. the on-board computer or the flight controller) as this reduces the amount of additional components and unnecessary weight.
 
-Interfacing with a Raspberry Pi can be achieved by utilising the GPIO pins directly using a library like [RPi.GPIO](https://sourceforge.net/p/raspberry-gpio-python/wiki/Examples/). Once you have a working actuator, extending the functions of the GPIO so that it can be interfaced with other subsystems is then the more difficult part. However, ROS can be used to simplify this process.
+Interfacing with a Raspberry Pi can be achieved by utilising the GPIO pins directly using a library like [RPi.GPIO](https://sourceforge.net/p/raspberry-gpio-python/wiki/Examples/). To control the servo provided, there is multiple resources online, check this video for example: [RPi servo control](https://www.youtube.com/watch?v=40tZQPd3z8g&ab_channel=CoreElectronics)
+
+Once you have a working actuator, extending the functions of the GPIO so that it can be interfaced with other subsystems is then the more difficult part. However, ROS can be used to simplify this process.
 
 ---
 
@@ -738,7 +740,7 @@ Interfacing with a Raspberry Pi can be achieved by utilising the GPIO pins direc
 
 ---
 
-Interfacing with other subsystems can be achieved using a simple ROS node:
+Interfacing with other subsystems can be achieved using a simple ROS node (this example works as a base to join the python servo control you found online with ROS):
 ```py
 #!/usr/bin/env python3
 import rospy
