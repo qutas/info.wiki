@@ -276,7 +276,7 @@ The `qutas_lab_450`, `spar`, and `mavros` packages come with a selection of laun
 To get the base position control software ready for configuration, run:
 ```sh
 mkdir -p ~/catkin_ws/launch
-
+cd ~/catkin_ws/launch
 roscp qutas_lab_450 px4_flight_control.launch ~/catkin_ws/launch/control.launch
 roscp mavros px4_pluginlists.yaml ./
 roscp mavros px4_config.yaml ./
