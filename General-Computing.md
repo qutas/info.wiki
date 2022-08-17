@@ -363,7 +363,7 @@ System clock synchronized: no
           RTC in local TZ: no
 ```
 
-**If you system indicate NTP service: active, and your RBP time is updated you don't need to follow further steps.** Otherwise, open the file `/etc/system/timesyncd.conf` and perform the following configuration to set your time server (QUT's timeserver for example):
+**If you system indicate NTP service: active, and your RBP time is updated you don't need to follow further steps.** Otherwise, open the file `/etc/systemd/timesyncd.conf` and perform the following configuration to set your time server (QUT's timeserver for example):
 ```
 [Time]
 NTP=time.qut.edu.au
