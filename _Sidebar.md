@@ -1,5 +1,6 @@
 * [**Home**](Home)
 * [**Common Terminology**](Common-Terminology)
+* [**UAV Setup Guides (2023)**](UAV-Setup-Guides-(2023))
 * [**UAV Setup Guides (2022)**](UAV-Setup-Guides-(2022))
 * [**UAV Setup Guides (2021)**](UAV-Setup-Guides-(2021))
 * [**UAV Setup Guides (--2020)**](UAV-Setup-Guides-(2020))
