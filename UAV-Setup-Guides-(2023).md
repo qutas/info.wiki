@@ -228,7 +228,7 @@ RTL_RETURN_ALT = 2  // These edit the failsafe mode to prevent crashing into the
 RTL_DESCEND_ALT = 2
 ```
 
-Finally, configure the flight controller to accept input from the on-board computer using the `TELEM2` port ([further details](https://docs.px4.io/master/en/companion_computer/pixhawk_companion.html)):
+Finally, configure the flight controller to accept input from the on-board computer using the `TELEM3` port ([Pix32 v6 Mini-base Ports](https://docs.holybro.com/autopilot/pix32-v6/pix32-v6-mini-base-ports)) and ([further details Onboard](https://docs.px4.io/master/en/companion_computer/pixhawk_companion.html)):
 ```
 MAV_1_CONFIG = TELEM 3 // MAV_1_CONFIG is often used to map the TELEM 3 port to the correct settings
 MAV_1_FLOW_CTRL = Force off // Sets flow control off, not wired in the current serial cable.
