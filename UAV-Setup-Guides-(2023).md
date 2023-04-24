@@ -12,7 +12,7 @@ As of time of writing, a basic configuration for a UAV with an on-board computer
 
 With this "typical" setup, there can be many choices for hardware, For EGB look like the following:
 * Airframe - S300 Frame with a Standart Quad autopilot-supported configuration
-* Autopilot - PixRacer (running the [PX4](https://px4.io) firmware FMUv4, V 1.13)
+* Autopilot - Pix32 v6 Autopilot (running the [PX4](https://px4.io) firmware FMU V6C, V 1.13.2)
 * Computer - A Raspberry Pi device (running Ubuntu Mate Focal 20.04)
 
 ## First Steps
@@ -39,13 +39,13 @@ With this "typical" setup, there can be many choices for hardware, For EGB look 
    4. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/).
    5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/).
 6. Install and plan out development for any additional software:
-   1. Common Setup: Follow the steps listed in the [QUTAS Flight Stack](UAV-Setup-Guides-(2022)#the-qutas-flight-stack) guide below.
-   2. Autopilot & Navigation: Follow the steps listed in the [Autopilot & Flight Control](UAV-Setup-Guides-(2022)#autopilot--flight-control) guide below.
+   1. Common Setup: Follow the steps listed in the [QUTAS Flight Stack](UAV-Setup-Guides-(2023)#the-qutas-flight-stack) guide below.
+   2. Autopilot & Navigation: Follow the steps listed in the [Autopilot & Flight Control](UAV-Setup-Guides-(2023)#autopilot--flight-control) guide below.
    3. Imagery Processing:
      - See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page for information on configuring your camera and logging data.
-	 - Follow the steps listed in the [On-Board Image Processing](UAV-Setup-Guides-(2022)#on-board-image-processing) guide below.
-   4. Payload & Deployment: Follow the steps listed in the [Payload & Deployment](UAV-Setup-Guides-(2022)#payload--deployment) guide below.
-   5. Operator Interfaces: Follow the steps listed in the [Operator Interfaces](UAV-Setup-Guides-(2022)#operator-interfaces) guide below.
+	 - Follow the steps listed in the [On-Board Image Processing](UAV-Setup-Guides-(2023)#on-board-image-processing) guide below.
+   4. Payload & Deployment: Follow the steps listed in the [Payload & Deployment](UAV-Setup-Guides-(2023)#payload--deployment) guide below.
+   5. Operator Interfaces: Follow the steps listed in the [Operator Interfaces](UAV-Setup-Guides-(2023)#operator-interfaces) guide below.
 
 </details>
 
@@ -207,19 +207,19 @@ To perform most of the back-end setup and ROS integration, the [QUTAS Lab 450](h
 roslaunch qutas_lab_450 environment.launch
 ```
 
-Provided that the VICON server is running and that objects are loaded into the VICON Tracker, the tracking information should automatically be added to ROS.
+Provided that the OptiTrack server is running and that objects are loaded into the OptiTrack Tracker, the tracking information should automatically be added to ROS.
 
 #### Preparing the Flight Controller
 Some initial steps are required before continuing with the rest of this guide. It is recommended that you take the time to understand the flight controller and how to configure it.
 
 ###### PX4
-The PX4 firmware is used to perform a majority of the onboard flight control tasks. This guide has been written and tested with [Version 1.11.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.11.2). Information on configuring PX4 autopilots can be [found here](http://docs.px4.io/en/config/).
+The PX4 firmware is used to perform a majority of the onboard flight control tasks. This guide has been written and tested with [Version 1.13.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.13.2). Information on configuring PX4 autopilots can be [found here](http://docs.px4.io/en/config/).
 
 Install QGroundControl in your local machine using [these instructions](https://docs.qgroundcontrol.com/master/en/getting_started/download_and_install.html#download-and-install). This guide has been written and tested with [Version 4.1.3](https://github.com/mavlink/qgroundcontrol/releases/tag/v4.1.3). 
 
 The general process to setup PX4 for the flight environment is as follows. Open QGroundControl, connect your FCU using a USB cable, and flash the latest stable firmware. Calibrate (or recalibrate) your vehicle sensors using QGroundControl. Once you have flashed the new firmware you will need to run through the necessary calibration steps for your UAV and the px4 firmware. Connect the UAV to QGroundControl to perform the following calibration steps.
 
-Then a number of flight controller parameters need to be edited within the QGroundControl software in order to enable VICON based localisation:
+Then a number of flight controller parameters need to be edited within the QGroundControl software in order to enable OptiTrack based localisation:
 ```
 EKF2_EV_DELAY = 50  // Default 175
 EKF2_AID_MASK = 24  // Enable Bits 3 and 4 (Vision Position and Vision Yaw Fusion) and Disable GPS Fusion
@@ -230,9 +230,10 @@ RTL_DESCEND_ALT = 2
 
 Finally, configure the flight controller to accept input from the on-board computer using the `TELEM2` port ([further details](https://docs.px4.io/master/en/companion_computer/pixhawk_companion.html)):
 ```
-MAV_1_CONFIG = TELEM 2 // MAV_1_CONFIG is often used to map the TELEM 2 port to the correct settings
+MAV_1_CONFIG = TELEM 3 // MAV_1_CONFIG is often used to map the TELEM 3 port to the correct settings
+MAV_1_FLOW_CTRL = Force off // Sets flow control off, not wired in the current serial cable.
 MAV_1_MODE = Onboard   // Sets the expected input type to be from an "onboard" system
-SER_TEL2_BAUD = 921600 // A baudrate 921600 or higher recommended for on-board applications 
+SER_TEL3_BAUD = 921600 // A baudrate 921600 or higher recommended for on-board applications 
 ```
 
 Remember to connect your on-board computer to the flight controller using a [USB to UART Adaptor](https://docs.px4.io/master/en/companion_computer/pixhawk_companion.html#hardware-setup)! 
@@ -517,7 +518,7 @@ rosrun spar_node demo_wp
 rosrun spar_node demo_wp_roi
 ```
 
-If you have followed the previous steps in "Custom Flight Paths" section of [Autopilot & Flight Control](https://github.com/qutas/info/wiki/UAV-Setup-Guides-(2022)#autopilot--flight-control), you will be able to start modifying these examples imidiately. Either one should provide a suitable starting point for more advanced mission planning. However, be aware that is slightly complex to monitor an action while also monitoring another input stream (_e.g._ for a notification to stop at the current location). The second example, `demo_wp_roi`, implements the additional steps required to do this, and is suitable for more complex tasks such as stopping and resuming a mission.
+If you have followed the previous steps in "Custom Flight Paths" section of [Autopilot & Flight Control](https://github.com/qutas/info/wiki/UAV-Setup-Guides-(2023)#autopilot--flight-control), you will be able to start modifying these examples imidiately. Either one should provide a suitable starting point for more advanced mission planning. However, be aware that is slightly complex to monitor an action while also monitoring another input stream (_e.g._ for a notification to stop at the current location). The second example, `demo_wp_roi`, implements the additional steps required to do this, and is suitable for more complex tasks such as stopping and resuming a mission.
 
 #### Interfacing with Breadcrumb
 Breadcrumb handles some of the background work required to perform navigation in a cluttered environment by offering a [ROS service](http://wiki.ros.org/Services) that will calculate an [A* flight plan](https://en.wikipedia.org/wiki/A*_search_algorithm).
