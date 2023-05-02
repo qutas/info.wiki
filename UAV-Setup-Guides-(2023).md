@@ -330,16 +330,23 @@ As MAVROS starts, it will spit out a lot of messages. The last message that will
 ```
 MAVROS started. MY ID 1.240, TARGET ID 1.1
 ```
-If you get more messages after that, then your configuration worked! If not, the you may have got your serial port or baud rate incorrect.
+If you get more messages after that, then your configuration works! If not, then you may have got your serial port or baud rate incorrect.
 
-Spar will also output some messages to tell you that it is connected and ready to fly (they have a preceeding `[Spar]` label on them),
+Spar will also output some messages to tell you that it is connected and ready to fly (they have a preceding `[Spar]` label on them),
 
 #### First Automated Flight
-It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control is operating as expected. It may be useful to view the feedback data from the flight controller (`/mavros/local_position/pose`) in _rviz_ to ensure the UAV thinks it is in the correct location. It may also be good to visualise feedback from `spar` as well!
+It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control are operating as expected. It may be useful to view the feedback data from the flight controller (`/mavros/local_position/pose`) in _rviz_ to ensure the UAV thinks it is in the correct location. It may also be good to visualise feedback from `spar` as well!
 
 To get the environment running, in separate terminals, run the following commands (remember to configure [Distributed ROS](ROS#Distributed-ROS) first)...
 
 ...On the on-board computer:
+
+Change the following lines to the appropriate values for "vrpn_object_name" inside the environment.launch file:
+```xml
+<arg name="vrpn_object_name" default="cdrone" />
+```
+Then you are ready to launch:
+
 ```sh
 roslaunch qutas_lab_450 environment.launch
 ```
@@ -358,13 +365,13 @@ Here is a rough checklist to ensure the system is running as expected:
 - MAVROS (`~/catkin_ws/launch/control.launch`) has successfully connected to the UAV, and it is ready to be controlled:
 	- `CON: Got HEARTBEAT, connected. FCU: PX4 Autopilot`
 - Spar has connected to MAVROS and the autopilot (`qutas_lab_450 takeoff_test.launch`):
-  - `[Spar] Recieved pose...`
-  - `[Spar] Recieved mav_state...`
+  - `[Spar] Received pose...`
+  - `[Spar] Received mav_state...`
 - You can also start RVIZ and RQT to check any data displayed looks correct
 
 Once you have verified that the system is running as expected, use the MAVROS GUI in _rqt_ to do the arming procedure:
 1. Set the flight mode to "OFFBOARD" (and ensure that the autopilot accepts the mode change in the MAVROS terminal).
-2. Send the "ARM" command.
+2. Send the "ARM" command. In some cases, you will need to set the flight mode to POSITION to ARM and quickly change it to OFFBOARD to start the mission. There is an ARM timeout that will dis-ARM the UAV if you take too long to do the switch. 
 
 You should now see reported actions from `mavros` confirming arming, and `spar` confirming take-over of control:
 - `[Spar] Started action server!`
