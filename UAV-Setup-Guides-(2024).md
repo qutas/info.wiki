@@ -12,7 +12,7 @@ As of time of writing, a basic configuration for a UAV with an on-board computer
 
 With this "typical" setup, there can be many choices for hardware, For EGB look like the following:
 * Airframe - S300 Frame with a Standart Quad autopilot-supported configuration
-* Autopilot - Pix32 v6 Autopilot (running the [PX4](https://px4.io) firmware FMU V6C, V 1.13.2)
+* Autopilot - Pix32 v6 Autopilot (running the [PX4](https://px4.io) firmware [FMU V6C, V 1.13.2](https://github.com/PX4/PX4-Autopilot/releases/download/v1.13.2/px4_fmu-v6c_default.px4))
 * Computer - A Raspberry Pi device (running Ubuntu Mate Focal 20.04)
 
 ## First Steps
@@ -39,13 +39,13 @@ With this "typical" setup, there can be many choices for hardware, For EGB look 
    4. [Cloning a repository elsewhere and updating local copites](https://help.github.com/articles/fetching-a-remote/).
    5. [More on git commands](https://classic.scottr.org/presentations/git-in-5-minutes/).
 6. Install and plan out development for any additional software:
-   1. Common Setup: Follow the steps listed in the [QUTAS Flight Stack](UAV-Setup-Guides-(2023)#the-qutas-flight-stack) guide below.
-   2. Autopilot & Navigation: Follow the steps listed in the [Autopilot & Flight Control](UAV-Setup-Guides-(2023)#autopilot--flight-control) guide below.
+   1. Common Setup: Follow the steps listed in the [QUTAS Flight Stack](UAV-Setup-Guides-(2024)#the-qutas-flight-stack) guide below.
+   2. Autopilot & Navigation: Follow the steps listed in the [Autopilot & Flight Control](UAV-Setup-Guides-(2024)#autopilot--flight-control) guide below.
    3. Imagery Processing:
      - See the [Image Processing - ROS Interfaces](Imagery-&-Cameras#ros-interfaces) page for information on configuring your camera and logging data.
-	 - Follow the steps listed in the [On-Board Image Processing](UAV-Setup-Guides-(2023)#on-board-image-processing) guide below.
-   4. Payload & Deployment: Follow the steps listed in the [Payload & Deployment](UAV-Setup-Guides-(2023)#payload--deployment) guide below.
-   5. Operator Interfaces: Follow the steps listed in the [Operator Interfaces](UAV-Setup-Guides-(2023)#operator-interfaces) guide below.
+	 - Follow the steps listed in the [On-Board Image Processing](UAV-Setup-Guides-(2024)#on-board-image-processing) guide below.
+   4. Payload & Deployment: Follow the steps listed in the [Payload & Deployment](UAV-Setup-Guides-(2024)#payload--deployment) guide below.
+   5. Operator Interfaces: Follow the steps listed in the [Operator Interfaces](UAV-Setup-Guides-(2024)#operator-interfaces) guide below.
 
 </details>
 
@@ -525,7 +525,7 @@ rosrun spar_node demo_wp
 rosrun spar_node demo_wp_roi
 ```
 
-If you have followed the previous steps in "Custom Flight Paths" section of [Autopilot & Flight Control](https://github.com/qutas/info/wiki/UAV-Setup-Guides-(2023)#autopilot--flight-control), you will be able to start modifying these examples imidiately. Either one should provide a suitable starting point for more advanced mission planning. However, be aware that is slightly complex to monitor an action while also monitoring another input stream (_e.g._ for a notification to stop at the current location). The second example, `demo_wp_roi`, implements the additional steps required to do this, and is suitable for more complex tasks such as stopping and resuming a mission.
+If you have followed the previous steps in "Custom Flight Paths" section of [Autopilot & Flight Control](https://github.com/qutas/info/wiki/UAV-Setup-Guides-(2024)#autopilot--flight-control), you will be able to start modifying these examples imidiately. Either one should provide a suitable starting point for more advanced mission planning. However, be aware that is slightly complex to monitor an action while also monitoring another input stream (_e.g._ for a notification to stop at the current location). The second example, `demo_wp_roi`, implements the additional steps required to do this, and is suitable for more complex tasks such as stopping and resuming a mission.
 
 #### Interfacing with Breadcrumb
 Breadcrumb handles some of the background work required to perform navigation in a cluttered environment by offering a [ROS service](http://wiki.ros.org/Services) that will calculate an [A* flight plan](https://en.wikipedia.org/wiki/A*_search_algorithm).
