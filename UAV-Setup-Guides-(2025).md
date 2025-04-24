@@ -223,7 +223,13 @@ Then a number of flight controller parameters need to be edited within the QGrou
 ```
 EKF2_EV_DELAY = 50  // Default 175
 EKF2_AID_MASK = 24  // Enable Bits 3 and 4 (Vision Position and Vision Yaw Fusion) and Disable GPS Fusion
-EKF2_HGT_MODE = 3   // Disable Barometric Height and Enable Vision Height
+
+EKF2_GPS_CTRL: Uncheck all // Disables the use of GPS for position and velocity aiding.
+
+EKF2_EV_CTRL: Check all (15) // Enables/disables the use of external vision aiding (which can include position, velocity, and yaw). You might need to configure other EKF2_EV_* parameters depending on what your external vision system provides.
+EKF2_RNG_CTRL: Disable // Disables the use of range finder for terrain altitude aiding.
+
+EKF2_HGT_REF = Vision (4) // Disable Barometric Height and Enable Vision Height
 RTL_RETURN_ALT = 2  // These edit the failsafe mode to prevent crashing into the ceiling
 RTL_DESCEND_ALT = 2
 ```
