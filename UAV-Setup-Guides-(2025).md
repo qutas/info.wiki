@@ -12,7 +12,7 @@ As of time of writing, a basic configuration for a UAV with an on-board computer
 
 With this "typical" setup, there can be many choices for hardware, For EGB look like the following:
 * Airframe - [Holybro X500 v2 Frame](https://docs.px4.io/main/en/frames_multicopter/holybro_x500V2_pixhawk5x.html) with a X500 Quad autopilot-supported configuration
-* Autopilot - [Pixhawk 6X](https://docs.px4.io/main/en/flight_controller/pixhawk6x.html) Autopilot (running the [PX4](https://px4.io) firmware [FMU 6X V 1.15.0](https://github.com/PX4/PX4-Autopilot/releases/download/v1.15.0/px4_fmu-v6x_default.px4))
+* Autopilot - [Pixhawk 6X](https://docs.px4.io/main/en/flight_controller/pixhawk6x.html) Autopilot (running the [PX4](https://px4.io) firmware [FMU 6X V 1.15.4](https://github.com/PX4/PX4-Autopilot/releases))
 * Computer - A Raspberry Pi device (running Ubuntu Mate Focal 20.04)
 
 ## First Steps
