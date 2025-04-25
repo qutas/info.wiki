@@ -244,6 +244,12 @@ SER_TEL3_BAUD = 921600 // A baudrate 921600 or higher recommended for on-board a
 
 Remember to connect your on-board computer to the flight controller using a [USB to UART Adaptor](https://docs.px4.io/master/en/companion_computer/pixhawk_companion.html#hardware-setup)! 
 
+If using a [SiK Radio](https://docs.px4.io/main/en/telemetry/sik_radio.html), you will need to configure the Mavros system ID to enable sharing the radio spectrum with other devices. Use the Team number as the ID:
+```
+MAV_SYS_ID = 1  // Change it to your team number. 
+```
+Also, ensure you SiK Radio is up to date. You can update it on Qground control connecting in using a USB cable while in the Firmware tab, similarly as with the Autopilot firmware update. This radio is connected to the flight controller using the `TELEM1` port.
+
 #### MAVROS First Steps
 It is assumed that you have configured your autopilot, installed ROS, and set up a catkin workspace (located at ~/catkin_ws).
 
