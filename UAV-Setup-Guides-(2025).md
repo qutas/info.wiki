@@ -429,12 +429,12 @@ cd ~/catkin_ws
 
 Spar acts as a a sort of [daemon](https://en.wikipedia.org/wiki/Daemon_(computing)) to handle the path-planning and navigation integration with the flight controller. It presents a [ROS action](http://wiki.ros.org/actionlib) that allows high-level control of the mission planning routines (_e.g._ "take-off", "go to", "stop", and "land").
 
-There are multiple tools provided as part of the `spar_node` package for command-line use (see the `spar_node` [readme](https://github.com/qutas/spar/blob/main/spar_node/README.md#usage). You can test the opreation of these tools in simulation using the [UAVASR Emulator](https://github.com/qutas/uavasr_emulator), and some of the pre-configured examples in the `spar` package (this assumes you are already familiar with running ROS nodes):
+There are multiple tools provided as part of the `spar_node` package for command-line use (see the `spar_node` [readme](https://github.com/qutas/spar/blob/main/spar_node/README.md#usage). You can test the operation of these tools in simulation using the [UAVASR Emulator](https://github.com/qutas/uavasr_emulator) launched with Spar as indicated in terminal #2, and run some of the pre-configured examples (take_off, demo_wp, land) in the `spar` package (this assumes you are already familiar with running ROS nodes):
 - Terminal #1 (start ROS):
 ```sh
 roscore
 ```
-- Terminal #2 (start simulation -- close and reopen this node to reset the simulation):
+- Terminal #2 (start simulation with spar -- close and reopen this node to reset the simulation):
 ```sh
 roslaunch spar_node spar_uavasr.launch
 ```
@@ -454,7 +454,7 @@ After take-off, the drone will be commanded to maintain a position hold at the t
 ```
 rosrun spar_node goto 3 2 1
 ```
-You should now see the drone move to the location: `[x=3,y=2,z=1]`. You can use the command `rosrun spar_node goto --help` to see more options for this command. Also, check the `spar_node` [readme](https://github.com/qutas/spar/blob/main/spar_node/README.md#usage) for information on the other commands you can run.
+You should now see the drone move to the location: `[x=3,y=2,z=1]`. You can use the command `rosrun spar_node goto --help` to see more options for this command. Also, check the `spar_node` [readme](https://github.com/qutas/spar/blob/main/spar_node/README.md#usage) for information on the other commands you can run, including demo_wp.
 
 You test your own navigation script with the following minimal example:
 ```Python
