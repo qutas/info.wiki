@@ -324,11 +324,12 @@ Secondly, you will need to tell MAVROS what port and baud rate to use. Look for 
 ```
 And change it to match your setup. For example:
 ```xml
-<arg name="fcu_url" default="/dev/ttyUSB0:115200" />
-```
-Or:
-```xml
 <arg name="fcu_url" default="/dev/ttyUSB0:921600" />
+```
+Also, to ensure we get a heartbeat connection with the flight controller so we can enable Offboard flight mode, we need to ensure the tgt_system parameter matches the MAV_SYS_ID we set up before: "MAV_SYS_ID = 1  // Change it to your team number."
+
+```xml
+<arg name="tgt_system" default="1" />
 ```
 
 With the launch files configured, you can run the control programs with the following command:
@@ -342,7 +343,10 @@ MAVROS started. MY ID 1.240, TARGET ID 1.1
 ```
 If you get more messages after that, then your configuration works! If not, then you may have got your serial port or baud rate incorrect.
 
-Spar will also output some messages to tell you that it is connected and ready to fly (they have a preceding `[Spar]` label on them),
+Spar will also output some messages to tell you that it is connected and ready to fly (they have a preceding `[Spar]` label on them).
+
+
+![Pi - Flight controller (Mavros) Communication Working Example](https://github.com/qutas/info/blob/master/Resources/MavrosWorking.jpeg)
 
 #### First Automated Flight
 It is recommended that before attempting the first flight, you detach the propellers and manually move the UAV around the flight area to ensure the navigation and position control are operating as expected. It may be useful to view the feedback data from the flight controller (`/mavros/local_position/pose`) in _rviz_ to ensure the UAV thinks it is in the correct location. It may also be good to visualise feedback from `spar` as well!
